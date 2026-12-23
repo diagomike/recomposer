@@ -37,14 +37,14 @@ window.H = {
   },
   group(ok, key) { const m = new Map(); for (const x of this.all.filter(ok)) { const k = key(x), g = m.get(k) ?? { ...x, days: new Set() }; g.days.add(x.day); g.seen = Math.max(g.seen, x.seen); m.set(k, g) } return [...m.values()] },
   songs(page = 0) { return this.group(x => x.dur >= 75 && x.dur <= 600, this.key).filter(g => g.days.size > 1).sort((a, b) => b.days.size - a.days.size).slice(page*95, page*95 + 95).map(g => `${g.days.size} | ${g.title.slice(0, 90)} | ${g.by.slice(0, 40)}`) },
-  talks(page = 0) { return this.group(x => x.dur > 480 && x.dur < 18000, x => x.title).sort((a, b) => b.days.size - a.days.size || b.dur*b.seen - a.dur*a.seen).slice(page*95, page*95 + 95).map(g => `${g.days.size} | ${g.seen} | ${Math.round(g.dur/60)} | ${g.title.slice(0, 100)} | ${g.by.slice(0, 40)}`) }
+  talks(page = 0, word = '') { return this.group(x => x.dur > 480 && x.dur < 43200 && `${x.title} ${x.by}`.toLowerCase().includes(word.toLowerCase()), x => x.title).sort((a, b) => b.days.size - a.days.size || b.dur*b.seen - a.dur*a.seen).slice(page*95, page*95 + 95).map(g => `${g.days.size} | ${g.seen} | ${Math.round(g.dur/60)} | ${g.title.slice(0, 100)} | ${g.by.slice(0, 40)}`) }
 }; await H.more()
 ```
 
 Then `await H.more()` again and again until it says `end: true` or it has gone back about two years, and `H.take()` once at the end. Shorts are left out. One round takes 25 seconds, so send several at once if you can.
 
 - `H.songs()`, `H.songs(1)` and so on: `days | title | channel`, the most played first. Two uploads of one song count as one.
-- `H.talks()`, `H.talks(1)`: `days | percent | minutes | title | channel`. Two pages are usually enough. It lists everything that is long, so take only the talks, interviews, sermons and films out of it.
+- `H.talks()`, `H.talks(1)`: `days | percent | minutes | title | channel`. Two pages are usually enough. It lists everything that is long, so take only the talks, interviews, sermons and films out of it. `H.talks(0, 'name')` is only what has that word in its title or channel.
 
 Copy the lines you want into `history` as they are: `songs`, `talks`, and `since` for how far back you came. Then `https://www.youtube.com/feed/channels` lists the channels they follow; the ones with music, talks or films go into `channels`.
 
