@@ -15,7 +15,9 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
     const kept = $('#kept'), feels = (Cat.feels ?? []).map(f => { const b = el('button', '', f[0].toUpperCase() + f.slice(1)); if (!Cat.on) b.dataset.feel = f; b.onclick = () => go(f, false); b.onpointerenter = () => body.dataset.look = f; b.onpointerleave = () => delete body.dataset.look; return b });
     const here = el('button', 'on', '#' + Cat.on); here.id = 'here'; here.onclick = () => { here.blur(); sort() }; $('#feels').replaceChildren(...feels, kept, ...(Cat.on ? [here] : []), dots) }
   go = async (f, k) => { if (Cat.on && !await enter(null)) return; own.go(f, k) };
-  credit = x => { own.credit(x); $('#here')?.classList.add('on') };
+  // What you have to know to feel it stands under the name, where a cut has that, and stays as long as it takes to read.
+  const know = el('p'); know.id = 'know'; $('#who').after(know);
+  credit = x => { own.credit(x); know.textContent = x.v?.need ?? ''; $('#here')?.classList.add('on') };
   // Another part of the library takes the place of this one. The music goes over into it as from one hit to the next.
   async function enter(name) {
     const d = await fetch('/api/edits' + (name ? '?feel=' + encodeURIComponent(name) : Cat.home)).then(r => r.json()).catch(() => null); if (!d?.voices.length && !Object.values(d?.songs ?? {}).some(s => s.only?.length)) return hint('Nothing is in there yet.', 3000), false;
@@ -85,7 +87,7 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
     const r = Lane.row, x = now(), now_ = level(); lane.hidden = !r; if (!r) return; for (const b of lane.querySelectorAll('nav button')) b.classList.toggle('on', b.dataset.level === now_); const [, lead, all] = lane.querySelectorAll('nav button'); lead.textContent = song(x) ? 'Build-up' : 'Lead-up'; all.textContent = song(x) ? 'Whole song' : 'Whole talk';
     const alone = r.parts.length < 2 && !r.next; before.style.visibility = after.style.visibility = alone ? 'hidden' : ''; const hill = window.hill(r.curve), at = p => [p.a/r.dur*100, Math.max(1.3, (p.b - p.a)/r.dur*100)], struck = p => [...S.hits.keys()].some(k => k.startsWith(p.key + ' > ') || k.startsWith(` > ${p.key} `));
     graph.innerHTML = `<svg viewBox="0 0 100 34" preserveAspectRatio="none"><clipPath id="hill"><path d="${hill}"/></clipPath><path d="${hill}" class="hill"/><g clip-path="url(#hill)">${r.parts.map(p => { const [a, n] = at(p); return `<rect x="${a.toFixed(2)}" width="${n.toFixed(2)}" height="30" class="${struck(p) ? 'struck' : 'lit'}"/>` }).join('')}</g>${r.parts.filter(p => p.key === r.of).map(p => { const [a, n] = at(p); return `<rect x="${a.toFixed(2)}" width="${n.toFixed(2)}" y="31.6" height="2.4" class="here"/>` })}</svg>` }
-  arrive = async x => { own.arrive(x); remember(); if (Lane.row && !Lane.row.parts.some(p => p.key === Lane.row.of)) Lane.row = null; const r = await row(x); if (now() !== x) return; Lane.row = r; draw(); if (r && (r.parts.length > 1) && S.told.has('scroll') && !S.told.has('side')) setTimeout(() => now() === x && S.mode === 'flow' && !S.told.has('side') && hint(`Hold Shift and scroll for the next hit ${song(x) ? 'of this song' : 'from ' + (r.who || 'here')}.`, 6000), 9000) };
+  arrive = async x => { own.arrive(x); if (x.v?.need) titles(4600 + 60*x.v.need.length); remember(); if (Lane.row && !Lane.row.parts.some(p => p.key === Lane.row.of)) Lane.row = null; const r = await row(x); if (now() !== x) return; Lane.row = r; draw(); if (r && (r.parts.length > 1) && S.told.has('scroll') && !S.told.has('side')) setTimeout(() => now() === x && S.mode === 'flow' && !S.told.has('side') && hint(`Hold Shift and scroll for the next hit ${song(x) ? 'of this song' : 'from ' + (r.who || 'here')}.`, 6000), 9000) };
   bar = () => { own.bar(); if (Lane.row) draw() };
 
   // ---------- categories ----------
