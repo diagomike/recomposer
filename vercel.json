@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node make/build.mjs online",
+  "outputDirectory": "build/site",
+  "functions": {
+    "api/index.mjs": { "includeFiles": "{package.json,cuts/**,edits/**,flow/**,library/**,player/**,sets/**,site/**,skills/**}", "maxDuration": 30 }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}

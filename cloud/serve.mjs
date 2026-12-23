@@ -13,21 +13,24 @@ import { answers } from './mcp.mjs';
 import { people } from './people.mjs';
 import { nobody, rooms } from './room.mjs';
 
-const file = f => fs.readFileSync(path.join(APP, f), 'utf8'), esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), fill = (html, x) => html.replace(/\{\{(\w+)\}\}/g, (_, k) => esc(x[k]));
+const file = f => fs.readFileSync(path.join(APP, f), 'utf8'), HOMEPAGE = JSON.parse(file('package.json')).homepage.replace(/\/+$/, ''), esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), fill = (html, x) => html.replace(/\{\{(\w+)\}\}/g, (_, k) => esc(x[k]));
 const RULES = own => `default-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors ${own ? "'self'" : "'none'"}`;
 const reply = (status, body, headers = {}) => new Response(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', ...headers } });
 const json = (x, status = 200, headers) => reply(status, JSON.stringify(x ?? {}), { 'Content-Type': 'application/json; charset=utf-8', ...headers }), html = (t, { status = 200, own = false } = {}) => reply(status, t, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': RULES(own) }), go = (to, cookies = []) => { const r = reply(302, null, { Location: to }); for (const c of cookies) r.headers.append('Set-Cookie', c); return r };
 const text = async (req, most) => { if (+req.headers.get('content-length') > most) throw new Trouble('That is too much at once.'); const t = await req.text(); if (t.length > most) throw new Trouble('That is too much at once.'); return t };
 // What the library page needs to know about where it is: it is the website, and nobody asks YouTube from here.
-const onSite = (t, who) => t.replace('<html lang="en">', `<html lang="en" data-site="${who ? 'in' : 'out'}">`);
+const onSite = (t, who, wide) => t.replace('<html lang="en">', `<html lang="en" data-site="${who ? 'in' : 'out'}"${wide ? ' data-wide' : ''}>`);
 
 export async function website(env) {
   const db = await database(env), all = rooms(db), house = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : env.RECOMPOSER_SITE; let doors = new Map();
   const door = site => { if (!doors.has(site)) doors.set(site, people(db, env, site)); return doors.get(site) };
+  // Flow and Edits run several YouTube players at once, and hear some that are not in view. YouTube wants one at a time, in view, on a page for everybody. So
+  // the site plays with the page in cuts/, and these two open only for the accounts that whoever runs the site names in RECOMPOSER_FLOW.
+  const rooms_ = (env.RECOMPOSER_FLOW ?? '').toLowerCase().split(/[\s,]+/).filter(Boolean), wide = who => !!who && (rooms_.includes('all') || rooms_.includes(who.email?.toLowerCase()));
   // The part of the site that needs nobody
   const open = {
     '/privacy': () => html(file('site/privacy.html')),
-    '/play': (req, u, who) => html(onSite(file('cuts/index.html'), who), { own: true }),
+    '/play': (req, u, who) => html(onSite(file('cuts/index.html'), who, wide(who)), { own: true }),
   };
 
   return async req => {
@@ -73,9 +76,10 @@ export async function website(env) {
         if (GET[p]) return json(await ask(() => GET[p](q))); if (m = p.match(/^\/api\/video\/([\w-]{11})$/)) return json(await ask(() => video(m[1], q.kind, q.length)));
         if (m = p.match(/^\/frames\/([\w+~/-]+)\.jpg$/)) { const at = await ask(() => { const [id, second] = pictured(m[1]); return id && [id, Math.max(1, Math.min(3, Math.round(second/((known(id)?.dur || 200)/4))))] }); return at ? reply(302, null, { Location: `https://i.ytimg.com/vi/${at[0]}/hq${at[1]}.jpg`, 'Cache-Control': 'private, max-age=3600' }) : reply(404, null) }
         if (open[p]) return open[p](req, u, who);
-        if (p === '/' && (!who || u.searchParams.has('cut'))) return html(onSite(file('site/index.html'), who)); if (p === '/') return open['/play'](req, u, who);
+        if (p === '/' && (!who || u.searchParams.has('cut'))) return html(onSite(file('site/index.html'), who).replaceAll(HOMEPAGE, site)); if (p === '/') return open['/play'](req, u, who);
         if (p === '/account' || p === '/library' || p.startsWith('/video/')) { if (!who) return go(`/enter?to=${encodeURIComponent(p + u.search)}`); if (p === '/account') return html(file('site/account.html')) }
-        const got = p === '/' ? null : page(p); return got ? /html/.test(got[1]) ? html(onSite(String(got[0]), who), { own: true }) : reply(200, got[0], { 'Content-Type': `${got[1]}; charset=utf-8`, 'Cache-Control': 'public, max-age=300' }) : html(file('site/lost.html'), { status: 404 }) }; return await out();
+        if ((p === '/flow' || p === '/edits') && !wide(who)) return go(who ? '/' : `/enter?to=${encodeURIComponent(p + u.search)}`);
+        const got = p === '/' ? null : page(p === '/flow' ? '/' : p); return got ? /html/.test(got[1]) ? html(onSite(String(got[0]), who, wide(who)), { own: true }) : reply(200, got[0], { 'Content-Type': `${got[1]}; charset=utf-8`, 'Cache-Control': 'public, max-age=300' }) : html(file('site/lost.html'), { status: 404 }) }; return await out();
     } catch (e) {
       const known = e instanceof Trouble || e instanceof SyntaxError || e instanceof URIError; if (!known) console.error(e); const say = e instanceof Trouble ? e.message : known ? 'That cannot be read.' : 'Something went wrong here. Try it once more.', status = e instanceof Trouble ? 422 : known ? 400 : 500;
       return post || p.startsWith('/api/') ? json({ error: say }, status) : html(fill(file('site/trouble.html'), { say }), { status }) } };

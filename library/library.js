@@ -9,7 +9,7 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), clock = (t, fine) => { c
 const long = s => s >= 3600 ? `${Math.floor(s/3600)} h ${Math.round(s % 3600/60)} min` : s >= 90 ? `${Math.round(s/60)} min` : `${Math.round(s)} s`, many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, big = t => t[0].toUpperCase() + t.slice(1);
 const SITE = !!document.documentElement.dataset.site, PLAY = SITE ? 'Play it' : 'Play it in Flow', finger = matchMedia('(pointer: coarse)').matches;
 const inFlow = parent !== window, before_ = (() => { try { const u = new URL(document.referrer); return u.origin === location.origin && !/^\/(library|video|account|connect|enter)/.test(u.pathname) } catch { return false } })(), KIND = { song: 'music', talk: 'talks' };
-const flow = q => { const u = '/?' + new URLSearchParams(Object.entries(q).filter(([, v]) => v)); (inFlow ? parent : window).location.href = u };
+const flow = q => { const u = (SITE && inFlow ? '/flow?' : '/?') + new URLSearchParams(Object.entries(q).filter(([, v]) => v)); (inFlow ? parent : window).location.href = u };
 let sayT; function say(text, act, does) { const s = $('#say'); s.replaceChildren(text); if (act) { const b = el('button', '', act); b.onclick = () => { s.classList.remove('on'); does() }; s.append(b) } s.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => s.classList.remove('on'), act ? 9000 : 4000) }
 const trouble = e => say(e.message);
 
@@ -25,7 +25,7 @@ const wants = s => (!L.kind || KIND[s.kind] === L.kind) && (!L.set || s.sets.inc
 const visits = () => L.data.past.filter(x => (L.past === 'left' ? x.left : x.days > 1) && (!L.kind || KIND[x.kind] === L.kind) && (!L.q || plain(L.q).split(/\s+/).every(w => plain(`${x.title} ${x.by}`).includes(w)))), here = x => x.id && L.data.sources.find(s => s.id === x.id && s.parts.length);
 const focus = seen => L.q || L.past ? { src: seen.map(s => s.id).join(',') } : { kind: L.kind || 'all', feel: L.feel, set: L.set, hit: L.hit, by: L.by };
 
-async function list() { $('#one').hidden = true; $('#list').hidden = false; $('.back', $('#list')).textContent = SITE ? 'Play' : 'Back to Flow'; document.title = 'Library, Recomposer'; stop(); L.data = await get('/api/shelf'); show() }
+async function list() { $('#one').hidden = true; $('#list').hidden = false; $('.back', $('#list')).textContent = SITE && !inFlow ? 'Play' : 'Back to Flow'; document.title = 'Library, Recomposer'; stop(); L.data = await get('/api/shelf'); show() }
 function show() { groups(); wishes(); coming(); rows() }
 function groups() {
   const all = L.data.sources, count = change => { const old = { ...L }; Object.assign(L, change); const n = L.past ? visits().length : all.filter(wants).reduce((n, s) => n + shown(s).length, 0); Object.assign(L, old); return n };

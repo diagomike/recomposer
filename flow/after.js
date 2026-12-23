@@ -4,7 +4,7 @@
 const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: 'down', slot: null };
 {
   const keyOf = x => x.take ? null : x.v?.key ?? x.on.song, srcOf = x => x.take ? x.take.id : x.v ? x.v.cuts.find(c => c.hit).src : songOf(x).src, song = x => !x.v && !x.take;
-  const own = { feed, near, arrive, ahead, show, next, mode, close, bar, go, credit };
+  const own = { feed, near, arrive, ahead, show, next, mode, close, bar, go, credit }, HOME = location.pathname, SITE = !!document.documentElement.dataset.site;      // on the website this page has an address of its own
   // The category you are in, what was open before it, and the feelings that lead back there.
   const asked = new URLSearchParams(location.search), lone = asked.get('feel') && [...asked].every(([k, v]) => k === 'feel' || k === 'at' || (k === 'kind' && v === 'all')), Cat = { on: lone ? asked.get('feel') : null, home: lone ? '?' : location.search || '?', feels: null };
 
@@ -21,7 +21,7 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
   // Another part of the library takes the place of this one. The music goes over into it as from one hit to the next.
   async function enter(name) {
     const d = await fetch('/api/edits' + (name ? '?feel=' + encodeURIComponent(name) : Cat.home)).then(r => r.json()).catch(() => null); if (!d?.voices.length && !Object.values(d?.songs ?? {}).some(s => s.only?.length)) return hint('Nothing is in there yet.', 3000), false;
-    leave(); Lane.slot = Lane.last = Lane.row = null; Lane.rows.clear(); Lane.items.clear(); variants.clear(); Object.assign(E, { songs: d.songs, voices: d.voices, lanes: d.lanes }); Object.assign(E.media, d.media); Cat.on = name; S.kept = false; S.i = 0; feed(); history.replaceState(null, '', name ? '/?feel=' + encodeURIComponent(name) : '/' + (Cat.home === '?' ? '' : Cat.home)); return true }
+    leave(); Lane.slot = Lane.last = Lane.row = null; Lane.rows.clear(); Lane.items.clear(); variants.clear(); Object.assign(E, { songs: d.songs, voices: d.voices, lanes: d.lanes }); Object.assign(E.media, d.media); Cat.on = name; S.kept = false; S.i = 0; feed(); history.replaceState(null, '', HOME + (name ? '?feel=' + encodeURIComponent(name) : Cat.home === '?' ? '' : Cat.home)); return true }
   const into = async name => { if (!await enter(name)) return; if (S.mode !== 'flow') mode('flow', true); show(0) };
   // With a part of the library open, down goes to the next talk or song, where you last were in it.
   near = (i, d) => { if (!E.lanes || S.kept) return own.near(i, d); const n = S.feed.length, here = srcOf(S.feed[i]); let j = i; for (let k = 0; k < n; k++) { j = (j + d + n) % n; if (srcOf(S.feed[j]) !== here) break } const there = srcOf(S.feed[j]); if (there === here) return own.near(i, d); const last = Lane.last?.get(there); return last !== undefined && srcOf(S.feed[last]) === there ? last : S.feed.findIndex(x => srcOf(x) === there) };
@@ -117,7 +117,7 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
   const WISH = { talk: ['It begins too late', 'It ends too soon', 'Make it shorter', 'Find more like this'], song: ['It opens up too early', 'It opens up too late', 'Take another part of it', 'Find more like this'] }, called = t => { field.placeholder = t; field.setAttribute('aria-label', t) };
   function wish() { if (!sheet.open) sort(); if (!T.of) return sheet.close(); T.wish = true; T.at = -1; sheet.classList.add('wish'); field.value = ''; called('What should be different?'); list(); if (!T.finger) field.focus() }
   change.onclick = wish;
-  async function ask(text, key) { if (!text) return; const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, key }) }).then(r => r.json()).catch(() => null); if (!r?.link) return; sheet.close(); location.href = r.link; hint('Claude opens with your words in it. Press Enter there.', 6000) }
+  async function ask(text, key) { if (!text) return; const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, key }) }).then(r => r.json()).catch(() => null); if (!r?.link) return; sheet.close(); if (SITE) return hint('Kept for Claude. You read in the library what it did.', 6000); location.href = r.link; hint('Claude opens with your words in it. Press Enter there.', 6000) }
   // What goes out is made in the library, over the page of the talk or the song it is from.
   function out() { const x = now(), key = S.mode !== 'keys' && keyOf(x); if (!key) return hint('Keep it first, then you can share it.', 3000); if (sheet.open) sheet.close(); room(`/video/${srcOf(x)}?t=${Math.floor(x.v ? x.v.cuts.find(c => c.hit).a : landOf(x).a)}&share=${encodeURIComponent(key)}`) }
   send.onclick = out;

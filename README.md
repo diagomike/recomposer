@@ -51,6 +51,12 @@ Beside the feelings stand three dots: your own categories. Type a name, like #jo
 
 In the library you search, choose a group and play only that. Open a talk to read its words, drag over what hits you, then over what leads up to it, and keep it. "Ask Claude" hands your wish to Claude.
 
+## On your phone
+
+The website plays your hits as well, on whatever you have in your hand. Sign in there with Google, then press Connect in the library of the app, or tell Claude: "Connect my Recomposer to my account." From then on your set, your marks and your categories are the same in both places, and the app still works when you are offline.
+
+You can ask for things there too. "It begins too late", under the three dots of a cut, waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
+
 ## Edits
 
 The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow is led by a voice, an edit by a picture. They have their own page, Edits, beside Flow and Library.
@@ -76,17 +82,19 @@ Measured against 25 songs whose landings were set by sound, 14 were within two s
 
 ## What stays with you
 
-Everything of yours is in one folder, `Recomposer` in your home folder: your set (`mine.txt`), what hit you (`marks.jsonl`) and what YouTube said about the videos you looked at. The videos you make are in there under `made`. The app answers your own computer only. It asks YouTube for videos and searches there for songs by title and artist, and it asks lrclib.net for the times of a song's lines the same way. Nothing else leaves. If Claude reads your YouTube history for you, what it takes out of it stays in that folder too (`history.json`).
+Everything of yours is in one folder, `Recomposer` in your home folder: your set (`mine.txt`), what hit you (`marks.jsonl`) and what YouTube said about the videos you looked at. The videos you make are in there under `made`. The app answers your own computer only. It asks YouTube for videos and searches there for songs by title and artist, and it asks lrclib.net for the times of a song's lines the same way. If Claude reads your YouTube history for you, what it takes out of it stays in that folder too (`history.json`).
+
+Nothing else leaves, unless you connect an account. Then your set, your marks and `history.json` are kept there as well. What you asked YouTube about, your videos and your films stay on the computer. On your account page you can download all of it, disconnect a computer and delete the account.
 
 ## Limits, said plainly
 
-- It plays through YouTube's own player and downloads neither songs nor talks. The Flow view lays two players over each other and draws over them. YouTube's rules for its player ask for one that is not covered or changed, so treat this as something for yourself, and do not put the Flow view on a public website.
+- It plays through YouTube's own player and downloads neither songs nor talks. The Flow view lays two players over each other and draws over them. YouTube's rules for its player ask for one that is not covered or changed, so treat this as something for yourself, and do not put the Flow view on a public website. The website plays with a page of its own instead, with one player in view and nothing over it.
 - YouTube does not offer the replay graph and the words officially. Recomposer reads them as a browser does. That can stop working any day, and YouTube may ask for a break when you look at a lot at once.
 - A video whose owner does not allow playing outside YouTube cannot be in a set.
 - Automatic captions mishear. Listen before you share a hit.
 
 ## Join in
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). A set is a text file, explained in [sets/README.md](sets/README.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). A set is a text file, explained in [sets/README.md](sets/README.md). To run the website with accounts yourself, see [cloud/README.md](cloud/README.md).
 
 The code is free to use under the MIT license. Songs, talks and their titles belong to the people who made them.

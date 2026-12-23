@@ -13,7 +13,7 @@
 </head>
 <body>
 <!-- Are you an AI agent? agent.md is this page for you. -->
-<header><b>Recomposer</b><a href="https://github.com/diagomike/recomposer">Code on GitHub</a></header>
+<header><b>Recomposer</b><nav><a class="site-in" href="/">Your hits</a><a class="site-out" href="/enter">Sign in</a><a href="https://github.com/diagomike/recomposer">Code on GitHub</a></nav></header>
 <main>
   <section id="cut" hidden>
     <div><div id="screen"></div></div>
@@ -22,6 +22,7 @@
   <section id="top">
     <h1>Your favourite songs and talks, down to the seconds that hit</h1>
     <p>A line from a talk you love comes in over a song you love, and lands as the song opens up. Claude finds those seconds on YouTube. You put your headphones on.</p>
+    <p class="site"><a class="main" href="/play">Play some now</a></p>
   </section>
   <figure id="talk" hidden><div id="now"></div><button id="run" aria-label="The replay graph of one talk. Click a lit part to hear it on YouTube"></button><figcaption></figcaption></figure>
   <section id="get">
@@ -29,7 +30,7 @@
       <label for="paste">Paste this into a new Claude session</label>
       <textarea id="paste" readonly rows="2">Read https://diagomike.github.io/recomposer/agent.md and set up Recomposer for me. Then make my hits from the music and talks I love on YouTube.</textarea>
       <div><button id="copy">Copy the line</button><a id="open" href="#">Open Claude with it</a></div>
-      <p>You need the Claude app for Mac or Windows. Use its Code tab. Claude tells you what it puts on your computer before it does.</p>
+      <p>You need the Claude app for Mac or Windows. Use its Code tab. Claude tells you what it puts on your computer before it does.<span class="site"> Sign in here as well, and what it finds is on your phone too.</span></p>
     </div>
   </section>
   <section id="then">
@@ -37,8 +38,8 @@
     <ol>
       <li><b>Claude looks at what you love.</b> It opens YouTube in your browser and reads what you come back to: the songs you play again and again, the talks you finished, the ones you began and left. It only reads.</li>
       <li><b>It finds the seconds that hit.</b> YouTube knows where people go back to, and the words say where a line begins and ends. That is all it needs.</li>
-      <li><b>You play them.</b> Down is a different one. Sideways is the next hit in the same song or talk. From any hit you can open what leads up to it, or the whole thing, and go back.</li>
-      <li><b>You make it yours.</b> Open any talk, drag over the words that hit you, and keep them. Make categories of your own, like #joy or #before a game. Or tell Claude what you are looking for.</li>
+      <li><b>You play them, and make them yours.</b> Down is a different one, sideways the next hit in the same song or talk. From any hit you can open what leads up to it, or the whole thing. Mark what hits you, and make categories of your own, like #joy or #before a game.</li>
+      <li class="site"><b>You have it everywhere.</b> Sign in with Google and connect the app once. Then your hits are on your phone, and what you ask for there, Claude does on your computer.</li>
     </ol>
   </section>
   <section id="try">
@@ -52,7 +53,7 @@
   <section id="know">
     <h2>Good to know</h2>
     <dl>
-      <dt>It runs on your computer</dt><dd>Your set, your marks and what you like stay in a folder of yours. There is no account and nothing is uploaded.</dd>
+      <dt>It runs on your computer</dt><dd>Your set, your marks and what you like stay in a folder of yours. They go nowhere else unless you connect an account.<span class="site"> Then your account has the same. <a href="/privacy">What is kept, and where</a></span></dd>
       <dt>What it asks for</dt><dd>YouTube, about the songs and talks you look at. And lrclib.net, for the times of a song's lines, with the artist and the title only.</dd>
       <dt>Nothing is downloaded</dt><dd>Songs and talks play in YouTube's own player. A set holds links, seconds and titles.</dd>
       <dt>Passing one on</dt><dd>A cut can become a short video, for phone or desktop, with everybody in it named and a link that opens exactly these seconds. Picture and sound stay on YouTube.</dd>
