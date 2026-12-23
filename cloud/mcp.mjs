@@ -8,9 +8,8 @@ import { keepHit, keepSong } from '../lib/keep.mjs';
 import { finish, join } from '../lib/line.mjs';
 import { speak } from '../lib/mcp.mjs';
 import { Trouble } from '../lib/net.mjs';
-import { tag } from '../lib/set.mjs';
-import { mark, sets } from '../lib/store.mjs';
-import { FEEL, KIND, object, of, secs, SET, TAGS, text, time, TOOLS } from '../lib/tools.mjs';
+import { mark } from '../lib/store.mjs';
+import { FEEL, group, KIND, object, of, secs, SET, TAGS, text, time, TOOLS } from '../lib/tools.mjs';
 import { videoId } from '../lib/youtube.mjs';
 
 const VERSION = JSON.parse(fs.readFileSync(path.join(APP, 'package.json'), 'utf8')).version, same = n => TOOLS.find(t => t.name === n), LENGTH = time('How long the whole video is.');
@@ -31,7 +30,7 @@ const tools = site => [
     run: ({ hits }) => each(hits, 20, async ({ pieces, length, ...h }) => { const k = await keepHit({ ...h, length: length && secs(length), pieces: pieces.map(p => ({ a: secs(p.from), b: secs(p.to), hit: !!p.hit })) }); finish(k); return `Saved [${k.key}] ${k.title ?? k.who} (${k.feel}), ${k.seconds} s in all.` }) },
   same('categories'), same('remove'), same('done'),
   { name: 'open', title: 'Where it plays', reads: true, description: 'The address where they can play their hits, or one group of them, on any device they are signed in on. Give it to them.', input: object({ kind: KIND, feel: FEEL, set: text('A set by its name'), by: text('A person or a show'), hit: { type: 'boolean', description: 'Only what hit them' }, keys: of({ type: 'string' }, 'Only these'), link: text('Only what is saved from this video'), at: text('The key to start with'), room: text('play plays the hits, library shows everything', { enum: ['play', 'library'] }) }),
-    run({ kind, feel, set, by, hit, keys, link, at, room = 'play' } = {}) { const name = set && (sets().find(s => s.name === set || s.title === set)?.name ?? set), q = new URLSearchParams(Object.entries({ kind, feel: feel && tag(feel), set: name, by, hit: hit && '1', keys: keys?.join(','), src: link && videoId(link), at }).filter(([, v]) => v)).toString(); return room === 'library' ? `${site}/library` : `${site}/${q ? '?' + q : ''}` } },
+    run({ kind, feel, set, by, hit, keys, link, at, room = 'play' } = {}) { return room === 'library' ? `${site}/library${group({ kind, feel, set, by, hit })}` : `${site}/${group({ kind, feel, set, by, hit, keys, src: link && videoId(link), at })}` } },
 ];
 const about = site => `Recomposer cuts the songs and talks a person loves down to the seconds that hit. This is their own folder on ${site}, the same on every device of theirs.
 Read guide once before you choose or save anything. Then: library for what is there and what they asked for; save_songs and save_hits; open for the address where it plays.
