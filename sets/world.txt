@@ -9,8 +9,8 @@ land 146.2-183 135.82
 song countingstars hT_nvWreIhg OneRepublic | Counting Stars
 feel alive
 bed sUTdaqV8SLs
-land 73.49-111.5 53.49
-land 46.08-64.1 26.08
+land 73.49-111.5 74.09
+land 46.08-64.1 46.68
 song 7years LHCob76kigA Lukas Graham | 7 Years
 feel alive, love
 bed 4HKrXqjD9SU
@@ -24,18 +24,18 @@ land 183.82-217.1 183.82
 song unstoppable YaEG2aWJnZ8 Sia | Unstoppable
 feel fight, alive
 bed 6OPtCmU1U-0
-land 38.62-78 38.62
-land 97.31-147.3 97.31
+land 38.62-78 40
+land 97.31-147.3 98.69
 song fightsong xo1VInw-SKc Rachel Platten | Fight Song
 feel fight, alive
 bed _NWHfJW7MZo
-land 31.53-68.5 28.53
-land 88.81-138.8 85.81
+land 31.53-68.5 31.53
+land 88.81-138.8 88.81
 song believer 7wtfhZwyrcc Imagine Dragons | Believer
 feel fight
 bed Be5I_wI_uVk
-land 55.34-73.3 52.34
-land 195.87-213.9 192.87
+land 55.34-73.3 55.34
+land 195.87-213.9 195.87
 song rollingin rYEDA3JcQqw Adele | Rolling in the Deep
 feel fight, loss
 bed bbYd07Nf-dI
@@ -49,8 +49,8 @@ land 192.9-242.9 192.9
 song allme 450p7goxZqg John Legend | All of Me
 feel love, calm
 bed VOUppnIyFbQ
-land 47.97-98 25.97
-land 213.78-249.8 191.78
+land 47.97-98 47.97
+land 213.78-249.8 213.78
 song saywont 0yW7w8F2TVA James Arthur | Say You Won't Let Go
 feel love, calm
 bed BcmV7uqCeng
@@ -59,13 +59,13 @@ land 181.38-199.4 181.38
 song somethingjust FM7MFYoylVs The Chainsmokers & Coldplay | Something Just Like This
 feel love, alive
 bed XhmSeMJ_TpA
-land 63.08-87.7 60.08
-land 28.54-78.5 25.54
+land 63.08-87.7 63.08
+land 28.54-78.5 28.54
 song seeagain RgKAFK5djSk Wiz Khalifa | See You Again
 feel loss, love
 bed eV-K0Sdunnw
-land 196.93-220.9 187.93
-land 65.04-87.2 56.04
+land 196.93-220.9 196.59
+land 65.04-87.2 64.7
 song someoneloved zABLecsR5UE Lewis Capaldi | Someone You Loved
 feel loss, love
 bed 1_AC2tbBTSw
@@ -99,8 +99,8 @@ land 180.68-198.7 180.68
 song hymnfor YykjpeuMNEk Coldplay | Hymn For The Weekend
 feel joy, alive
 bed ILEV_049iJ4
-land 102.87-130.3 102.87
-land 173.37-198.9 173.37
+land 102.87-130.3 100.15
+land 173.37-198.9 170.65
 song vivala dvgZkm1xWPE Coldplay | Viva La Vida
 feel beyond, alive
 bed lDxDQcsADKM
@@ -109,8 +109,8 @@ land 180.8-204.8 180.8
 song takeme PVjiKRfKpPI Hozier | Take Me To Church
 feel beyond, love
 bed yDdITJRoRbA
-land 51.61-89 37.61
-land 121.73-153 107.73
+land 51.61-89 49.16
+land 121.73-153 119.28
 song runaway d_HlPboLRL8 AURORA | Runaway
 feel beyond, calm
 bed 8wV9vT2L72k
@@ -119,8 +119,8 @@ land 222.38-240.8 222.38
 song lether RBumgq5yVrA Passenger | Let Her Go
 feel loss, calm
 bed 5z4VwO0aZaU
-land 25.95-55.8 25.95
-land 192.02-242 192.02
+land 25.95-55.8 26.5
+land 192.02-242 192.57
 
 voice imnot fight Kobe Bryant
 title I'm not negotiating with myself
