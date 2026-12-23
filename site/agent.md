@@ -12,7 +12,7 @@ Before you put anything on their computer, say what it is in a sentence or two a
 
 Then look at what you have.
 
-**The tools `library`, `look`, `read` and `save_hits` of Recomposer are there.** It is set up already. Go on to the work.
+**The tools `library`, `history`, `look`, `read` and `save_hits` of Recomposer are there.** It is set up already. Go on to the work.
 
 **You have a shell on their own computer** (the Code tab of the Claude app, or Claude Code).
 
@@ -29,7 +29,7 @@ Then look at what you have.
 
 Read the skill first. It says what a hit is, how to read what they love on YouTube, and in which order to work. It is the tool `guide`, the file `skills/recomposer/SKILL.md` in the folder, or [SKILL.md](SKILL.md) here.
 
-In short: look at what they liked and watched on YouTube, in the browser where they are signed in, reading only. Save the first eight to twelve songs and open the app at once, so that they can listen while you go on. Then read the talks they loved to the end, and save the lines that hit with what leads up to them. Do not ask what they want before you start. Build something, open it, and let them react.
+In short: read what they come back to on YouTube, in the browser where they are signed in, reading only: the songs they play on many days, the talks they finished, the ones they began and left. Save the songs, the most loved first, and open the app at once, so that they can listen while you go on. Then read the talks they loved to the end, and save the lines that hit with what leads up to them. Do not ask what they want before you start. Build something, open it, and let them react.
 
 ## What always holds
 

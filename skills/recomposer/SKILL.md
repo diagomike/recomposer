@@ -19,7 +19,7 @@ Not a hit: advice, definitions, numbers, explanations, lists, somebody else's qu
 
 Three to eight from an hour. More only while they are as strong as the others.
 
-Say with it what somebody has to know first, if anything (`need`: "Gianna was his daughter. She was 13."), and what it is good for (`tags`: grief, before a game, cannot sleep). That is how it is found again.
+Say with it what somebody has to know first, if anything (`need`: "Gianna was his daughter. She was 13."). It stands under the name while the cut begins, so keep it to one short sentence. Say what it is good for too (`tags`: grief, before a game, cannot sleep). Each of these is a category in the app that can be played by itself.
 
 **In a song** it is the second where everything opens: the first chorus, the drop, the last chorus when it all comes back. Recomposer finds it. You give the link and the feelings, the main one first:
 
@@ -34,8 +34,8 @@ Say with it what somebody has to know first, if anything (`need`: "Gianna was hi
 ## The order of work
 
 1. `library`. It shows what is there, what hit them, and what they asked for inside the app. What hit them says more about them than anything else.
-2. Look at what they love on YouTube (below).
-3. `save_songs` with the first eight to twelve songs, then `open` at once. They can listen while you go on, and new hits show up by themselves.
+2. `history`, and if it is empty, look at what they love on YouTube (below).
+3. `save_songs` with everything they love, the most loved first, then `open` at once. They can listen while you go on, and new hits show up by themselves.
 4. The talks they loved: `look`, `read` to the end, `save_hits`.
 5. Something new, near what they love: another talk with somebody they liked, the same feeling from another country, the most watched of its kind. Save it with the set "To explore", so that it stays apart from their own.
 6. Say in a sentence or two how much there is and what to play first. No list, no summary of the talks.
@@ -44,26 +44,32 @@ A first set is good with 20 to 30 songs and four to eight talks. Do not ask what
 
 ## Looking at their YouTube
 
-It is private, so it only shows in a browser where they are signed in: Claude in Chrome is their own Chrome, and the built-in browser may need them to sign in first. If a sign-in page comes up, they do that themselves. You never type a password.
+Call `history` first. If it knows them already, start from what it says. If it does not, read `history.md` beside this file (`guide` with the part `history`): it takes what they play again and again, the talks they finished, the ones they began and left, and the channels they follow, out of the page where they are signed in. That says far more than their likes do. Hand it over with `history`, so that every later conversation knows it too.
 
-- What they liked: `https://www.youtube.com/playlist?list=LL`
-- What they liked in YouTube Music: `https://music.youtube.com/playlist?list=LM`
-- What they watched: `https://www.youtube.com/feed/history`
-- Their own playlists: `https://www.youtube.com/feed/playlists`
+It is private, so it shows only in a browser where they are signed in: Claude in Chrome is their own Chrome, and the built-in browser may need them to sign in first. If a sign-in page comes up, they do that themselves. You never type a password. Only read. Never like, subscribe, comment, clear or change anything. Take songs, talks and films only. Everything else in there is theirs: do not mention it and do not write it down.
 
-YouTube Music does not work in every country. The other three are enough.
+If the history is switched off, `https://www.youtube.com/playlist?list=LL` is what they liked and `https://www.youtube.com/feed/playlists` are their own playlists. No browser, or they would rather not? Ask for the links of a few songs and two talks, or of a public playlist, which `search` can read.
 
-A page shows more as you scroll. Run this in it first, and raise the 12 for a longer list:
+You need no links: `look` and `save_songs` find a video by its title with the artist. Give `save_songs` everything they love at once, up to 60, the most loved first. The first come at once, the others stand in line and come in by themselves, also when YouTube wants a break. `library` says how many are waiting.
 
-```js
-for (let i = 0; i < 12; i++) { scrollBy(0, 4000); await new Promise(r => setTimeout(r, 900)) } document.querySelectorAll('a[href*="watch?v="]').length
-```
+## Categories
 
-Then read the page as text (`get_page_text` in Claude in Chrome). You need no links: `look` and `save_songs` find a video by its title with the artist, as it stands there.
+Every cut has one of the seven feelings, because that decides which songs go under it. On top of that it can be in as many categories as fit: #reasoning, #before a game, #my father. They make their own in the app, with the three dots beside the feelings, and so can you.
 
-What comes back often tells more than one like: the same artist again and again, a talk they returned to. Take songs and talks only. Everything else in there is theirs: do not mention it and do not write it down. Only read. Never like, subscribe, comment, clear or change anything.
+- `library` lists the ones that are there. Use those before you make a new one.
+- New cuts take them as `tags` in `save_hits` and `save_songs`. For cuts that are saved, `categories` puts them in or takes them out.
+- One or two for a cut, in plain words that somebody would look for. A category with one cut in it helps nobody.
+- When they ask you to fill one: look at what they put in themselves and what it has in common, add what is in the library already, then find more.
+- `open` with `feel` plays a category, just like a feeling.
 
-No browser, or they would rather not? Ask for the links of a few songs and two talks, or of a public playlist, which `search` can read.
+## When it is how somebody thinks
+
+Some people are moved by a good step in an argument. Then the hit is the turn: the question that has no answer, the example that breaks the claim, the word that is taken apart. What leads up to it is the whole step, so it may run 10 to 35 seconds: the claim, what is assumed for a moment, then the turn. Somebody who never saw the talk has to be able to follow it.
+
+- Keep the small words that make it honest: suppose, if, "that is not to say". Without them somebody seems to claim what they only tried out.
+- What the other one said before goes into the first piece, in their own voice, or into `need`, in one fair sentence.
+- If the other one gives in, or laughs, keep that. End before anybody explains it.
+- Look for a small world made up to test an idea, a contradiction inside the other one's view, two things that are usually mixed up, a question that hides an assumption.
 
 ## When they ask for something
 
