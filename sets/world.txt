@@ -1,5 +1,126 @@
-# Talks everybody should hear once, cut down to the moments that land. Titles and times only.
+# Talks everybody should hear once and songs nearly everybody knows, cut down to the moments that land. Titles and times only.
 set World
+
+song nights UtF6Jej8yb4 Avicii | The Nights
+feel alive, beyond
+bed 8emAyxbeYGk
+land 35.72-87 25.34
+land 146.2-183 135.82
+song countingstars hT_nvWreIhg OneRepublic | Counting Stars
+feel alive
+bed sUTdaqV8SLs
+land 73.49-111.5 53.49
+land 46.08-64.1 26.08
+song 7years LHCob76kigA Lukas Graham | 7 Years
+feel alive, love
+bed 4HKrXqjD9SU
+land 19.69-37.7 19.69
+land 204.03-231.2 204.03
+song titanium JRfuAukYTKg David Guetta | Titanium
+feel fight, alive
+bed f7tbL5jn3Ug
+land 46.63-79.5 46.63
+land 183.82-217.1 183.82
+song unstoppable YaEG2aWJnZ8 Sia | Unstoppable
+feel fight, alive
+bed 6OPtCmU1U-0
+land 38.62-78 38.62
+land 97.31-147.3 97.31
+song fightsong xo1VInw-SKc Rachel Platten | Fight Song
+feel fight, alive
+bed _NWHfJW7MZo
+land 31.53-68.5 28.53
+land 88.81-138.8 85.81
+song believer 7wtfhZwyrcc Imagine Dragons | Believer
+feel fight
+bed Be5I_wI_uVk
+land 55.34-73.3 52.34
+land 195.87-213.9 192.87
+song rollingin rYEDA3JcQqw Adele | Rolling in the Deep
+feel fight, loss
+bed bbYd07Nf-dI
+land 56.02-81.8 56.02
+land 208.92-226.9 208.92
+song thousandyears rtOvBOTyX00 Christina Perri | A Thousand Years
+feel love, calm
+bed LZQtxcc-C3c
+land 53.53-82.8 53.53
+land 192.9-242.9 192.9
+song allme 450p7goxZqg John Legend | All of Me
+feel love, calm
+bed VOUppnIyFbQ
+land 47.97-98 25.97
+land 213.78-249.8 191.78
+song saywont 0yW7w8F2TVA James Arthur | Say You Won't Let Go
+feel love, calm
+bed BcmV7uqCeng
+land 70.22-88.2 70.22
+land 181.38-199.4 181.38
+song somethingjust FM7MFYoylVs The Chainsmokers & Coldplay | Something Just Like This
+feel love, alive
+bed XhmSeMJ_TpA
+land 63.08-87.7 60.08
+land 28.54-78.5 25.54
+song seeagain RgKAFK5djSk Wiz Khalifa | See You Again
+feel loss, love
+bed eV-K0Sdunnw
+land 196.93-220.9 187.93
+land 65.04-87.2 56.04
+song someoneloved zABLecsR5UE Lewis Capaldi | Someone You Loved
+feel loss, love
+bed 1_AC2tbBTSw
+land 33.99-62.4 33.99
+land 133.99-173.6 133.99
+song anotherlove MwpMEbgC7DA Tom Odell | Another Love
+feel loss
+bed 61Elpj2DlnM
+land 118.05-142.1 118.05
+land 184.5-208.5 184.5
+song somebodythat 8UVNT4wvIGY Gotye | Somebody That I Used To Know
+feel loss
+bed pLlYAceRxAs
+land 93.02-139.3 93.02
+land 182.74-232.7 182.74
+song lovely V1Pl8CzNzCw Billie Eilish, Khalid | lovely
+feel loss, calm
+bed 0al4LjErt0U
+land 70.58-90 70.58
+land 160.39-184.4 160.39
+song somewhereonly Oextk-If8HQ Keane | Somewhere Only We Know
+feel calm, loss
+bed vj_S3A22noo
+land 112.34-162.3 112.34
+land 45.12-68.4 45.12
+song papaoutai oiKj0Z_Xnjc Stromae | papaoutai
+feel joy, loss
+bed qB_LoOajAF4
+land 31.65-65.7 31.65
+land 180.68-198.7 180.68
+song hymnfor YykjpeuMNEk Coldplay | Hymn For The Weekend
+feel joy, alive
+bed ILEV_049iJ4
+land 102.87-130.3 102.87
+land 173.37-198.9 173.37
+song vivala dvgZkm1xWPE Coldplay | Viva La Vida
+feel beyond, alive
+bed lDxDQcsADKM
+land 68.76-93.8 68.76
+land 180.8-204.8 180.8
+song takeme PVjiKRfKpPI Hozier | Take Me To Church
+feel beyond, love
+bed yDdITJRoRbA
+land 51.61-89 37.61
+land 121.73-153 107.73
+song runaway d_HlPboLRL8 AURORA | Runaway
+feel beyond, calm
+bed 8wV9vT2L72k
+land 50.6-74.8 50.6
+land 222.38-240.8 222.38
+song lether RBumgq5yVrA Passenger | Let Her Go
+feel loss, calm
+bed 5z4VwO0aZaU
+land 25.95-55.8 25.95
+land 192.02-242 192.02
 
 voice imnot fight Kobe Bryant
 title I'm not negotiating with myself
@@ -183,10 +304,10 @@ voice howbeat fight Randy Pausch
 title How to beat the reaper
 tags courage, purpose
 need He had been told he had three to six months to live.
-. RcYv5x6gZTA 114.69-122.72
-* RcYv5x6gZTA 157.34-165.24
-. RcYv5x6gZTA 165.24-182.63
-. RcYv5x6gZTA 193.28-227.85
+. RcYv5x6gZTA 114.92-124.2
+* RcYv5x6gZTA 156.36-166.1
+. RcYv5x6gZTA 166.16-182.15
+. RcYv5x6gZTA 193.4-227.38
 
 voice stilllove fight Steve Jobs
 title I was still in love
@@ -636,17 +757,337 @@ tags enough, gratitude
 . 3qHkcs3kG44 7734.64-7755.28
 . 3qHkcs3kG44 7768.56-7776.16
 
-video g2cQ2kD6lzs 2584 e42222501364345b8e76566673338558222532343822244678a631210123346242222232332111010140253257333566dzn5 Jay Shetty Podcast | KOBE BRYANT'S LAST GREAT INTERVIEW On How To FIND PURPOSE In LIFE, Kobe Bryant & Jay Shetty
+voice somedays calm Kobe Bryant
+title Some days it looks like a swimming pool
+tags acceptance
+. g2cQ2kD6lzs 1006.08-1010.32
+* g2cQ2kD6lzs 1011.68-1014.08
+
+voice emotionscome calm Kobe Bryant
+title Emotions come and go
+tags calm, acceptance
+. g2cQ2kD6lzs 427.28-435.28
+. g2cQ2kD6lzs 435.28-440.56
+* g2cQ2kD6lzs 440.56-447.76
+
+voice theyrestill calm Kobe Bryant
+title They're still there
+tags fear, thoughts
+need He is talking about the free throw that decides the game.
+. g2cQ2kD6lzs 496.88-498.08
+. g2cQ2kD6lzs 499.36-501.44
+* g2cQ2kD6lzs 521.04-525.52
+
+voice gothrough love Kobe Bryant
+title You go through fire for it
+tags purpose
+. g2cQ2kD6lzs 1913.68-1916.88
+* g2cQ2kD6lzs 1916.88-1922.72
+
+voice journeydream beyond Kobe Bryant
+title The journey of a dream
+tags being underestimated
+need Studios had turned down his short film Dear Basketball. It won an Oscar.
+. g2cQ2kD6lzs 2176.08-2178.51
+. g2cQ2kD6lzs 2179.6-2185.28
+* g2cQ2kD6lzs 2205.76-2211.68
+
+voice backin fight Kobe Bryant
+title Back in the gym the next day
+tags discipline
+. g2cQ2kD6lzs 873.84-877.92
+* g2cQ2kD6lzs 883.84-885.92
+
+voice peoplejust alive Kobe Bryant
+title People just like us
+tags hope, courage
+. g2cQ2kD6lzs 2469.44-2474.8
+. g2cQ2kD6lzs 2474.8-2477.12
+* g2cQ2kD6lzs 2481.36-2488.24
+
+voice daddy love Kobe Bryant
+title Daddy
+tags family
+* g2cQ2kD6lzs 2510.16-2515.36
+
+voice alldid fight David Goggins
+title All you did was hide it better
+tags courage
+need He is talking about the hard men he had put far above himself.
+. QIz15aJR3Mw 209.1-216.75
+* QIz15aJR3Mw 216.75-221.93
+
+voice whoare fight Joe Rogan
+title Who are you right now
+tags discipline
+. QIz15aJR3Mw 262.92-274.15
+. QIz15aJR3Mw 279.4-281.74
+* QIz15aJR3Mw 281.74-285.67
+
+voice lostmyself loss David Goggins
+title I lost myself
+tags acceptance
+. QIz15aJR3Mw 453.59-456.02
+* QIz15aJR3Mw 477.29-479.51
+
+voice nextperson loss David Goggins
+title The next person in line
+tags family
+need He is talking about his father.
+. QIz15aJR3Mw 1176.64-1179.67
+* QIz15aJR3Mw 1179.67-1185.39
+
+voice usuallynot calm David Goggins
+title It is usually not your knee
+tags thoughts, family
+need He went back to see the father who had beaten him.
+. QIz15aJR3Mw 1063.9-1068.64
+* QIz15aJR3Mw 1072.24-1076.68
+
+voice yourstruggle fight David Goggins
+title Your struggle made you
+tags courage
+. QIz15aJR3Mw 358.93-366.7
+* QIz15aJR3Mw 366.7-370.54
+
+voice uhaul joy Denzel Washington
+title A U-Haul behind a hearse
+tags enough
+. vpW2sGlCtaE 917.6-921.28
+* vpW2sGlCtaE 934.88-942.08
+
+voice yourenot fight Denzel Washington
+title You're not even trying
+tags courage
+. vpW2sGlCtaE 783.52-788.4
+. vpW2sGlCtaE 788.88-791.54
+* vpW2sGlCtaE 800.56-803.04
+
+voice somethingnever alive Denzel Washington
+title Something you never did
+tags courage
+. vpW2sGlCtaE 805.04-807.28
+* vpW2sGlCtaE 807.28-810.02
+
+voice lovewhat love Denzel Washington
+title I love what I see
+tags hope
+. vpW2sGlCtaE 1127.68-1131.46
+. vpW2sGlCtaE 1133.52-1139.22
+. vpW2sGlCtaE 1140.96-1143.86
+* vpW2sGlCtaE 1145.52-1148.34
+
+voice womanin beyond Denzel Washington
+title A woman in the beauty shop
+tags faith, hope
+. vpW2sGlCtaE 1065.44-1070.87
+. vpW2sGlCtaE 1072.56-1077.52
+. vpW2sGlCtaE 1077.52-1080.96
+* vpW2sGlCtaE 1110.32-1116.96
+
+voice sooneror joy Denzel Washington
+title Sooner or later you get a haircut
+tags hope
+. vpW2sGlCtaE 730.08-734.16
+. vpW2sGlCtaE 734.16-738.16
+* vpW2sGlCtaE 738.16-742.16
+
+voice thankvery joy Denzel Washington
+title Thank you very much, Mr. Washington
+tags being underestimated
+. vpW2sGlCtaE 564.24-568.74
+. vpW2sGlCtaE 626.72-630.34
+* vpW2sGlCtaE 634.96-642.5
+
+voice makeyour calm Admiral McRaven
+title Make your bed
+tags discipline, hope
+. yaQZFhrW0fU 328.24-333.3
+. yaQZFhrW0fU 333.84-341.04
+. yaQZFhrW0fU 356.56-362.89
+* yaQZFhrW0fU 365.12-368.64
+
+voice bysize alive Admiral McRaven
+title By the size of their heart
+tags being underestimated
+. yaQZFhrW0fU 454.16-462.42
+. yaQZFhrW0fU 490.48-495.96
+. yaQZFhrW0fU 500.88-506.24
+* yaQZFhrW0fU 512.8-517.43
+
+voice onedecision beyond Admiral McRaven
+title One decision, one person
+tags purpose
+. yaQZFhrW0fU 139.2-144.32
+. yaQZFhrW0fU 144.96-148.64
+. yaQZFhrW0fU 166.88-172.33
+* yaQZFhrW0fU 172.4-178.64
+
+voice donot fight Admiral McRaven
+title Do not swim away
+tags fear, courage
+. yaQZFhrW0fU 809.76-814
+. yaQZFhrW0fU 814.32-817.68
+* yaQZFhrW0fU 818.4-828.49
+
+voice everyonemade fight Admiral McRaven
+title Everyone made the list
+tags discipline
+need Whoever was too slow was called to a circus at the end of the day.
+. yaQZFhrW0fU 629.2-635.14
+. yaQZFhrW0fU 655.36-660.64
+* yaQZFhrW0fU 660.64-667.68
+
+voice headfirst alive Admiral McRaven
+title Head first
+tags courage
+need The slide for life is a rope from a tower, 30 feet high and 200 feet long.
+. yaQZFhrW0fU 730.32-732.22
+. yaQZFhrW0fU 732.32-737.47
+* yaQZFhrW0fU 761.36-765.12
+
+voice bell fight Admiral McRaven
+title The bell
+tags discipline, courage
+. yaQZFhrW0fU 1079.52-1084.02
+. yaQZFhrW0fU 1084.56-1087.92
+. yaQZFhrW0fU 1102.64-1104.9
+* yaQZFhrW0fU 1106.24-1112.02
+
+voice coldcan joy Matthew McConaughey
+title A cold can of Miller Lite
+tags family, grief
+. wD2cVhC-63I 163.57-167.57
+. wD2cVhC-63I 167.57-170.29
+* wD2cVhC-63I 170.29-173.35
+
+voice someonechase alive Matthew McConaughey
+title Someone to chase
+tags purpose
+. wD2cVhC-63I 114.56-119.7
+. wD2cVhC-63I 120.6-124.49
+* wD2cVhC-63I 124.49-127.3
+
+voice justkeep alive Matthew McConaughey
+title Just keep living
+tags purpose
+. wD2cVhC-63I 251.73-259.25
+. wD2cVhC-63I 259.25-260.47
+* wD2cVhC-63I 260.73-266.54
+
+voice whatwe calm Randy Pausch
+title What we do between
+tags purpose
+need He had been told he had three to six months. This was month nine.
+. RcYv5x6gZTA 166.28-169
+* RcYv5x6gZTA 169-174.51
+
+voice thingswe alive Randy Pausch
+title The things we do not
+tags purpose, courage
+need He was dying of cancer and spoke to people who were just starting.
+. RcYv5x6gZTA 193.4-198.8
+* RcYv5x6gZTA 198.8-200.52
+
+voice someonewith calm Randy Pausch
+title Someone with more
+tags enough
+. RcYv5x6gZTA 261.68-269.02
+. RcYv5x6gZTA 269.72-275.88
+* RcYv5x6gZTA 275.88-278.3
+
+voice herhappiness love Randy Pausch
+title Her happiness was more important than mine
+tags love
+. RcYv5x6gZTA 335.12-336.88
+* RcYv5x6gZTA 336.88-343.22
+
+voice bravestthing calm Stephen Colbert
+title The bravest thing you can do
+tags acceptance, gratitude, grief
+need His father and two brothers died in a plane crash when he was ten.
+. Z85wCAbY2U4 154.15-159.57
+* Z85wCAbY2U4 159.57-167.31
+
+voice theyare love Stephen Colbert
+title They are not alone
+tags grief, love
+. Z85wCAbY2U4 32.69-36.63
+. Z85wCAbY2U4 36.63-42.38
+* Z85wCAbY2U4 42.38-46.71
+
+voice mosthuman beyond Stephen Colbert
+title The most human
+tags grief, acceptance
+. Z85wCAbY2U4 305.28-309.51
+. Z85wCAbY2U4 309.51-313.08
+* Z85wCAbY2U4 313.08-315.17
+
+voice whynot calm Stephen Colbert
+title Why not me?
+tags grief, acceptance, mothers
+. Z85wCAbY2U4 327.71-331.72
+. Z85wCAbY2U4 331.72-341.73
+* Z85wCAbY2U4 346.12-349.57
+
+video g2cQ2kD6lzs 2584 e42222501364345b8e76566673338558222532343822244678a631210123346242222232332111010140253257333566dzn5 Jay Shetty Podcast | KOBE BRYANT'S LAST GREAT INTERVIEW On How To FIND PURPOSE In LIFE   Kobe Bryant & Jay Shetty
 video QIz15aJR3Mw 1200 z5cb52455777a6334333556876667b6443346667abf65667754458996456545555434223565676cb42333653274430001113 JRE Clips | Joe Rogan & David Goggins - Building Mental Toughness
 video Z85wCAbY2U4 363 q444333333322222222222222222233334444456789bdglrwzyvtqmjgecaa988777767777654444444444333322111100000 Palouse Mindfulness | Stephen Colbert / Anderson Cooper interview (6 min version)
 video yaQZFhrW0fU 1167 z56964323322210023343334876688s8632235432235743444476432234944332352122363211135731111112358657bbjcd The University of Texas at Austin | Admiral McRaven addresses the University of Texas at Austin Class of 2014
 video vpW2sGlCtaE 1355 f5322242010021111112347644456ahvzqkkjhhgd96555554668abedchosmec8668bca89b87544354334578aa77768988650 University of Pennsylvania | Penn's 2011 Commencement Address by Denzel Washington
-video wD2cVhC-63I 271 b44210046aadcffjpzxrruutkddc96421000012347666544221111122321233432245677876654444332111123569eltxvf5 Oscars | Matthew McConaughey winning Best Actor, 86th Oscars (2014)
+video wD2cVhC-63I 271 b44210046aadcffjpzxrruutkddc96421000012347666544221111122321233432245677876654444332111123569eltxvf5 Oscars | Matthew McConaughey winning Best Actor   86th Oscars (2014)
 video RcYv5x6gZTA 392 c57876678acdddccccddeefgfeefjorsqlihjkmnooppoooopssrnmmmnnonmmnoopopprssstssrppqrsstwyzyxvrkkmifd740 Carnegie Mellon University | Randy Pausch Inspires Graduates
 video UF8uR6Z6KLc 904 fantomsuoolhjihjjijkklmjgghhjmurkmprqnpoihiiiffgkmkiiqstsomjuzuspnnmigdeddddcfhiknpvxslkjhghiljfc302 Stanford | Steve Jobs' 2005 Stanford Commencement Address
 video uPup-1pDepY 7178 zzd875baah72b7636bd8637d6aaa66788ca7bd9bcab9abaecbdldeajaca9aea98bhjcc8ea67ad7k74655a8ea8865bd361004 The Diary Of A CEO | Gabor Mate: The Childhood Lie That’s Ruining All Of Our Lives., E193
 video csA9YhzYvmk 7053 z3945c76947a7976a7d75545kidbdjqgaic9iba89bhebeikejrrdd976mc886gda95p79e76ddeab6765436374222249d54600 The Diary Of A CEO | The Happiness Expert That Made 51 Million People Happier: Mo Gawdat, E101
 video 3qHkcs3kG44 7916 m85343734f854aacl977f9hb4a40329j874345a6jj3925934i823552368fa54pn3411cf7f64586n36oc9ce77jxds4835452z PowerfulJRE | Joe Rogan Experience #1309 - Naval Ravikant
+video UtF6Jej8yb4 191 pgjlmoqrrrsssstuvvvwxyzzyxxvuttsrrqqqqqqpoonnnnnnnnoopoppoppppppppoonnnnmlllllllkjjiiihggfeedcb97410 AviciiOfficialVEVO | Avicii - The Nights
+video hT_nvWreIhg 283 zmkkkjjkkkkkkkkkjjjjjjjjjkkkkjjjjiiihhhhhhhhhhggggggggggfffffffffffeeeeeeedddddddccccccbbba864321101 OneRepublicVEVO | OneRepublic - Counting Stars
+video sUTdaqV8SLs 263 - Logan Mace | Counting Stars Instrumental- One Republic
+video LHCob76kigA 239 - Lukas Graham | Lukas Graham - 7 Years [Official Music Video]
+video 4HKrXqjD9SU 238 - Rockstar Beats | Lukas Graham - 7 Years (Instrumental)
+video JRfuAukYTKg 245 - David Guetta | David Guetta - Titanium ft. Sia (Official Video)
+video f7tbL5jn3Ug 246 - HolyShitstrumentals1 | David Guetta Ft. Sia - Titanium (Instrumental) [Download]
+video YaEG2aWJnZ8 227 zjkmmoooppqqssvwvyxyxyxvvuutssrrqqppppppppppqqqqqqrqppppoonnnnnmmmlllklkkkkkjjjjjiiihhgffeddcb963100 Sia | Sia - Unstoppable (Official Video - Live from the Nostalgic For The Present Tour)
+video 6OPtCmU1U-0 230 - Walker #57 | Sia - Unstoppable Instrumental (Music Video)
+video xo1VInw-SKc 205 zqrrrrrrrrrsttuuvvvvvutssrrqqqppppoooooooooopppppqppooooonnnmmlllkjjjiihhhhhhiiiiiiihhggfedccba97520 RachelPlattenVEVO | Rachel Platten - Fight Song (Official Video)
+video _NWHfJW7MZo 202 - Queen of the Clouds | Rachel Platten - Fight Song (Instrumental)
+video 7wtfhZwyrcc 217 zjjjjhhgfffffeffffggggffffeeddccccbbbbbaaaaaaaaaaaaa999988888888887777777777666777765544433333322100 ImagineDragonsVEVO | Imagine Dragons - Believer (Official Music Video)
+video Be5I_wI_uVk 214 - Instru Lyrics | Imagine Dragons - Believer (instrumental w/ lyrics)
+video rYEDA3JcQqw 234 zlllkkjiiiiihhhhhhhhhiiiijihggfeeeeedddddeddeeedddddcccccccbbbbbbaaaababbbaaaaaa99988877776665543200 Adele | Adele - Rolling in the Deep (Official Music Video)
+video bbYd07Nf-dI 235 - Official Album Instrumentals | Adele - Rolling In The Deep (Official Instrumental)
+video rtOvBOTyX00 288 zkkllmmnnmmmmllllllllllkkjjjjjjjiiiiihihhhhhhhhhgggggggffffffeeedccccbbbbbbbbabbbaaa9998876654432101 Christina Perri | Christina Perri - A Thousand Years [Official Music Video]
+video LZQtxcc-C3c 288 - Playback Music | CHRISTINA PERRI - A THOUSAND YEARS (INSTRUMENTAL)
+video 450p7goxZqg 307 zmnoooppooonnnnnnnnnmmmmlllllllllllllllllkkkkkjjjjiiiiiiiiihhhhhhhhgggggffffffeeeeeddddcccb975432100 johnlegendVEVO | John Legend - All of Me (Official Video)
+video VOUppnIyFbQ 285 - Orelus Cover | John Legend - All of Me ( INSTRUMENTAL)
+video 0yW7w8F2TVA 211 ziijjjjjjjjjjjjjjjjiiiiiiihhhhhhggggggffffffffffffffffffeeeeedddddccccbcbbbbbaaaa9988877766655443200 JamesAVEVO | James Arthur - Say You Won't Let Go
+video BcmV7uqCeng 212 - Rockstar Beats | James Arthur - Say You Won't Let Go (Instrumental)
+video FM7MFYoylVs 247 zkmnonnnonnnnnmnmmmmmmlmmnnnmlllkkkkkkkkkjjjjjjjjjiihhhhgggfffggggggggggggggggghgffeeeddccba98754200 ChainsmokersVEVO | The Chainsmokers & Coldplay - Something Just Like This (Official Lyric Video)
+video XhmSeMJ_TpA 244 - The Beat Creator | The Chainsmokers - Something Just Like This (Instrumental)
+video RgKAFK5djSk 237 znnnooonnnnnoooooonnnnnnnooooonmlllllllllmnnmmmmmmllllllllllkkkjjjjjjjjiiiiihhhhiijjkjihgfedca974200 Wiz Khalifa Music | Wiz Khalifa - See You Again ft. Charlie Puth [Official Video] Furious 7 Soundtrack
+video eV-K0Sdunnw 228 - MuzixForLifez | Wiz Khalifa - See You Again ft. Charlie Puth (Official Instrumental)
+video zABLecsR5UE 185 zijjklllllllllllllmmmmmmmmmllkkkkjjjjijjiijijjjjjkkkkjjjjjjjjjjjiiiihihhggffffeeedddcccbbbaa98752101 LewisCapaldiVEVO | Lewis Capaldi - Someone You Loved
+video 1_AC2tbBTSw 185 - Faser3ia | Lewis Capaldi - Someone You Loved (Official Instrumental)
+video MwpMEbgC7DA 248 yhijklmmnooooopopppppppqqqrrrrrrrrsuuwxxvwvxxxyzyzzyyxxxxwwvuutttstttuuuvuvvwvvutrqonlkjihgfedc97410 TomOdellVEVO | Tom Odell - Another Love (Official Video)
+video 61Elpj2DlnM 248 - Tom Odell | Tom Odell - Another Love (Official Instrumental Audio)
+video 8UVNT4wvIGY 244 zdededddeedddddddddddddddeeeffggghiklprtsqnlllkkjjihhhhhhhhijklmnnoprrsuvxxxtromlkjihgfdcba976442100 Gotye | Gotye - Somebody That I Used To Know (feat. Kimbra) [Official Music Video]
+video pLlYAceRxAs 245 - glucol | Gotye-Somebody That I Used To Know(Instrumental)
+video V1Pl8CzNzCw 201 zfhhhiijjkkkklllllmmlllkkkkkkklmmnopponnlkkjjihhgggggggggggggggggggghhhhhhhhhiijiiiiigfecb9876543201 BillieEilishVEVO | Billie Eilish, Khalid - lovely
+video 0al4LjErt0U 201 - LordArthurViper2 (hobby channel) | Billie Eilish - Lovely (Official Instrumental)
+video Oextk-If8HQ 237 ziiijkkkllmmmnnmmmmnmnnnmnmnnnnnnnnnonoooonoopppqppoonnmmmllllklkkkkkkkkkkkjjiiiihhggffedcca98754200 KeaneVEVO | Keane - Somewhere Only We Know (Official Music Video)
+video vj_S3A22noo 237 - Jeryam | KEANE - Somewhere Only We Know (Instrumental Original)
+video oiKj0Z_Xnjc 233 - StromaeVEVO | Stromae - papaoutai (Official Video)
+video qB_LoOajAF4 235 - D4PPO Channel | Stromae - Papaoutai (instrumental with subtitles)
+video YykjpeuMNEk 261 qbcdeghiklmmnooopppppopppqqqrrttvvwwwxxyzzzywvutsrqppooppppqqrsttuutsssssstttsqpponljihgfecba8654210 Coldplay | Coldplay - Hymn For The Weekend (Official Video)
+video ILEV_049iJ4 265 - Coldplay Instrumentals | Coldplay Hymn For The Weekend Instrumental Official
+video dvgZkm1xWPE 242 zjkklmmmmlllllllllmmmmmmmmnnnpoonmmmmllkkkjjjjjjjjjjjjjjjjjjjjjjkjjjjjjjjkkkjjjiihhhgfffedcb96532100 Coldplay | Coldplay - Viva La Vida (Official Video)
+video lDxDQcsADKM 246 - Adagiosoulb4flesh | Coldplay - Viva La Vida (Instrumental)  Best Instrumental Version
+video PVjiKRfKpPI 256 zpppponnnnnnnnooopprsuuwusrqppoonnnnmmlllllllmmmmmmlllllkkkkkjjiiiiiiiihhhhhhhhhggffffeeeedb86432100 HozierVEVO | Hozier - Take Me To Church
+video yDdITJRoRbA 242 - John Doe | Hozier - Take Me To Church (Instrumental Original)
+video d_HlPboLRL8 250 - iamAURORAVEVO | AURORA - Runaway
+video 8wV9vT2L72k 251 - LordArthurViper2 (hobby channel) | AURORA - Runaway [Official Instrumental]
+video RBumgq5yVrA 254 zlkllmmnnoopooooooooooonnnnnnnmnmmmmmmmlllllllllllkkkkkkkjjjjjjiiihhhhhgggggfffeeeeeddccbaa876543200 Passenger | Passenger   Let Her Go (Official Video)
+video 5z4VwO0aZaU 256 - EdKara | Karaoke♬ Let Her Go - Passenger 【No Guide Melody】 Instrumental
 level g2cQ2kD6lzs -14.7
 level QIz15aJR3Mw -12
 level Z85wCAbY2U4 -19.7
@@ -660,6 +1101,54 @@ notice uPup-1pDepY 23
 level csA9YhzYvmk -21.7
 notice csA9YhzYvmk 23
 level 3qHkcs3kG44 -14.5
+level UtF6Jej8yb4 -7.8
+level 8emAyxbeYGk -7.8
+level hT_nvWreIhg -16.2 0.128 0.000
+level sUTdaqV8SLs -14
+level LHCob76kigA -9.9 0.022 0.000
+level 4HKrXqjD9SU -14
+level JRfuAukYTKg -6.8 0.133 0.000
+level f7tbL5jn3Ug -14
+level YaEG2aWJnZ8 -10 0.167 0.000
+level 6OPtCmU1U-0 -14
+level xo1VInw-SKc -9 0.156 0.000
+level _NWHfJW7MZo -14
+level 7wtfhZwyrcc -9.7 0.100 0.000
+level Be5I_wI_uVk -14
+level rYEDA3JcQqw -16.8
+level bbYd07Nf-dI -14
+level rtOvBOTyX00 -15.2 0.122 0.000
+level LZQtxcc-C3c -14
+level 450p7goxZqg -10.3 0.133 0.000
+level VOUppnIyFbQ -14
+level 0yW7w8F2TVA -10.5 0.139 0.000
+level BcmV7uqCeng -14
+level FM7MFYoylVs -8.4
+level XhmSeMJ_TpA -14
+level RgKAFK5djSk -9.3 0.128 0.000
+level eV-K0Sdunnw -14
+level zABLecsR5UE -8.5 0.122 0.000
+level 1_AC2tbBTSw -12.8
+level MwpMEbgC7DA -11
+level 61Elpj2DlnM -14
+level 8UVNT4wvIGY -21.7
+level pLlYAceRxAs -10.5
+level V1Pl8CzNzCw -13.1
+level 0al4LjErt0U -14
+level Oextk-If8HQ -6.9
+level vj_S3A22noo -14
+level oiKj0Z_Xnjc -12.1 0.017 0.000
+level qB_LoOajAF4 -11.4
+level YykjpeuMNEk -12.5 0.128 0.000
+level ILEV_049iJ4 -14
+level dvgZkm1xWPE -18.8
+level lDxDQcsADKM -10.5
+level PVjiKRfKpPI -11.1 0.167 0.000
+level yDdITJRoRbA -14
+level d_HlPboLRL8 -10 0.117 0.000
+level 8wV9vT2L72k -14
+level RBumgq5yVrA -9.6
+level 5z4VwO0aZaU -13.4
 board g2cQ2kD6lzs 160 90 260 5 5 10 https://i.ytimg.com/sb/g2cQ2kD6lzs/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjmkLOoBg==&sigh=rs$AOn4CLBfqVFKdZ3lbAeGU5GTvv0HLQ7M3w
 board QIz15aJR3Mw 160 90 121 5 5 10 https://i.ytimg.com/sb/QIz15aJR3Mw/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiL96qpBg==&sigh=rs$AOn4CLCHCzeCgMsp7ttOO2FV00n7mSHOOA
 board Z85wCAbY2U4 160 90 74 5 5 5 https://i.ytimg.com/sb/Z85wCAbY2U4/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgishpTyBQ==&sigh=rs$AOn4CLDZPwc9ArLq9id0iRU1-QO224KELQ
@@ -671,3 +1160,27 @@ board UF8uR6Z6KLc 120 90 92 5 5 10 https://i.ytimg.com/sb/UF8uR6Z6KLc/storyboard
 board uPup-1pDepY 160 90 719 5 5 10 https://i.ytimg.com/sb/uPup-1pDepY/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjKyeOpBg==&sigh=rs$AOn4CLB7EHmna_f6JyM1vN8K9uSwUCdIQw
 board csA9YhzYvmk 159 90 707 5 5 10 https://i.ytimg.com/sb/csA9YhzYvmk/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgi7-9HFBg==&sigh=rs$AOn4CLByzsHbPSO2x4skyjcOHyqgAaptLQ
 board 3qHkcs3kG44 160 90 793 5 5 10 https://i.ytimg.com/sb/3qHkcs3kG44/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjd-9-pBg==&sigh=rs$AOn4CLCI8OYoKFrqADMOGOc60rSitfpOrA
+board UtF6Jej8yb4 160 90 97 5 5 2 https://i.ytimg.com/sb/UtF6Jej8yb4/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiGp4G4Bg==&sigh=rs$AOn4CLBe3Dg86Y4CgpFyCwb9jhl01YAHdQ
+board hT_nvWreIhg 320 180 143 3 3 2 https://i.ytimg.com/sb/hT_nvWreIhg/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjL7oG8Bg==&sigh=rs$AOn4CLBUhCcba8BDKumWuRZdltiCxDYrjQ
+board LHCob76kigA 167 90 121 5 5 2 https://i.ytimg.com/sb/LHCob76kigA/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgie7KnZBg==&sigh=rs$AOn4CLDytrCpY8tH48tovpKs8pJhdcRL3A
+board JRfuAukYTKg 320 180 124 3 3 2 https://i.ytimg.com/sb/JRfuAukYTKg/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgimrrWpBg==&sigh=rs$AOn4CLBn9ilqXyff8LNorw_wkEPK78F7IQ
+board YaEG2aWJnZ8 480 180 115 3 3 2 https://i.ytimg.com/sb/YaEG2aWJnZ8/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjllpK3Bg==&sigh=rs$AOn4CLAaDkwy9vGNsOB4Il5kKxvUK_lvGg
+board xo1VInw-SKc 320 180 104 3 3 2 https://i.ytimg.com/sb/xo1VInw-SKc/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj72tioBg==&sigh=rs$AOn4CLBEnPJUnyno0QtaQPoEF_v6bwlCtA
+board 7wtfhZwyrcc 320 180 110 3 3 2 https://i.ytimg.com/sb/7wtfhZwyrcc/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj5zcnYBg==&sigh=rs$AOn4CLD8Nr-z93ZdEIzKQUrRcBVbVrYEWw
+board rYEDA3JcQqw 320 180 118 3 3 2 https://i.ytimg.com/sb/rYEDA3JcQqw/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjP95G3Bg==&sigh=rs$AOn4CLCp5yl7h15QR3EB5xIzNG4oaEYWQQ
+board rtOvBOTyX00 320 180 145 3 3 2 https://i.ytimg.com/sb/rtOvBOTyX00/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiSi92pBg==&sigh=rs$AOn4CLCsSQr_qnWIelijFLI2eBwgVne_Lw
+board 450p7goxZqg 320 180 63 3 3 5 https://i.ytimg.com/sb/450p7goxZqg/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiNxJ-3Bg==&sigh=rs$AOn4CLB8z_T2gTT3KhVGXXr_DIY0LRj2yA
+board 0yW7w8F2TVA 320 180 107 3 3 2 https://i.ytimg.com/sb/0yW7w8F2TVA/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjG9I2rBg==&sigh=rs$AOn4CLCHyAXxif42X574ibfmbBMLGrpp2Q
+board FM7MFYoylVs 320 180 125 3 3 2 https://i.ytimg.com/sb/FM7MFYoylVs/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj0vp23Bg==&sigh=rs$AOn4CLCDWXcLi4weLiW4xBRkAWb9tE0tMg
+board RgKAFK5djSk 320 180 120 3 3 2 https://i.ytimg.com/sb/RgKAFK5djSk/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj-pqO4Bg==&sigh=rs$AOn4CLBW5NWf4lF4SDvVjTpr0y78C0Dpow
+board zABLecsR5UE 160 90 94 5 5 2 https://i.ytimg.com/sb/zABLecsR5UE/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgi3jZTFBg==&sigh=rs$AOn4CLDEzfbL8hCaAYSZkHTcaR9gDC1cyw
+board MwpMEbgC7DA 159 90 125 5 5 2 https://i.ytimg.com/sb/MwpMEbgC7DA/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiKrf2oBg==&sigh=rs$AOn4CLATxx7mawAyG1FvcvdOaZPBy1zdSg
+board 8UVNT4wvIGY 160 90 123 5 5 2 https://i.ytimg.com/sb/8UVNT4wvIGY/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiqjtjYBg==&sigh=rs$AOn4CLCCI20i7pWcGtQW1FXPuXdpfFciDw
+board V1Pl8CzNzCw 320 180 102 3 3 2 https://i.ytimg.com/sb/V1Pl8CzNzCw/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgi3x-OoBg==&sigh=rs$AOn4CLC85UlWMQANieVppcGsKR8aXYGDKg
+board Oextk-If8HQ 320 180 120 3 3 2 https://i.ytimg.com/sb/Oextk-If8HQ/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjnx6eoBg==&sigh=rs$AOn4CLA9AbIhAHhQ8DNxPhy-FCpflAnahA
+board oiKj0Z_Xnjc 160 90 118 5 5 2 https://i.ytimg.com/sb/oiKj0Z_Xnjc/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjBqt-nBg==&sigh=rs$AOn4CLCNxsVzC9CJibbDWTpD1zk5388GOw
+board YykjpeuMNEk 159 90 132 5 5 2 https://i.ytimg.com/sb/YykjpeuMNEk/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjTzfe4Bg==&sigh=rs$AOn4CLBYaluTdTuiLdkJ2YxzUApCn0gDKA
+board dvgZkm1xWPE 160 90 123 5 5 2 https://i.ytimg.com/sb/dvgZkm1xWPE/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjPp4GuBg==&sigh=rs$AOn4CLBJA_XaUc7lLfZe5FF7gb55B8Rn9Q
+board PVjiKRfKpPI 320 180 130 3 3 2 https://i.ytimg.com/sb/PVjiKRfKpPI/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgicmObYBg==&sigh=rs$AOn4CLCVq5mKtNqP9NRHNQ5TJ9dhtps_eQ
+board d_HlPboLRL8 159 90 126 5 5 2 https://i.ytimg.com/sb/d_HlPboLRL8/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj7uMe-Bg==&sigh=rs$AOn4CLDfY67k4BwPPoMOpRVMWE5AjgUUeA
+board RBumgq5yVrA 160 90 129 5 5 2 https://i.ytimg.com/sb/RBumgq5yVrA/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjenN-2Bg==&sigh=rs$AOn4CLCXEnwOMx-gkP6W_jPwcsIncc8Ncg
