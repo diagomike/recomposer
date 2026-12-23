@@ -10,9 +10,9 @@ const [what = 'serve', ...rest] = process.argv.slice(2), VERSION = JSON.parse(fs
 if (+process.versions.node.split('.')[0] < 20) { console.error('Recomposer needs Node 20 or newer: https://nodejs.org'); process.exit(1) }
 if (what === 'mcp') (await import('./lib/mcp.mjs')).mcp({ version: VERSION });
 else if (what === 'serve') {
-  const { idle, PORT, running, serve } = await import('./lib/web.mjs'), address = `http://127.0.0.1:${PORT}`;
-  if (await running()) console.log(`Recomposer is already open at ${address}`);
-  else { await serve(); console.log(`Recomposer is at ${address}`); if (rest[0] === '--until-idle') setInterval(() => idle() > 3*3600e3 && process.exit(), 60000); (await import('./lib/keep.mjs')).complete().catch(e => console.error(e.message)) }
+  const { running } = await import('./lib/home.mjs'), { idle, serve } = await import('./lib/web.mjs'), up = await running();
+  if (up) console.log(`Recomposer is already open at ${up.address}`);
+  else { const server = await serve().catch(e => { console.error(e.message); process.exit(1) }); console.log(`Recomposer is at http://127.0.0.1:${server.address().port}`); if (rest[0] === '--until-idle') setInterval(() => idle() > 3*3600e3 && process.exit(), 60000); (await import('./lib/keep.mjs')).complete().catch(e => console.error(e.message)) }
 } else if (what === 'check') {
   // Every set, or the files you name: what cannot play, and why.
   const { read, check } = await import('./lib/set.mjs'), { sets, known } = await import('./lib/store.mjs'), all = rest.length ? rest.map(f => read(fs.readFileSync(f, 'utf8'), path.basename(f, '.txt'))) : sets(), bad = all.flatMap(s => check(s, id => { const w = known(id)?.words; return w?.timed ? w.lines : null }));

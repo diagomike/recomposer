@@ -38,3 +38,7 @@ test('the lines of a record are moved to where a video sings them', () => {
   const heard = rows.flatMap((r, i) => r.t.split(' ').map((x, k) => [(i*5 + k) % 7 === 3 ? 'mumble' : x, r.a + 7.3 + k*.4])), s = shift(rows, heard); assert.ok(Math.abs(s.by - 7.3) < .1 && s.n >= 5, JSON.stringify(s)); assert.equal(shift(rows, [['river', 1], ['of', 2], ['sand', 3]]), null);
 });
 test('a song without a graph lands on its chorus', () => { const v = { dur: 200, heat: [] }, sung = { dur: 200, starts: [], again: [[5, 9], [42.6, 60], [90, 108], [144, 170]] }; assert.deepEqual(landings(v, sung, 2).map(l => l.a), [42.3, 143.7]); assert.deepEqual(landings(v, null, 2), []) });
+test('free music steps in only where none of your own songs fits, and says who made it', () => {
+  const mine = read('song a aaaaaaaaaaa Me | One\nfeel loss\nland 40-60\n'), free = read('song f ddddddddddd Maker, from Audio Library | Rise\nfeel fight\ncredit Rise by Maker\nland 40-60\n', 'free'), talk = read('voice v loss Her\n* ccccccccccc 15-20\nvoice w fight Him\n* ccccccccccc 25-30\n', 'talk'), on = pair(gather([mine, free, talk])).voices.map(v => v.on.map(o => o.song));
+  assert.deepEqual(on, [['a'], ['free/f']]); assert.equal(free.songs.f.credit, 'Rise by Maker'); assert.match(write(free), /^credit Rise by Maker$/m);
+  const own = q => Object.keys(feed([mine, free, talk], q, none()).songs).filter(k => k.includes('~')); assert.deepEqual(own({ kind: 'music' }), ['a~1']); assert.deepEqual(own({ set: 'free' }), ['free/f~1']) });

@@ -19,7 +19,7 @@ Then look at what you have.
 1. `node --version` has to say 20 or more. If there is no Node, send them to https://nodejs.org, or use the file for a normal chat below, which brings what it needs.
 2. Get it into their home folder: `git clone --depth 1 https://github.com/diagomike/recomposer ~/Recomposer/app`. Without git, take https://github.com/diagomike/recomposer/archive/refs/heads/main.zip and unpack it there.
 3. `node ~/Recomposer/app/recomposer.mjs help` lists what it can do. Everything works by hand like this, so you can start at once.
-4. So that every new session has it: `claude plugin marketplace add diagomike/recomposer`, then `claude plugin install recomposer@recomposer`. Where there is no `claude` command, they can do it themselves in the Claude app: Customize, Plugins, Add marketplace, `diagomike/recomposer`.
+4. So that every new session has it: `claude plugin install recomposer --marketplace diagomike/recomposer`. Where there is no `claude` command, they can do it themselves: in the Claude app under Customize, Plugins, Add marketplace, `diagomike/recomposer`, or in Claude Code by typing `/plugin install recomposer --marketplace diagomike/recomposer`.
 
 **You are in a chat or in Cowork in the desktop app.** Your own shell, if you have one, is not on their computer, so do not put it there. They download [recomposer.mcpb](recomposer.mcpb) and open it. Claude shows what it is and installs it with a click. In Cowork the plugin works too: Customize, Plugins, Add marketplace, `diagomike/recomposer`. Then they paste their line again in a new chat.
 

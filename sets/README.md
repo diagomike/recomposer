@@ -29,6 +29,7 @@ on nights 2
 | `land` from-to second | The part that opens up, in seconds. The last number is where the version without the singer stands at that moment. |
 | `bed` video | A version without the singer, to lie under a voice |
 | `only` from-to | A part to play by itself, never under a voice |
+| `credit` | Who has to be named when it plays. For music that is free to use as long as its maker is named |
 | `film` name second | Take the picture from another song, from that second on |
 
 ## A hit from a talk

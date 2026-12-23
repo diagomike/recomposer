@@ -6,5 +6,6 @@
   "homepage": "https://diagomike.github.io/recomposer/",
   "repository": "https://github.com/diagomike/recomposer",
   "license": "MIT",
+  "network": { "hosts": ["www.youtube.com", "i.ytimg.com", "lrclib.net"] },
   "keywords": ["youtube", "music", "podcast", "highlights", "transcript"]
 }

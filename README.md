@@ -17,7 +17,15 @@ git clone https://github.com/diagomike/recomposer
 node recomposer/recomposer.mjs
 ```
 
-It opens at http://127.0.0.1:8793 with the set that comes with it. To give Claude its tools, add this repository as a plugin marketplace (`diagomike/recomposer`), or open `recomposer.mcpb` from the website.
+It opens at http://127.0.0.1:28793 with the set that comes with it, or says where when that address is taken.
+
+To give Claude its tools, type this in Claude Code:
+
+```
+/plugin install recomposer --marketplace diagomike/recomposer
+```
+
+In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recomposer`. For a normal chat, open `recomposer.mcpb` from the website.
 
 ## Play
 

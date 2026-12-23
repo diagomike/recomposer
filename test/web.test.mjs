@@ -7,7 +7,7 @@ const HOME = process.env.RECOMPOSER_HOME = fs.mkdtempSync(path.join(os.tmpdir(),
 const line = (a, t) => ({ a, b: a + 4, t, w: t.split(' ').map((_, i) => +(a + i*.5).toFixed(2)) });
 fs.writeFileSync(path.join(HOME, 'videos/ccccccccccc.json'), JSON.stringify({ id: 'ccccccccccc', kind: 'talk', title: 'A talk', by: 'A show', dur: 600, views: 5, loud: -15, bars: [0, 0], heat: Array.from({ length: 100 }, (_, i) => [i*6, i === 40 ? .9 : .2]), words: { kind: 'written', lines: [line(100, 'We walked for an hour.'), line(105, 'Then she stopped and said it.'), line(110, 'I am not coming back.')] } }));
 fs.writeFileSync(path.join(HOME, 'mine.txt'), 'song tune aaaaaaaaaaa Somebody | A Tune\nfeel loss\nland 30-60\n\nvideo aaaaaaaaaaa 200 - Somebody | A Tune\nlevel aaaaaaaaaaa -14\n');
-const { serve } = await import('../lib/web.mjs'), server = await serve(0), port = server.address().port, at = `http://127.0.0.1:${port}`; after(() => { server.closeAllConnections(); server.close(); fs.rmSync(HOME, { recursive: true, force: true }) });
+const { serve } = await import('../lib/web.mjs'), server = await serve([0]), port = server.address().port, at = `http://127.0.0.1:${port}`; after(() => { server.closeAllConnections(); server.close(); fs.rmSync(HOME, { recursive: true, force: true }) });
 const get = async p => (await fetch(at + p)).json(), post = (p, v, headers = {}) => fetch(at + p, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(v) });
 const raw = headers => new Promise((ok, no) => http.get({ host: '127.0.0.1', port, path: '/api/shelf', headers }, r => { r.resume(); ok(r.statusCode) }).on('error', no));
 
@@ -25,3 +25,6 @@ test('what hits you is written down, and what you ask for opens Claude', async (
   await post('/api/mine', { do: 'hit', what: 'notcoming > tune 1' }); await post('/api/mine', { do: 'nonsense', what: 'x' }); assert.equal(fs.readFileSync(path.join(HOME, 'marks.jsonl'), 'utf8').trim().split('\n').length, 1); assert.ok((await get('/api/shelf')).sources.find(s => s.kind === 'talk').parts[0].hit);
   const r = await (await post('/api/ask', { text: 'something quiet', src: 'ccccccccccc' })).json(); assert.match(r.link, /^claude:\/\//); assert.match(decodeURIComponent(r.link), /something quiet[\s\S]*A talk[\s\S]*youtu\.be\/ccccccccccc/); assert.equal((await get('/api/shelf')).asks.length, 1) });
 test('a landing can be moved by ear', async () => { await post('/api/nudge', { key: 'tune', n: 0, by: -.3 }); assert.match(fs.readFileSync(path.join(HOME, 'mine.txt'), 'utf8'), /land 29\.7-60/) });
+test('an address that is taken is no reason to stop, and the app can be found where it is', async () => {
+  const { running } = await import('../lib/home.mjs'), other = http.createServer(); await new Promise(ok => other.listen(0, '127.0.0.1', ok)); const taken = other.address().port, s = await serve([taken, 0]), now = s.address().port; assert.notEqual(now, taken); assert.equal((await running()).address, `http://127.0.0.1:${now}`);
+  await assert.rejects(serve([taken]), /is taken on this computer/); other.close(); s.closeAllConnections(); s.close() });
