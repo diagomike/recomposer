@@ -17,21 +17,29 @@ async function askClaude(text, src) { if (!text.trim()) return; try { const r = 
 const graph = (curve, dur, lit, least = .5) => `<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="hill" d="${hill(curve)}"/><clipPath id="c${++graph.n}"><path d="${hill(curve)}"/></clipPath><g clip-path="url(#c${graph.n})">${lit.map(p => `<rect class="${p.cls}" x="${(p.a/dur*100).toFixed(2)}" width="${Math.max(least, (p.b - p.a)/dur*100).toFixed(2)}" height="30"${p.i == null ? '' : ` data-i="${p.i}"`}/>`).join('')}</g></svg>`; graph.n = 0;
 
 // ---------- the list ----------
-const L = { data: null, kind: '', feel: '', set: '', hit: '', by: '', q: '' };
+const L = { data: null, kind: '', feel: '', set: '', hit: '', past: '', by: '', q: '' };
 const plain = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''), shown = s => s.parts.filter(p => (!L.feel || p.feel === L.feel) && (!L.hit || p.hit) && (!L.set || p.set === L.set));
 const wants = s => (!L.kind || KIND[s.kind] === L.kind) && (!L.set || s.sets.includes(L.set)) && (!L.by || s.by === L.by || s.who === L.by) && (!(L.feel || L.hit) || shown(s).length) && (!L.q || plain(L.q).split(/\s+/).every(w => plain([s.title, s.by, s.who ?? '', ...s.parts.map(p => `${p.title} ${p.who} ${p.feel} ${p.more ?? ''}`)].join(' ')).includes(w)));
-const focus = seen => L.q ? { src: seen.map(s => s.id).join(',') } : { kind: L.kind || 'all', feel: L.feel, set: L.set, hit: L.hit, by: L.by };
+// What you come back to on YouTube, whether it is saved here or not. left are the talks you began and did not finish.
+const visits = () => L.data.past.filter(x => (L.past === 'left' ? x.left : x.days > 1) && (!L.kind || KIND[x.kind] === L.kind) && (!L.q || plain(L.q).split(/\s+/).every(w => plain(`${x.title} ${x.by}`).includes(w)))), here = x => x.id && L.data.sources.find(s => s.id === x.id && s.parts.length);
+const focus = seen => L.q || L.past ? { src: seen.map(s => s.id).join(',') } : { kind: L.kind || 'all', feel: L.feel, set: L.set, hit: L.hit, by: L.by };
 
-async function list() { $('#one').hidden = true; $('#list').hidden = false; $('.back', $('#list')).textContent = 'Back to Flow'; document.title = 'Library, Recomposer'; stop(); L.data = await get('/api/shelf'); groups(); rows() }
+async function list() { $('#one').hidden = true; $('#list').hidden = false; $('.back', $('#list')).textContent = 'Back to Flow'; document.title = 'Library, Recomposer'; stop(); L.data = await get('/api/shelf'); show() }
+function show() { groups(); coming(); rows() }
 function groups() {
-  const all = L.data.sources, count = change => { const old = { ...L }; Object.assign(L, change); const n = all.filter(wants).reduce((n, s) => n + shown(s).length, 0); Object.assign(L, old); return n };
+  const all = L.data.sources, count = change => { const old = { ...L }; Object.assign(L, change); const n = L.past ? visits().length : all.filter(wants).reduce((n, s) => n + shown(s).length, 0); Object.assign(L, old); return n };
   const group = (name, change, cls) => { const n = count(change), on = Object.entries(change).every(([k, v]) => L[k] === v), b = el('button', `${on ? 'on ' : ''}${cls ?? ''}`, name); b.append(el('small', '', n)); b.setAttribute('aria-pressed', on); b.onclick = () => { const same = on && Object.values(change).some(Boolean); for (const k in change) L[k] = same ? '' : change[k]; L.by = ''; groups(); rows() }; return [b, n] };
   const block = list => { const d = el('div'), kept = list.filter(([, n]) => n); d.append(...kept.map(([b]) => b)); return kept.length ? d : '' };
-  $('#groups').replaceChildren(block([group('Everything', { kind: '' }), group('Music', { kind: 'music' }), group('Talks', { kind: 'talks' })]), block([group('What hit you', { hit: '1' }, 'struck'), ...L.data.feels.map(f => group(big(f), { feel: f }))]), block(L.data.sets.length > 1 ? L.data.sets.map(s => group(s.name === 'mine' ? 'Yours' : s.title, { set: s.name })) : [])) }
+  $('#groups').replaceChildren(block([group('Everything', { kind: '' }), group('Music', { kind: 'music' }), group('Talks', { kind: 'talks' })]), block([group('You come back to', { past: 'back', feel: '', set: '', hit: '' }), group('Begun and left', { past: 'left', feel: '', set: '', hit: '' })]), block([group('What hit you', { hit: '1', past: '' }, 'struck'), ...L.data.feels.map(f => group(big(f), { feel: f, past: '' }))]), block(L.data.sets.length > 1 ? L.data.sets.map(s => group(s.name === 'mine' ? 'Yours' : s.title, { set: s.name, past: '' })) : [])) }
+// What YouTube has not handed over yet. It comes in by itself.
+function coming() {
+  const l = L.data.line, c = $('#coming'), n = l.songs + l.talks, what = [l.songs && many(l.songs, 'song'), l.talks && many(l.talks, 'talk')].filter(Boolean).join(' and '), out = []; c.hidden = !n && !l.bad.length;
+  if (n) { const p = el('p', '', `${what} ${n === 1 ? 'is on its' : 'are on their'} way. ${l.until ? `YouTube wants a break, so it goes on at ${new Date(l.until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : `Next: ${l.next}`}`), b = el('button', '', 'Stop'); b.onclick = async () => { const { out } = await post('/api/line', { do: 'stop' }); say('Stopped.', 'Go on', () => post('/api/line', { things: out }).catch(trouble)) }; p.append(b); out.push(p) }
+  if (l.bad.length) { const d = el('details'), b = el('button', '', 'Fine'); d.append(el('summary', '', `${l.bad.length} did not work`), ...l.bad.map(x => el('p', '', `${x.name}. ${x.why}`)), b); b.onclick = () => post('/api/line', { do: 'seen' }).catch(trouble); out.push(d) } c.replaceChildren(...out) }
 function rows() {
-  const seen = L.data.sources.filter(wants), n = seen.reduce((n, s) => n + shown(s).length, 0), name = L.by || { music: 'Music', talks: 'Talks' }[L.kind] || (L.q ? `“${L.q}”` : 'Everything'); $('#head h1').textContent = [name, L.hit && 'what hit you', L.feel].filter(Boolean).join(', ');
-  const play = $('#play'); play.textContent = n ? `Play ${n === 1 ? 'it' : `these ${n}`}` : 'Nothing to play'; play.disabled = !n; play.onclick = () => flow(focus(seen)); $('#rows').replaceChildren(...seen.map(s => row(s, seen)));
-  if (!seen.length && !L.q) $('#rows').append(el('p', 'empty', 'Nothing here yet. Paste a YouTube link above, or ask Claude to look through what you liked.')) }
+  const old = L.past && visits(), seen = old ? old.map(here).filter(Boolean) : L.data.sources.filter(wants), n = seen.reduce((n, s) => n + shown(s).length, 0), name = L.by || { back: 'You come back to', left: 'Begun and left' }[L.past] || { music: 'Music', talks: 'Talks' }[L.kind] || (L.q ? `“${L.q}”` : 'Everything'); $('#head h1').textContent = [name, L.hit && 'what hit you', L.feel].filter(Boolean).join(', ');
+  const play = $('#play'); play.textContent = n ? `Play ${n === 1 ? 'it' : `these ${n}`}` : 'Nothing to play'; play.disabled = !n; play.onclick = () => flow(focus(seen)); $('#rows').replaceChildren(...(old ? old.map(x => counted(x, seen)) : seen.map(s => row(s, seen))));
+  if (!seen.length && !L.q && !old) $('#rows').append(el('p', 'empty', 'Nothing here yet. Paste a YouTube link above, or ask Claude to look through what you liked.')) }
 function row(s, seen) {
   const parts = shown(s), r = el('div', 'row'), pic = el('button', 'pic'), name = el('button', 'name'), curve = el('button', 'curve'), label = el('em'); label.hidden = true; const first = parts[0];
   pic.style.backgroundImage = `url("${first ? `/frames/${encodeURIComponent(s.kind === 'song' ? first.key + '-only' : 'v-' + first.key)}.jpg` : `https://i.ytimg.com/vi/${s.id}/hq2.jpg`}")`; pic.setAttribute('aria-label', first ? `Play ${s.title}` : `Open ${s.title}`); pic.onclick = () => first ? flow({ ...focus(seen), at: first.key }) : open(s.id);
@@ -40,6 +48,12 @@ function row(s, seen) {
   const near = e => { const b = curve.getBoundingClientRect(), t = (e.clientX - b.x)/b.width*s.dur; let best = null; for (const [i, p] of parts.entries()) { const off = t < p.a ? p.a - t : t > p.b ? t - p.b : 0; if (off/s.dur*b.width < 9 && (!best || off < best.off)) best = { i, p, off } } return best ?? { t } };
   curve.onpointermove = e => { const { p, i } = near(e); $$('rect', curve).forEach(x => x.classList.toggle('over', p && +x.dataset.i === i)); label.hidden = !p; if (p) { label.textContent = p.title || p.who; label.style.left = clamp((p.a + p.b)/2/s.dur*100, 12, 86) + '%' } }; curve.onpointerleave = () => { label.hidden = true; $$('.over', curve).forEach(x => x.classList.remove('over')) };
   curve.onclick = e => { const { p, t } = near(e); p ? flow({ ...focus(seen), at: p.key }) : open(s.id, e.detail ? t : 0) }; r.append(pic, name, curve); return r }
+
+// The same with the days you played it on in front, or how far you came. What is not here yet can be brought in.
+function counted(x, seen) {
+  const s = here(x), r = s ? row(s, seen) : el('div', 'row bare'), n = el('i', 'times', L.past === 'left' ? Math.max(1, Math.round(x.min*x.seen/100)) : x.days); n.append(el('small', '', L.past === 'left' ? `of ${long(x.min*60)}` : x.days === 1 ? 'day' : 'days')); r.classList.add('counted'); r.prepend(n); if (s) return r;
+  const name = el('div', 'name'), does = el('div', 'does'), link = / [-–—:] /.test(x.title) ? x.title : `${x.title} ${x.by}`, button = (text, f) => { const b = el('button', '', text); b.onclick = f; does.append(b); return b }; name.append(el('b', '', x.title), el('span', '', x.by)); r.append(name, does);
+  if (x.coming || L.data.line.all.includes(link)) does.append(el('span', '', 'On its way')); else if (x.kind === 'song') button('Add it', () => post('/api/line', { things: [{ do: 'song', link }] }).catch(trouble)); else { button('Find its hits', () => askClaude(`Find the hits in “${x.title}” by ${x.by}.`, x.id)); button('Read and mark', () => add(link)) } return r }
 
 // What was said, anywhere. What YouTube has.
 let typing; const isLink = t => /youtu\.?be/.test(t) || /^[\w-]{11}$/.test(t);
@@ -155,5 +169,5 @@ addEventListener('popstate', () => route()); addEventListener('keydown', e => {
   if (k === ' ' || k === 'k') did(toggle); else if (k === 'j' || k === 'ArrowLeft') did(() => skip(e.shiftKey ? -30 : -5)); else if (k === 'l' || k === 'ArrowRight') did(() => skip(e.shiftKey ? 30 : 5)); else if (k === 'h') did(() => { if (!talk) return landHere(); const l = line(); if (l) mark(l.a, l.b, true) }); else if (k === 'b' && talk) did(() => { const l = line(); if (l) mark(l.a, l.b, false) }); else if (k === 'e' && !talk) did(endHere); else if (k === 'r') did(() => talk ? hear() : land()); else if ((k === ',' || k === '.') && !talk) did(() => V.lands[V.land] && shift(V.land, k === ',' ? -.1 : .1)); else if (k === 'Enter' && talk && V.draft) did(kept) });
 function route() { const m = location.pathname.match(/^\/video\/([\w-]{11})/), t = +new URLSearchParams(location.search).get('t') || 0; m ? one(m[1], t, V.came ?? (inFlow ? 'flow' : 'list')) : list().catch(trouble) }
 // Claude, or another window, kept something: show it, and leave what you are doing alone.
-const news = new EventSource('/api/changes'); news.onmessage = () => { if (!$('#list').hidden) get('/api/shelf').then(d => { L.data = d; groups(); rows() }); else if (V.d) again().catch(() => {}) };
+const news = new EventSource('/api/changes'); news.onmessage = () => { if (!$('#list').hidden) get('/api/shelf').then(d => { L.data = d; show() }); else if (V.d) again().catch(() => {}) };
 route();
