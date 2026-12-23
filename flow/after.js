@@ -15,9 +15,9 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
     const kept = $('#kept'), feels = (Cat.feels ?? []).map(f => { const b = el('button', '', f[0].toUpperCase() + f.slice(1)); if (!Cat.on) b.dataset.feel = f; b.onclick = () => go(f, false); b.onpointerenter = () => body.dataset.look = f; b.onpointerleave = () => delete body.dataset.look; return b });
     const here = el('button', 'on', '#' + Cat.on); here.id = 'here'; here.onclick = () => { here.blur(); sort() }; $('#feels').replaceChildren(...feels, kept, ...(Cat.on ? [here] : []), dots); $('#feels').scrollLeft = Cat.on ? 1e4 : 0 }      // a narrow screen shows its end, where you are
   go = async (f, k) => { if (Cat.on && !await enter(null)) return; own.go(f, k) };
-  // What you have to know to feel it stands under the name, where a cut has that, and stays as long as it takes to read.
-  const know = el('p'); know.id = 'know'; $('#who').after(know);
-  credit = x => { own.credit(x); know.textContent = x.v?.need ?? ''; $('#here')?.classList.add('on') };
+  // What you have to know to feel it stands under the name, where a cut has that, and stays as long as it takes to read. Free music says whom to thank.
+  const know = el('p'), tip = $('#song').title; know.id = 'know'; $('#who').after(know);
+  credit = x => { own.credit(x); know.textContent = x.v?.need ?? ''; const owed = songOf(x).credit; $('#song').title = owed ? owed.replaceAll(' | ', '\n') : tip; $('#here')?.classList.add('on') };
   // Another part of the library takes the place of this one. The music goes over into it as from one hit to the next.
   async function enter(name) {
     const d = await fetch('/api/edits' + (name ? '?feel=' + encodeURIComponent(name) : Cat.home)).then(r => r.json()).catch(() => null); if (!d?.voices.length && !Object.values(d?.songs ?? {}).some(s => s.only?.length)) return hint('Nothing is in there yet.', 3000), false;

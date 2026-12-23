@@ -34,6 +34,8 @@ on nights 2
 | `credit` | Who has to be named when it plays. For music that is free to use as long as its maker is named |
 | `film` name second | Take the picture from another song, from that second on |
 
+`free.txt` holds music for everybody who has no song that fits. A piece belongs in there when its page names a licence such as CC BY. Put the whole credit into its `credit` row, with ` | ` between the parts, and name where it comes from beside its maker: `Scott Buckley, from Audio Library`.
+
 ## A hit from a talk
 
 | Row | Means |

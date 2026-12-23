@@ -22,6 +22,8 @@ test('nobody can tell from a copy, or from a place no film can start at', async 
   library.Far = [record(200, 0, 1), record(206, 31, 3)]; assert.equal(await ahead(film(206), { by: 'A', title: 'Far' }, 200), null, 'six seconds longer cannot start thirty-one seconds later');
   assert.equal(await ahead(film(212), { by: 'A', title: 'Unknown' }, 200), null); assert.equal(await ahead(film(201), { by: 'A', title: 'Unknown' }, 200), 0, 'as long as each other: they start together') });
 test('who sings it, from the title of a video', () => {
+  const free = t => Object.values(named({ title: t, by: 'Audio Library' })).join(' | '); assert.equal(free('Lights – Sappheiros (No Copyright Music)'), 'Sappheiros | Lights'); assert.equal(free('Dreamy Music for Travel & Films 🌅 (Free to Use) | A Maker - First Snow'), 'A Maker | First Snow');
+  assert.equal(Object.values(named({ title: "'Snowfall' [Piano CC-BY] - Scott Buckley", by: 'Scott Buckley' })).join(' | '), 'Scott Buckley | Snowfall');
   const n = (title, by) => Object.values(named({ title, by })).join(' | ');
   assert.equal(n('Avicii - The Nights (Official Video)', 'AviciiOfficialVEVO'), 'Avicii | The Nights'); assert.equal(n('Paper Boats: Second Wind ft. Ann Walker [OFFICIAL VIDEO]', 'Some Label'), 'Paper Boats | Second Wind');
   assert.equal(n('twenty one pilots: Ride', 'twenty one pilots'), 'twenty one pilots | Ride'); assert.equal(n('Mission: Impossible Theme', 'Lalo Schifrin'), 'Lalo Schifrin | Mission: Impossible Theme'); assert.equal(n('Hurt', 'Johnny Cash - Topic'), 'Johnny Cash | Hurt');

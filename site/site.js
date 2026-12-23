@@ -7,14 +7,14 @@ const line = $('#paste'); if (/^https?:$/.test(location.protocol)) line.value = 
 $('#open').href = 'claude://code/new?q=' + encodeURIComponent(line.value); line.onclick = () => line.select();
 $('#copy').onclick = async e => { line.select(); try { await navigator.clipboard.writeText(line.value) } catch { document.execCommand('copy') } e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy the line', 2200) };
 
-// The hits of one talk, in the order they are said
-const set = read(await (await fetch('sets/world.txt')).text(), 'world'), talks = new Map(); for (const v of set.voices) { const h = v.cuts.find(c => c.hit), first = v.cuts[0]; if (!talks.has(h.src)) talks.set(h.src, { ...set.videos[h.src], who: v.who, hits: [] }); talks.get(h.src).hits.push({ a: h.a, b: h.b, from: Math.floor(first.src === h.src && first.a < h.a ? first.a : h.a), title: v.title }) } for (const t of talks.values()) t.hits.sort((x, y) => x.a - y.a);
+// The hits of one talk, in the order they are said. And every song there is, with the free music.
+const file = async name => read(await fetch(`sets/${name}.txt`).then(r => r.ok ? r.text() : '').catch(() => ''), name), [set, free] = await Promise.all([file('world'), file('free')]), tunes = [free, set].flatMap(s => Object.values(s.songs)), talks = new Map(); for (const v of set.voices) { const h = v.cuts.find(c => c.hit), first = v.cuts[0]; if (!talks.has(h.src)) talks.set(h.src, { ...set.videos[h.src], who: v.who, hits: [] }); talks.get(h.src).hits.push({ a: h.a, b: h.b, from: Math.floor(first.src === h.src && first.a < h.a ? first.a : h.a), title: v.title }) } for (const t of talks.values()) t.hits.sort((x, y) => x.a - y.a);
 
 // ---------- a cut that somebody sent ----------
 // The link holds ids and seconds, no words. YouTube's own player says what it is, and plays it when you press play. Names come only from the set of this page.
 const cut = readCut(location.search);
 if (cut) {
-  const { src, pieces, over } = cut, hit = pieces.find(p => p.hit), v = set.videos[src], talk = set.voices.find(x => { const h = x.cuts.find(c => c.hit); return h.src === src && Math.abs(h.a - hit.a) < 1.5 }), song = Object.values(set.songs).find(s => s.src === src), under = over && Object.values(set.songs).find(s => s.src === over.src);
+  const { src, pieces, over } = cut, hit = pieces.find(p => p.hit), v = set.videos[src] ?? free.videos[src], talk = set.voices.find(x => { const h = x.cuts.find(c => c.hit); return h.src === src && Math.abs(h.a - hit.a) < 1.5 }), song = tunes.find(s => s.src === src), under = over && tunes.find(s => s.src === over.src);
   const box = $('#cut'), at = (id, t, text) => { const a = el('a', '', text); a.href = `https://www.youtube.com/watch?v=${id}&t=${Math.floor(t)}s`; a.target = '_blank'; a.rel = 'noopener'; return a }; box.hidden = false; $('#cut h2').textContent = talk?.title ?? song?.title ?? 'Somebody cut this for you';
   $('#from').append(...talk ? [`${talk.who}, `, at(src, hit.a, clock(hit.a)), v ? ` in ${long(v.dur)}` : ''] : song ? [`${song.by}, `, at(src, hit.a, clock(hit.a))] : [`${Math.round(pieces.reduce((n, p) => n + p.b - p.a, 0))} seconds, from `, at(src, hit.a, clock(hit.a))]);
   if (over) $('#over').append('In Recomposer it comes in over ', at(over.src, over.a, under ? `${under.title} by ${under.by}` : 'a song'), ', and lands as the song opens up.'); else $('#over').textContent = song || !talk && pieces.length < 2 ? 'In Recomposer a line from a talk comes in over a song, and lands as the song opens up.' : '';
@@ -47,3 +47,5 @@ for (const t of talks.values()) {
   const row = el('div', 'talk'), name = el('button'), list = el('ul'); name.append(el('b', '', t.who), el('span', '', `${t.hits.length} ${t.hits.length === 1 ? 'hit' : 'hits'} in ${long(t.dur)}`)); list.hidden = true; name.setAttribute('aria-expanded', false); name.onclick = () => { list.hidden = !list.hidden; name.setAttribute('aria-expanded', !list.hidden) };
   for (const h of t.hits) { const li = el('li'), l = el('a'); l.href = link(t, h.from); l.target = '_blank'; l.rel = 'noopener'; l.append(el('i', '', clock(h.a)), h.title); li.append(l); list.append(li) }
   row.append(name, links(t, .5, el('div', 'graph')), list); $('#rows').append(row) }
+// Free music, in the words its makers ask for
+for (const s of tunes.filter(s => s.credit)) $('#thanks').append(el('p')), $('#thanks').lastChild.append(...s.credit.split(' | ').flatMap((part, i) => [...i ? [el('br')] : [], ...part.split(/(https?:\/\/\S+|www\.\S+)/).map(t => { if (!/^(https?:|www\.)/.test(t)) return t; const a = el('a', '', t.replace(/^https?:\/\//, '').replace(/\/$/, '')); a.href = /^www/.test(t) ? 'https://' + t : t; a.target = '_blank'; a.rel = 'noopener'; return a })]));

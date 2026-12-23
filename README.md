@@ -80,6 +80,10 @@ Two things only: YouTube's replay graph, which has 100 points and says where peo
 
 Measured against 25 songs whose landings were set by sound, 14 were within two seconds and the middle one was off by 1.3. The rest you move by ear with , and .
 
+## Music for every line
+
+A line comes in over your songs first. Where none of them fits, or none can be had without its singer, music steps in that its makers give away, most of it from the [Audio Library](https://www.youtube.com/channel/UCht8qITGkBvXKsR1Byln-wA). The app names who made it, a cut you share carries the whole credit, and #free music plays only that.
+
 ## What stays with you
 
 Everything of yours is in one folder, `Recomposer` in your home folder: your set (`mine.txt`), what hit you (`marks.jsonl`) and what YouTube said about the videos you looked at. The videos you make are in there under `made`. The app answers your own computer only. It asks YouTube for videos and searches there for songs by title and artist, and it asks lrclib.net for the times of a song's lines the same way. If Claude reads your YouTube history for you, what it takes out of it stays in that folder too (`history.json`).

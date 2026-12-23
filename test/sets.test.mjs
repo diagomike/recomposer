@@ -4,9 +4,9 @@ import fs from 'node:fs'; import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { landings, parts, places } from '../lib/hits.mjs';
-import { feed, gather, pair, shelf } from '../lib/library.mjs';
+import { feed, gather, groups, pair, shelf } from '../lib/library.mjs';
 import { check, read, write } from '../lib/set.mjs';
-import { exact, lines, said, shift, words } from '../lib/words.mjs';
+import { exact, first as named, lines, said, shift, words } from '../lib/words.mjs';
 import { listId, videoId } from '../lib/youtube.mjs';
 import { TOOLS } from '../lib/tools.mjs';
 
@@ -37,12 +37,19 @@ test('the lines of a record are moved to where a video sings them', () => {
   const w = 'river stone light window morning hand road fire winter garden paper silver'.split(' '), rows = [...Array(30)].map((_, i) => ({ a: 10 + i*4, t: [0, 1, 2, 3, 4].map(k => w[(i*7 + k*5 + (i % 3)*k) % 12]).join(' ') }));
   const heard = rows.flatMap((r, i) => r.t.split(' ').map((x, k) => [(i*5 + k) % 7 === 3 ? 'mumble' : x, r.a + 7.3 + k*.4])), s = shift(rows, heard); assert.ok(Math.abs(s.by - 7.3) < .1 && s.n >= 5, JSON.stringify(s)); assert.equal(shift(rows, [['river', 1], ['of', 2], ['sand', 3]]), null);
 });
+test('a line without a title goes by its first words, and never stops on a small one', () => {
+  const l = t => [{ a: 0, b: 20, t, w: t.split(' ').map((_, i) => i) }]; assert.equal(named(l('grab for it and that is where my comfort comes from'), 0, 20), 'Grab for it'); assert.equal(named(l('that was all.'), 0, 20), 'That was all.'); assert.equal(named(l('nobody walked, nobody spoke, nobody even sat, and then it rained'), 0, 20), 'Nobody walked, nobody spoke, nobody even sat');
+  assert.equal(named(l('rain. I still love him. He is gone and I do'), 0, 20), 'I still love him.'); assert.equal(named(l('Yes. No.'), 0, 20), 'Yes. No.') });
 test('a song without a graph lands on its chorus', () => { const v = { dur: 200, heat: [] }, sung = { dur: 200, starts: [], again: [[5, 9], [42.6, 60], [90, 108], [144, 170]] }; assert.deepEqual(landings(v, sung, 2).map(l => l.a), [42.3, 143.7]); assert.deepEqual(landings(v, null, 2), []) });
 test('a voice with no song to land in is not given to the player', () => { const bare = read('set World\nvoice a love Her\n* aaaaaaaaaaa 10-14\n', 'world'); assert.equal(bare.voices.length, 1); assert.equal(feed([bare], {}, none()).voices.length, 0) });
 test('free music steps in only where none of your own songs fits, and says who made it', () => {
   const mine = read('song a aaaaaaaaaaa Me | One\nfeel loss\nland 40-60\n'), free = read('song f ddddddddddd Maker, from Audio Library | Rise\nfeel fight\ncredit Rise by Maker\nland 40-60\n', 'free'), talk = read('voice v loss Her\n* ccccccccccc 15-20\nvoice w fight Him\n* ccccccccccc 25-30\n', 'talk'), on = pair(gather([mine, free, talk])).voices.map(v => v.on.map(o => o.song));
   assert.deepEqual(on, [['a'], ['free/f']]); assert.equal(free.songs.f.credit, 'Rise by Maker'); assert.match(write(free), /^credit Rise by Maker$/m);
-  const own = q => Object.keys(feed([mine, free, talk], q, none()).songs).filter(k => k.includes('~')); assert.deepEqual(own({ kind: 'music' }), ['a~1']); assert.deepEqual(own({ set: 'free' }), ['free/f~1']) });
+  const own = q => Object.keys(feed([mine, free, talk], q, none()).songs).filter(k => k.includes('~')); assert.deepEqual(own({ kind: 'music' }), ['a~1']); assert.deepEqual(own({ set: 'free' }), ['free/f~1']);
+  // Nobody finds it among the songs they love, until they put it into a category of their own, or save it.
+  const st = none(); assert.deepEqual(own({ feel: 'fight' }), []); assert.deepEqual(own({ feel: 'free music' }), ['free/f~1']); const list = () => shelf([mine, free, talk], st, () => null), count = n => groups(list().sources, st).find(g => g.name === n)?.n; assert.equal(count('fight'), 1, 'only the line'); assert.equal(count('free music'), 1); assert.equal(list().sources.find(s => s.key === 'free/f').quiet, true);
+  st.tags = new Map([['free/f~1', new Map([['gym', true]])]]); assert.equal(count('gym'), 1); assert.deepEqual(Object.keys(feed([mine, free, talk], { feel: 'gym' }, st).songs).filter(k => k.includes('~')), ['free/f~1']);
+  const saved = read('song f ddddddddddd Maker | Rise\nfeel fight\ncredit Rise by Maker\nland 40-60\n'); assert.deepEqual(Object.keys(feed([saved, free], { feel: 'fight' }, none()).songs).filter(k => k.includes('~')), ['f~1']) });
 test('a song does not land in the story its film tells first', () => { const heat = Array.from({ length: 100 }, (_, i) => [i*2.65, i > 8 && i < 13 ? .8 : i > 76 && i < 90 ? 1 : .4]), sung = { dur: 265, starts: [39.14, 41.5, 44, 81.8, 90, 209.5, 212], again: [[39.14, 60], [81.8, 123], [209.5, 251]] }, l = landings({ dur: 265, heat }, sung, 2).map(x => x.a); assert.ok(l.includes(38.84), JSON.stringify(l)); assert.ok(l.every(a => a > 38), JSON.stringify(l)) });
 test('a song never lands in its last seconds', () => { const heat = Array.from({ length: 100 }, (_, i) => [i*2.27, i === 97 || i === 98 ? 1 : i > 40 && i < 46 ? .7 : .2]), l = landings({ dur: 227, heat }, null, 3); assert.ok(l.length && l.every(x => x.b <= 227 && x.b - x.a >= 10), JSON.stringify(l)); assert.deepEqual(landings({ dur: 227, heat: [] }, { dur: 227, starts: [], again: [[23.5, 47], [118, 141], [221.8, 226]] }, 2).map(l => l.a), [23.2, 117.7]) });
 test('a song that is in two sets is shown once, the way you have it', () => {

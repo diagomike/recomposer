@@ -48,6 +48,8 @@ Did they ask for something? `library` lists it with an id and the cut it is abou
 
 {{When it is how somebody thinks}}
 
+{{Music that is free to use}}
+
 ## What always holds
 
 - Never write out lyrics, here or in a set.
