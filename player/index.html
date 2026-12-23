@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Moments</title>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-mode="flow" data-phase="before">
+<main id="wall" aria-label="Everything"></main>
+<div id="screen"><div id="decks"></div><div id="still"></div><div id="ghost"></div><div id="shade"></div></div>
+<div id="label" class="tile" aria-hidden="true"></div>
+<div id="touch"></div>
+
+<div id="ui">
+  <nav id="feels" aria-label="Feelings"></nav>
+  <nav id="modes" aria-label="Ways to use it"><button data-mode="flow">Flow</button><button data-mode="wall">Wall</button><button data-mode="keys">Keys</button></nav>
+  <section id="credit"><button id="who" title="Watch the whole talk from here"></button>
+    <p id="music"><button id="prev-song" aria-label="Another song under the same words">‹</button><button id="song" title="Watch the whole song"></button><button id="next-song" aria-label="Another song under the same words">›</button></p></section>
+  <section id="acts"><label id="mix"><span>Words</span><input type="range" min="-100" max="100" value="0" aria-label="Words or music"><span>Music</span></label><button id="toss" hidden>Delete</button><button id="hit" aria-pressed="false">This hits</button></section>
+</div>
+<section id="keys" aria-label="Voices, and your song"></section>
+<div id="bar" aria-hidden="true"><i></i><b></b><u></u></div>
+<p id="hint" role="status"></p>
+<div id="whole" hidden></div>
+<button id="door"><span>Headphones on<i>, then click.</i><u>YouTube is taking its time.</u></span></button>
+<script src="/mixer.js"></script>
+<script src="/score.js"></script>
+<script src="/keys.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
