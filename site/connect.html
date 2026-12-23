@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a0a">
+<title>Connect to your Recomposer</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="small" data-state="{{state}}">
+<header><b>Recomposer</b></header>
+<main>
+  <section>
+    <h1>{{app}} wants into your Recomposer</h1>
+    <p>It will read your songs, cuts, marks and what you come back to on YouTube, and it can add, change and take out. That is how your set stays the same everywhere.</p>
+    <p class="hint">The answer goes to {{where}}. If you did not start this yourself just now, close this page.</p>
+    <div class="in does"><button id="yes" class="main">Connect</button><a href="/">Not now</a></div>
+    <p class="in hint">Signed in as {{email}}. <a class="again" href="{{enter}}">Use another account</a></p>
+    <div class="out does"><a class="main" href="{{enter}}">Sign in with Google</a><a href="/">Not now</a></div>
+    <p class="out hint">You sign in first, then you decide. <a href="/privacy">What is kept, and where</a></p>
+    <p id="say" role="status"></p>
+  </section>
+</main>
+<script src="/account.js"></script>
+</body>
+</html>

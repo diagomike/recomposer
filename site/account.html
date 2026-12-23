@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a0a">
+<title>Your account, Recomposer</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="small" data-page="account">
+<header><b><a href="/">Recomposer</a></b><nav><a href="/">Play</a><a href="/library">Library</a></nav></header>
+<main>
+  <section>
+    <h1>Your account</h1>
+    <p id="has"></p>
+    <p id="who" class="hint"></p>
+  </section>
+  <section>
+    <h2>What is connected</h2>
+    <ul id="keys"></ul>
+    <div id="how">
+      <p>Connect the app on a computer, and everything Claude finds there shows up here. Say this to Claude, or press Connect in the app's library:</p>
+      <p class="say">Connect my Recomposer to my account.</p>
+      <p>Without the app, Claude can come in here directly. In Claude, open Settings, Connectors, Add custom connector, and give it this address:</p>
+      <p class="say" id="address"></p>
+    </div>
+  </section>
+  <section>
+    <h2>It is yours</h2>
+    <p><a href="/api/all" download>Download everything</a>, as the same small text files the app keeps on your computer. <a href="/privacy">What is kept, and where</a></p>
+    <div class="does"><button id="leave">Sign out</button><button id="everywhere">Sign out on every device</button><button id="forget">Delete my account</button></div>
+    <div id="sure" hidden><p>This deletes your set, your marks and what you come back to from this site, at once and for good. What is on your own computers stays there.</p><div class="does"><button id="really" class="main">Delete it</button><button id="keep">Keep it</button></div></div>
+    <p id="say" role="status"></p>
+  </section>
+</main>
+<script src="/account.js"></script>
+</body>
+</html>

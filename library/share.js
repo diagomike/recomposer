@@ -10,6 +10,10 @@ const Share = { d: null, film: null, shape: 'phone', from: 0, since: 0, busy: fa
 
   Share.start = start;
 
+  // On the website the video goes into the downloads, or, on a phone, straight into whatever it is shared with.
+  const ON = !!document.documentElement.dataset.site, TOUCH = ON && matchMedia('(pointer: coarse)').matches && !!navigator.canShare; q('#share-claude').hidden = ON;
+  const give = async (blob, d, shape) => { const name = `${d.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'cut'}-${shape}.mp4`, file = new File([blob], name, { type: 'video/mp4' }), down = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return 'It is in your downloads.' }; if (!TOUCH || !navigator.canShare({ files: [file] })) return state.replaceChildren(down());
+    const b = document.createElement('button'); b.textContent = 'Send it'; b.onclick = () => navigator.share({ files: [file], text: q('#share-text').value }).catch(e => { if (e.name !== 'AbortError') state.replaceChildren(down()) }); state.replaceChildren('It is ready. ', b) };
   const make = () => { const d = Share.d; Share.film = teaser({ ...d, words: d.words.slice(Share.from), need: q('#share-need').value.trim() }, Share.shape); canvas.width = Share.film.W/2; canvas.height = Share.film.H/2; box.dataset.shape = Share.shape; Share.since = performance.now(); if (!Share.busy) { save.textContent = 'Save the video'; state.replaceChildren(`${Math.round(Share.film.seconds)} seconds, without sound`) } };
   function draw() {
     const d = Share.d; q('#share-name').textContent = d.title; for (const b of box.querySelectorAll('[data-shape]')) { b.setAttribute('aria-pressed', b.dataset.shape === Share.shape); b.onclick = () => { Share.shape = b.dataset.shape; draw() } }
@@ -25,7 +29,7 @@ const Share = { d: null, film: null, shape: 'phone', from: 0, since: 0, busy: fa
 
   save.onclick = async () => {
     if (Share.busy) return; Share.busy = true; const { d, shape, film: f } = Share; state.textContent = ''; save.classList.add('busy');
-    try { const body = await film(f, p => save.textContent = `Making it, ${Math.round(p*100)} %`), r = await fetch(`/api/film?of=${encodeURIComponent(d.key)}&shape=${shape}`, { method: 'POST', headers: { 'Content-Type': 'video/mp4' }, body }).then(answer); done(r.file, 'Saved.') } catch (e) { state.textContent = e.message } finally { Share.busy = false; save.classList.remove('busy'); save.textContent = 'Save the video' } };
+    try { const body = await film(f, p => save.textContent = `Making it, ${Math.round(p*100)} %`); if (ON) return await give(body, d, shape); const r = await fetch(`/api/film?of=${encodeURIComponent(d.key)}&shape=${shape}`, { method: 'POST', headers: { 'Content-Type': 'video/mp4' }, body }).then(answer); done(r.file, 'Saved.') } catch (e) { state.textContent = e.message } finally { Share.busy = false; save.classList.remove('busy'); save.textContent = 'Save the video' } };
   let later; q('#share-need').oninput = () => { clearTimeout(later); later = setTimeout(make, 350) };
   q('#share-copy').onclick = async e => { const t = q('#share-text'), b = e.currentTarget; try { await navigator.clipboard.writeText(t.value) } catch { t.select(); document.execCommand('copy') } b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy them', 2200) };
   q('#share-claude').onclick = () => { const { d, shape } = Share; box.close(); askClaude(`Post my cut “${d.title}” (${d.key}) for me. Ask me where, and show me the post before it goes out. ${shape === 'phone' ? 'Phone size.' : 'Desktop size.'}`, d.src) };

@@ -1,0 +1,10 @@
+{
+  "name": "Recomposer",
+  "short_name": "Recomposer",
+  "description": "Your favourite songs and talks, down to the seconds that hit",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060505",
+  "theme_color": "#060505",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }]
+}
