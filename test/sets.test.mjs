@@ -1,0 +1,35 @@
+// What can be checked without a network: captions to words, words to cuts, sets, the library, and that the player is still the one that was loved.
+import assert from 'node:assert/strict';
+import fs from 'node:fs'; import path from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { landings, parts, places } from '../lib/hits.mjs';
+import { feed, gather, pair, shelf } from '../lib/library.mjs';
+import { check, read, write } from '../lib/set.mjs';
+import { exact, lines, said, words } from '../lib/words.mjs';
+import { listId, videoId } from '../lib/youtube.mjs';
+import { TOOLS } from '../lib/tools.mjs';
+
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), none = () => ({ hits: new Map(), added: new Map(), asks: [], stays: new Map() });
+const said1 = 'We walked for an hour and nobody spoke. Then she stopped and said it. I am not coming back. That was all.'.split(' '), captions = { events: said1.map((w, i) => ({ tStartMs: 10000 + i*400, dDurationMs: 400, segs: [{ utf8: (i ? ' ' : '') + w }] })) };
+
+test('captions become lines with a time for every word', () => { const l = lines(words(captions)); assert.equal(l.map(x => x.t).join(' '), said1.join(' ')); assert.ok(l.length >= 3); for (const x of l) { assert.equal(x.w.length, x.t.split(' ').length); assert.ok(x.a < x.b) } });
+test('a cut is found by its words, near the time given', () => {
+  const l = lines(words(captions)), c = exact(l, { from: 'I am not', to: 'coming back', at: 16 }); assert.equal(c.a, 15.6); assert.equal(said(l, c.a, c.b), 'I am not coming back.');
+  assert.throws(() => exact(l, { from: 'nobody said this', to: 'coming back', at: 16 }), /Nobody says/); assert.throws(() => exact(l, { from: 'I am not', to: 'coming back', at: 900 }), /Nobody says/) });
+test('links', () => { for (const l of ['https://youtu.be/uPup-1pDepY?t=3', 'https://www.youtube.com/watch?v=uPup-1pDepY&list=LL', 'youtube.com/shorts/uPup-1pDepY', 'https://music.youtube.com/watch?v=uPup-1pDepY', 'uPup-1pDepY']) assert.equal(videoId(l), 'uPup-1pDepY', l); for (const l of ['https://evil.example/watch?v=uPup-1pDepY', 'https://youtube.com.evil.example/watch?v=uPup-1pDepY', 'hello there', '']) assert.equal(videoId(l), null, l); assert.equal(listId('https://www.youtube.com/playlist?list=PLabcdefgh123'), 'PLabcdefgh123') });
+test('the places people go back to, and where a song lands', () => {
+  const v = { dur: 200, heat: Array.from({ length: 100 }, (_, i) => [i*2, i === 0 ? 1 : i >= 30 && i <= 34 ? .9 : i >= 70 && i <= 72 ? .7 : .3]) }, p = places(v); assert.equal(p.length, 2); assert.ok(p[0].a >= 58 && p[0].b <= 74, JSON.stringify(p[0]));
+  const chorus = [62.4, 66, 70, 74].map((a, i) => ({ a, b: a + 3.5, t: `line number ${i}` })), verse = [20, 24, 28].map((a, i) => ({ a, b: a + 3.5, t: `only once ${'abc'[i]}` })), again = chorus.map(l => ({ ...l, a: l.a + 80, b: l.b + 80 })), sung = { dur: 200, ...parts([...verse, ...chorus, ...again]) };
+  assert.equal(sung.again.length, 2); const l = landings(v, sung, 2); assert.ok(Math.abs(l[0].a - 62.1) < .2, JSON.stringify(l)); assert.ok(l[0].sure) });
+
+for (const f of fs.readdirSync(path.join(APP, 'sets')).filter(f => f.endsWith('.txt'))) test(`the set ${f} can be read, can play and is written back the same`, () => { const text = fs.readFileSync(path.join(APP, 'sets', f), 'utf8'), set = read(text, f.slice(0, -4)); assert.deepEqual(check(set), []); assert.equal(write(set), text); assert.doesNotMatch(text, /[\w.]+@[\w.]+\.\w+/, 'no address of anybody') });
+test('somebody else\'s talks play over your own songs, always the same ones', () => {
+  const mine = read('song a aaaaaaaaaaa Me | One\nfeel loss\nland 40-60\nsong b bbbbbbbbbbb Me | Two\nfeel alive\nland 40-60\n'), other = read('voice v loss Her\n. ccccccccccc 5-15\n* ccccccccccc 15-20\n', 'other'), all = pair(gather([mine, other]));
+  assert.equal(all.voices[0].key, 'other/v'); assert.equal(all.voices[0].on[0].song, 'a'); assert.deepEqual(pair(gather([mine, other])).voices[0].on, all.voices[0].on);
+  assert.equal(feed([mine, other], {}, none()).voices.length, 0, 'your own page holds your own set'); assert.equal(feed([mine, other], { set: 'other' }, none()).voices.length, 1); assert.deepEqual(Object.keys(feed([mine, other], { kind: 'music', feel: 'alive' }, none()).songs).filter(k => k.includes('~')), ['b~1']);
+  const st = none(); st.hits.set('other/v > b 1', {}); assert.equal(feed([mine, other], {}, st).voices.length, 1, 'what hit you becomes yours'); assert.ok(shelf([mine, other], st, () => null).sources.find(s => s.kind === 'talk').parts[0].hit) });
+test('the skill names tools that are there', () => { const skill = fs.readFileSync(path.join(APP, 'skills/recomposer/SKILL.md'), 'utf8'), names = new Set(TOOLS.map(t => t.name)); for (const m of skill.matchAll(/`(library|look|read|search|save_\w+|open|done|remove)`/g)) assert.ok(names.has(m[1]), m[1]) });
+test('one version everywhere', () => { const v = f => JSON.parse(fs.readFileSync(path.join(APP, f), 'utf8')).version, all = ['package.json', '.claude-plugin/plugin.json', 'manifest.json'].filter(f => fs.existsSync(path.join(APP, f))).map(v); assert.equal(new Set(all).size, 1, all.join(' ')) });
+const first = path.join(APP, '../Flow/ui');
+test('the player is the one that was loved, file for file', { skip: !fs.existsSync(first) && 'the first build is not here' }, () => { for (const f of fs.readdirSync(first).filter(f => fs.statSync(path.join(first, f)).isFile())) assert.ok(fs.readFileSync(path.join(first, f)).equals(fs.readFileSync(path.join(APP, 'player', f))), f) });

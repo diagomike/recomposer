@@ -19,7 +19,7 @@ const graph = (curve, dur, lit, least = .5) => `<svg viewBox="0 0 100 30" preser
 // ---------- the list ----------
 const L = { data: null, kind: '', feel: '', set: '', hit: '', by: '', q: '' };
 const plain = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''), shown = s => s.parts.filter(p => (!L.feel || p.feel === L.feel) && (!L.hit || p.hit) && (!L.set || p.set === L.set));
-const wants = s => (!L.kind || KIND[s.kind] === L.kind) && (!L.set || s.sets.includes(L.set)) && (!L.by || s.by === L.by || s.who === L.by) && (!(L.feel || L.hit) || shown(s).length) && (!L.q || plain(L.q).split(/\s+/).every(w => plain([s.title, s.by, s.who ?? '', ...s.parts.map(p => `${p.title} ${p.who} ${p.feel}`)].join(' ')).includes(w)));
+const wants = s => (!L.kind || KIND[s.kind] === L.kind) && (!L.set || s.sets.includes(L.set)) && (!L.by || s.by === L.by || s.who === L.by) && (!(L.feel || L.hit) || shown(s).length) && (!L.q || plain(L.q).split(/\s+/).every(w => plain([s.title, s.by, s.who ?? '', ...s.parts.map(p => `${p.title} ${p.who} ${p.feel} ${p.more ?? ''}`)].join(' ')).includes(w)));
 const focus = seen => L.q ? { src: seen.map(s => s.id).join(',') } : { kind: L.kind || 'all', feel: L.feel, set: L.set, hit: L.hit, by: L.by };
 
 async function list() { $('#one').hidden = true; $('#list').hidden = false; $('.back', $('#list')).textContent = 'Back to Flow'; document.title = 'Library, Recomposer'; stop(); L.data = await get('/api/shelf'); groups(); rows() }

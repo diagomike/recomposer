@@ -1,0 +1,27 @@
+// The app in the browser: it answers this computer only, and what a page saves lands in the set.
+import assert from 'node:assert/strict';
+import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path';
+import { after, test } from 'node:test';
+
+const HOME = process.env.RECOMPOSER_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'recomposer-')); fs.mkdirSync(path.join(HOME, 'videos'));
+const line = (a, t) => ({ a, b: a + 4, t, w: t.split(' ').map((_, i) => +(a + i*.5).toFixed(2)) });
+fs.writeFileSync(path.join(HOME, 'videos/ccccccccccc.json'), JSON.stringify({ id: 'ccccccccccc', kind: 'talk', title: 'A talk', by: 'A show', dur: 600, views: 5, loud: -15, bars: [0, 0], heat: Array.from({ length: 100 }, (_, i) => [i*6, i === 40 ? .9 : .2]), words: { kind: 'written', lines: [line(100, 'We walked for an hour.'), line(105, 'Then she stopped and said it.'), line(110, 'I am not coming back.')] } }));
+fs.writeFileSync(path.join(HOME, 'mine.txt'), 'song tune aaaaaaaaaaa Somebody | A Tune\nfeel loss\nland 30-60\n\nvideo aaaaaaaaaaa 200 - Somebody | A Tune\nlevel aaaaaaaaaaa -14\n');
+const { serve } = await import('../lib/web.mjs'), server = await serve(0), port = server.address().port, at = `http://127.0.0.1:${port}`; after(() => { server.closeAllConnections(); server.close(); fs.rmSync(HOME, { recursive: true, force: true }) });
+const get = async p => (await fetch(at + p)).json(), post = (p, v, headers = {}) => fetch(at + p, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(v) });
+const raw = headers => new Promise((ok, no) => http.get({ host: '127.0.0.1', port, path: '/api/shelf', headers }, r => { r.resume(); ok(r.statusCode) }).on('error', no));
+
+test('nobody else gets an answer', async () => {
+  assert.equal(await raw({ Host: 'evil.example' }), 403); assert.equal(await raw({ Host: `127.0.0.1:${port}`, Origin: 'https://evil.example' }), 403); assert.equal(await raw({ Host: `localhost:${port}` }), 200);
+  assert.equal((await fetch(at + '/api/mine', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '{"do":"hit","what":"x"}' })).status, 403); for (const p of ['/lib/store.mjs', '/flow/../package.json', '/library/..%2f..%2fpackage.json', '/frames/..%2fmine.jpg']) assert.equal((await fetch(at + p)).status, 404, p) });
+test('the player comes with its own files and what was added around them', async () => { const html = await (await fetch(at + '/')).text(); for (const f of ['/app.js', '/mixer.js', '/score.js', '/keys.js', '/flow/before.js', '/flow/after.js', '/library/hill.js', '/library/library.js', '/library/library.css', '/style.css', '/flow/more.css']) assert.equal((await fetch(at + f)).status, 200, f); assert.ok(html.indexOf('/flow/before.js') < html.indexOf('/mixer.js') && html.indexOf('/app.js') < html.indexOf('/flow/after.js')) });
+test('a hit marked in the words is kept, played, changed and taken out', async () => {
+  const v = await get('/api/video/ccccccccccc'); assert.equal(v.kind, 'talk'); assert.equal(v.words.lines.length, 3); assert.equal(v.parts.length, 0);
+  const kept = await (await post('/api/keep', { hit: { src: 'ccccccccccc', title: 'Not coming back', feel: 'loss', who: 'Her', pieces: [{ a: 100, b: 109 }, { a: 110, b: 114, hit: true }] } })).json(); assert.equal(kept.key, 'notcoming');
+  const f = await get('/api/edits'); assert.equal(f.voices.length, 1); assert.equal(f.voices[0].on[0].song, 'tune', 'it got a song that feels the same'); assert.equal((await get('/api/edits?feel=joy')).voices.length, 0); assert.equal((await get('/api/said?q=she%20stopped'))[0].at, 105);
+  assert.equal((await get('/api/row?of=notcoming')).parts.length, 1); const bad = await post('/api/keep', { hit: { src: 'ccccccccccc', feel: 'loss', pieces: [{ a: 100, b: 109 }] } }); assert.equal(bad.status, 422); assert.match((await bad.json()).error, /has to be the hit/);
+  const was = await (await post('/api/drop', { key: 'notcoming' })).json(); assert.equal((await get('/api/edits')).voices.length, 0); await post('/api/restore', was); assert.equal((await get('/api/edits')).voices.length, 1) });
+test('what hits you is written down, and what you ask for opens Claude', async () => {
+  await post('/api/mine', { do: 'hit', what: 'notcoming > tune 1' }); await post('/api/mine', { do: 'nonsense', what: 'x' }); assert.equal(fs.readFileSync(path.join(HOME, 'marks.jsonl'), 'utf8').trim().split('\n').length, 1); assert.ok((await get('/api/shelf')).sources.find(s => s.kind === 'talk').parts[0].hit);
+  const r = await (await post('/api/ask', { text: 'something quiet', src: 'ccccccccccc' })).json(); assert.match(r.link, /^claude:\/\//); assert.match(decodeURIComponent(r.link), /something quiet[\s\S]*A talk[\s\S]*youtu\.be\/ccccccccccc/); assert.equal((await get('/api/shelf')).asks.length, 1) });
+test('a landing can be moved by ear', async () => { await post('/api/nudge', { key: 'tune', n: 0, by: -.3 }); assert.match(fs.readFileSync(path.join(HOME, 'mine.txt'), 'utf8'), /land 29\.7-60/) });

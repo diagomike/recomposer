@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "recomposer": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/recomposer.mjs", "mcp"] }
+  }
+}

@@ -5,6 +5,6 @@
   "type": "module",
   "bin": { "recomposer": "recomposer.mjs" },
   "engines": { "node": ">=20" },
-  "scripts": { "start": "node recomposer.mjs", "test": "node --test test/" },
+  "scripts": { "start": "node recomposer.mjs", "test": "node --test test/sets.test.mjs test/mcp.test.mjs test/web.test.mjs test/net.test.mjs" },
   "license": "MIT"
 }
