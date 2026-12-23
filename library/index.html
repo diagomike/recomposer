@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a0a">
+<title>Library, Recomposer</title>
+<link rel="stylesheet" href="/library/library.css">
+</head>
+<body>
+<section id="list" hidden>
+  <header>
+    <form id="seek" role="search"><input id="q" type="search" placeholder="Search, paste a YouTube link, or ask Claude" aria-label="Search, paste a YouTube link, or ask Claude" autocomplete="off" spellcheck="false"><button type="button" id="onyoutube" hidden>Look on YouTube</button><button type="button" id="askclaude" hidden>Ask Claude</button></form>
+    <button class="back">Back to Flow</button>
+  </header>
+  <nav id="groups" aria-label="Groups"></nav>
+  <main>
+    <div id="head"><h1></h1><button id="play" class="main"></button></div>
+    <div id="rows"></div>
+    <div id="found"></div>
+  </main>
+</section>
+
+<section id="one" hidden>
+  <header><button class="back">Back</button><h1></h1><p></p></header>
+  <div id="screen"><div id="player"></div></div>
+  <div id="line">
+    <button id="graph" aria-label="The replay graph. Click to go there"></button>
+    <div id="controls"><button id="less" title="J">Back 5 s</button><button id="go" title="Space">Play</button><button id="more" title="L">On 5 s</button><span id="clock"></span><span id="tip"></span></div>
+  </div>
+  <div id="cut" aria-live="polite"></div>
+  <aside id="side">
+    <form id="within"><input type="search" aria-label="Find a word in here, or ask Claude" placeholder="Find a word in here, or ask Claude" autocomplete="off" spellcheck="false"><output></output><button type="button" hidden>Ask Claude</button></form>
+    <div id="words" tabindex="0" aria-label="Every word of it"></div>
+    <div id="lands"></div>
+  </aside>
+  <div id="mark" hidden><button data-as="hit">This hits</button><button data-as="lead">Leads up to it</button></div>
+</section>
+<p id="say" role="status"></p>
+<script src="/library/hill.js"></script>
+<script src="/library/library.js"></script>
+</body>
+</html>
