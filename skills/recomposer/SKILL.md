@@ -51,12 +51,15 @@ It is private, so it only shows in a browser where they are signed in: Claude in
 - What they watched: `https://www.youtube.com/feed/history`
 - Their own playlists: `https://www.youtube.com/feed/playlists`
 
-Run this in the page. It scrolls down a few times and gives one row for each video. Raise the 12 for a longer list.
+YouTube Music does not work in every country. The other three are enough.
+
+A page shows more as you scroll. Run this in it first, and raise the 12 for a longer list:
 
 ```js
-const rows = new Map(), take = () => { for (const a of document.querySelectorAll('a[href*="watch?v="]')) { const id = new URL(a.href).searchParams.get('v'), box = a.closest('ytd-playlist-video-renderer, ytd-video-renderer, yt-lockup-view-model, ytd-rich-item-renderer, ytmusic-responsive-list-item-renderer') ?? a, text = box.innerText.split('\n').map(x => x.trim()).filter(x => x.length > 1); if (id && (rows.get(id)?.length ?? 0) < text.length) rows.set(id, text) } };
-for (let i = 0; i < 12; i++) { take(); scrollBy(0, 4000); await new Promise(r => setTimeout(r, 900)) } take(); [...rows].map(([id, t]) => id + ' | ' + t.slice(0, 5).join(' | ')).join('\n')
+for (let i = 0; i < 12; i++) { scrollBy(0, 4000); await new Promise(r => setTimeout(r, 900)) } document.querySelectorAll('a[href*="watch?v="]').length
 ```
+
+Then read the page as text (`get_page_text` in Claude in Chrome). You need no links: `look` and `save_songs` find a video by its title with the artist, as it stands there.
 
 What comes back often tells more than one like: the same artist again and again, a talk they returned to. Take songs and talks only. Everything else in there is theirs: do not mention it and do not write it down. Only read. Never like, subscribe, comment, clear or change anything.
 

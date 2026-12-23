@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { landings, parts, places } from '../lib/hits.mjs';
 import { feed, gather, pair, shelf } from '../lib/library.mjs';
 import { check, read, write } from '../lib/set.mjs';
-import { exact, lines, said, words } from '../lib/words.mjs';
+import { exact, lines, said, shift, words } from '../lib/words.mjs';
 import { listId, videoId } from '../lib/youtube.mjs';
 import { TOOLS } from '../lib/tools.mjs';
 
@@ -33,3 +33,8 @@ test('the skill names tools that are there', () => { const skill = fs.readFileSy
 test('one version everywhere', () => { const v = f => JSON.parse(fs.readFileSync(path.join(APP, f), 'utf8')).version, all = ['package.json', '.claude-plugin/plugin.json', 'manifest.json'].filter(f => fs.existsSync(path.join(APP, f))).map(v); assert.equal(new Set(all).size, 1, all.join(' ')) });
 const first = path.join(APP, '../Flow/ui');
 test('the player is the one that was loved, file for file', { skip: !fs.existsSync(first) && 'the first build is not here' }, () => { for (const f of fs.readdirSync(first).filter(f => fs.statSync(path.join(first, f)).isFile())) assert.ok(fs.readFileSync(path.join(first, f)).equals(fs.readFileSync(path.join(APP, 'player', f))), f) });
+test('the lines of a record are moved to where a video sings them', () => {
+  const w = 'river stone light window morning hand road fire winter garden paper silver'.split(' '), rows = [...Array(30)].map((_, i) => ({ a: 10 + i*4, t: [0, 1, 2, 3, 4].map(k => w[(i*7 + k*5 + (i % 3)*k) % 12]).join(' ') }));
+  const heard = rows.flatMap((r, i) => r.t.split(' ').map((x, k) => [(i*5 + k) % 7 === 3 ? 'mumble' : x, r.a + 7.3 + k*.4])), s = shift(rows, heard); assert.ok(Math.abs(s.by - 7.3) < .1 && s.n >= 5, JSON.stringify(s)); assert.equal(shift(rows, [['river', 1], ['of', 2], ['sand', 3]]), null);
+});
+test('a song without a graph lands on its chorus', () => { const v = { dur: 200, heat: [] }, sung = { dur: 200, starts: [], again: [[5, 9], [42.6, 60], [90, 108], [144, 170]] }; assert.deepEqual(landings(v, sung, 2).map(l => l.a), [42.3, 143.7]); assert.deepEqual(landings(v, null, 2), []) });
