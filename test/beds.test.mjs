@@ -34,6 +34,8 @@ test('another song of the same name is not its version without the singer', () =
   assert.ok(at('Big River Instrumental', 'Nobody Known') > best[1], 'without a name nobody knows whose it is'); assert.notEqual(apart({ title: 'Counting Stars Instrumental- One Republic', by: 'Logan Mace', dur: 263, views: 5 }, 'OneRepublic', 'Counting Stars', 283), null); assert.notEqual(apart({ title: 'Ann Walker - Canción (Instrumental)', by: 'x', dur: 171, views: 5 }, 'Ann Walker', 'Cancion', 178), null) });
 
 test('a film with something in front of it is timed by whoever timed the film', async () => {
-  const { filmed } = await import('../lib/sung.mjs'), said = 'one two three|four five six|seven eight nine|ten eleven twelve|red green blue|north south east|sun moon stars|bread salt water'.split('|'), rows = by => said.map((t, i) => ({ a: 4 + i*5 + by, b: 8 + i*5 + by, t }));
+  const { filmed, lent } = await import('../lib/sung.mjs'), said = 'one two three|four five six|seven eight nine|ten eleven twelve|red green blue|north south east|sun moon stars|bread salt water'.split('|'), rows = by => said.map((t, i) => ({ a: 4 + i*5 + by, b: 8 + i*5 + by, t }));
   const record = { dur: 176, rows: rows(0) }, copied = { dur: 236, rows: rows(0) }, own = { dur: 236, rows: rows(12) }, wrong = { dur: 236, rows: rows(70) };
-  assert.equal(filmed([copied, own, record], 236)[0], own); assert.equal(filmed([copied, record], 236)[0], copied); assert.equal(filmed([copied, wrong, record], 236)[0], copied); assert.equal(filmed([record, copied], 176)[0], record) });
+  assert.equal(filmed([copied, own, record], 236)[0], own); assert.equal(filmed([copied, record], 236)[0], copied); assert.equal(filmed([copied, wrong, record], 236)[0], copied); assert.equal(filmed([record, copied], 176)[0], record);
+  // Alone, nobody can tell from it where the story in front ends. So it says whose times it has, and then YouTube is asked.
+  assert.equal(lent(copied, [copied, own, record]), copied.dur - record.dur); assert.equal(lent(own, [copied, own, record]), 0); assert.equal(lent(record, [copied, own, record]), 0) });
