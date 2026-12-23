@@ -37,8 +37,25 @@
   </aside>
   <div id="mark" hidden><button data-as="hit">This hits</button><button data-as="lead">Leads up to it</button></div>
 </section>
+<dialog id="share" aria-labelledby="share-name">
+  <figure><canvas aria-hidden="true"></canvas></figure>
+  <div>
+    <header><h2 id="share-name"></h2><button class="shut">Close</button></header>
+    <div class="shapes"><button data-shape="phone">Phone</button><button data-shape="desktop">Desktop</button></div>
+    <p class="hint" id="share-how">The line starts at the word you click.</p>
+    <p id="share-words"></p>
+    <label>Before it, so that people understand<input id="share-need" maxlength="120" autocomplete="off"></label>
+    <div class="does"><button class="main"></button><span id="share-state" role="status"></span></div>
+    <label>The words that go with it, with everybody named<textarea id="share-text" rows="8" spellcheck="false"></textarea></label>
+    <div class="does"><button id="share-copy">Copy them</button><button id="share-claude">Let Claude post it</button></div>
+    <p class="hint" id="share-real"></p>
+  </div>
+</dialog>
 <p id="say" role="status"></p>
 <script src="/library/hill.js"></script>
+<script src="/library/teaser.js"></script>
+<script src="/library/film.js"></script>
+<script src="/library/share.js"></script>
 <script src="/library/library.js"></script>
 </body>
 </html>

@@ -40,10 +40,13 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 | Enter, or click the picture | this hits |
 | , . | the song lands a little earlier, a little later |
 | T | your categories |
+| S | share this one |
 | / | the library |
 | ? | all keys |
 
 Beside the feelings stand three dots: your own categories. Type a name, like #joy or #before a game, and put the cut you are in into it. A cut can be in as many as you like, and each one plays by itself.
+
+**Share this one**, under the same three dots, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
 
 In the library you search, choose a group and play only that. Open a talk to read its words, drag over what hits you, then over what leads up to it, and keep it. "Ask Claude" hands your wish to Claude.
 

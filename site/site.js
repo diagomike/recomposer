@@ -1,4 +1,4 @@
-import { curve, read } from './set.mjs';
+import { curve, cutLink, read, readCut } from './set.mjs';
 const $ = s => document.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, NS = 'http://www.w3.org/2000/svg', svg = (tag, set) => { const e = document.createElementNS(NS, tag); for (const k in set) e.setAttribute(k, set[k]); return e };
 const clock = t => { const s = Math.floor(t), h = Math.floor(s/3600), r = `${String(Math.floor(s/60) % 60).padStart(h ? 2 : 1, '0')}:${String(s % 60).padStart(2, '0')}`; return h ? `${h}:${r}` : r }, long = s => s >= 5400 ? `${(s/3600).toFixed(1).replace('.0', '')} hours` : `${Math.round(s/60)} minutes`, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -9,6 +9,22 @@ $('#copy').onclick = async e => { line.select(); try { await navigator.clipboard
 
 // The hits of one talk, in the order they are said
 const set = read(await (await fetch('sets/world.txt')).text(), 'world'), talks = new Map(); for (const v of set.voices) { const h = v.cuts.find(c => c.hit), first = v.cuts[0]; if (!talks.has(h.src)) talks.set(h.src, { ...set.videos[h.src], who: v.who, hits: [] }); talks.get(h.src).hits.push({ a: h.a, b: h.b, from: Math.floor(first.src === h.src && first.a < h.a ? first.a : h.a), title: v.title }) } for (const t of talks.values()) t.hits.sort((x, y) => x.a - y.a);
+
+// ---------- a cut that somebody sent ----------
+// The link holds ids and seconds, no words. YouTube's own player says what it is, and plays it when you press play. Names come only from the set of this page.
+const cut = readCut(location.search);
+if (cut) {
+  const { src, pieces, over } = cut, hit = pieces.find(p => p.hit), v = set.videos[src], talk = set.voices.find(x => { const h = x.cuts.find(c => c.hit); return h.src === src && Math.abs(h.a - hit.a) < 1.5 }), song = Object.values(set.songs).find(s => s.src === src), under = over && Object.values(set.songs).find(s => s.src === over.src);
+  const box = $('#cut'), at = (id, t, text) => { const a = el('a', '', text); a.href = `https://www.youtube.com/watch?v=${id}&t=${Math.floor(t)}s`; a.target = '_blank'; a.rel = 'noopener'; return a }; box.hidden = false; $('#cut h2').textContent = talk?.title ?? song?.title ?? 'Somebody cut this for you';
+  $('#from').append(...talk ? [`${talk.who}, `, at(src, hit.a, clock(hit.a)), v ? ` in ${long(v.dur)}` : ''] : song ? [`${song.by}, `, at(src, hit.a, clock(hit.a))] : [`${Math.round(pieces.reduce((n, p) => n + p.b - p.a, 0))} seconds, from `, at(src, hit.a, clock(hit.a))]);
+  if (over) $('#over').append('In Recomposer it comes in over ', at(over.src, over.a, under ? `${under.title} by ${under.by}` : 'a song'), ', and lands as the song opens up.'); else $('#over').textContent = song || !talk && pieces.length < 2 ? 'In Recomposer a line from a talk comes in over a song, and lands as the song opens up.' : '';
+  line.value += ` Start with this cut: ${cutLink(new URL('.', location.href).href, src, pieces, over)}`; $('#open').href = 'claude://code/new?q=' + encodeURIComponent(line.value);
+  // One piece after the other. Whoever moves the player to another place wants to see more, so then it is left alone.
+  let player, i = 0, ours = false, first = true; const again = $('#again'), play = () => { if (!player?.seekTo) return; i = 0; ours = true; first = false; player.seekTo(pieces[0].a, true); player.playVideo() }; again.onclick = play;
+  const watch = () => { if (!ours || player.getPlayerState() !== 1) return; const t = player.getCurrentTime(), p = pieces[i]; if (t < p.a - 2.5 || t > p.b + 2.5) return ours = false; if (t < p.b - .04) return; if (pieces[++i]) { if (Math.abs(pieces[i].a - p.b) > .3) player.seekTo(pieces[i].a, true) } else { ours = false; player.pauseVideo(); again.textContent = 'Play it again' } };
+  window.onYouTubeIframeAPIReady = () => player = new YT.Player('screen', { host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: src, playerVars: { start: Math.floor(pieces[0].a), playsinline: 1, rel: 0 }, events: { onReady: () => setInterval(watch, 50), onStateChange: e => { if (e.data === 1 && first) play() }, onError: () => { $('#screen')?.closest('div').remove(); $('#cut > div').replaceChildren(at(src, pieces[0].a, 'YouTube plays this one only on its own page. Open it there.')); again.hidden = true } } });
+  document.head.append(Object.assign(el('script'), { src: 'https://www.youtube.com/iframe_api' })) }
+
 const link = (t, s) => `https://www.youtube.com/watch?v=${t.id}&t=${Math.max(0, Math.floor(s))}s`; let n = 0;
 function graph(t, least) { const g = svg('svg', { viewBox: '0 0 100 30', preserveAspectRatio: 'none' }), id = 'c' + n++, clip = svg('clipPath', { id }), d = hill(curve(t.heat)), lit = svg('g', { 'clip-path': `url(#${id})` }); clip.append(svg('path', { d })); g.append(svg('path', { d, class: 'hill' }), clip, lit); const marks = t.hits.map(h => { const w = Math.max(least, (h.b - h.a)/t.dur*100), r = svg('rect', { class: 'lit', x: h.a/t.dur*100, width: w, height: 30 }); lit.append(r); return r }); return { g, marks, lit } }
 

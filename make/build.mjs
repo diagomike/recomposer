@@ -16,10 +16,10 @@ export function zip(files) {
 
 const manifest = JSON.parse(fs.readFileSync(here('manifest.json'), 'utf8')); manifest.tools = TOOLS.map(t => ({ name: t.name, description: t.description })); manifest.prompts = PROMPTS.map(p => ({ name: p.name, description: p.description, arguments: p.arguments.map(a => a.name), text: p.text(Object.fromEntries(p.arguments.map(a => [a.name, '${arguments.' + a.name + '}']))) }));
 const files = ['recomposer.mjs', 'package.json', 'icon.png', 'LICENSE', 'README.md', ...['lib', 'player', 'flow', 'library', 'sets', 'skills'].flatMap(all)];
-fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(site, 'sets'), { recursive: true });
+fs.rmSync(site, { recursive: true, force: true }); fs.mkdirSync(path.join(site, 'sets'), { recursive: true });
 fs.writeFileSync(path.join(site, 'recomposer.mcpb'), zip([['manifest.json', Buffer.from(JSON.stringify(manifest, null, 2))], ...files.map(f => [f, fs.readFileSync(here(f))])]));
 // ---------- the website: its own files, the set format to read with, and the sets that come with the app ----------
 for (const f of all('site')) { const to = path.join(site, f.slice(5)); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(here(f), to) }
-for (const [from, to] of [['lib/set.mjs', 'set.mjs'], ['library/hill.js', 'hill.js'], ['icon.png', 'icon.png'], ['skills/recomposer/SKILL.md', 'SKILL.md'], ...all('sets').map(f => [f, f])]) fs.copyFileSync(here(from), path.join(site, to));
+for (const [from, to] of [['lib/set.mjs', 'set.mjs'], ['library/hill.js', 'hill.js'], ['icon.png', 'icon.png'], ...all('skills/recomposer').map(f => [f, path.basename(f)]), ...all('sets').map(f => [f, f])]) fs.copyFileSync(here(from), path.join(site, to));
 fs.writeFileSync(path.join(site, 'sets/index.json'), JSON.stringify(all('sets').filter(f => f.endsWith('.txt')).map(f => path.basename(f, '.txt'))));
 console.log(`build/site, ${fs.readdirSync(site).length} things, recomposer.mcpb ${Math.round(fs.statSync(path.join(site, 'recomposer.mcpb')).size/1024)} KB with ${files.length + 1} files`);

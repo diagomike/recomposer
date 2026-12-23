@@ -29,7 +29,7 @@ If a song lands too early or too late, change its `land` row and say in the pull
 |---|---|
 | `lib/` | reading YouTube, finding hits, sets, the app's server, Claude's tools |
 | `player/`, `flow/` | the player, and the moves added around it |
-| `library/` | the library, and the page with the words |
+| `library/` | the library, the page with the words, and the window for sharing |
 | `skills/`, `.claude-plugin/`, `.mcp.json`, `manifest.json` | what Claude loads |
 | `sets/` | the sets that come with it |
 | `site/`, `make/` | the website, and the script that builds what is handed out |
