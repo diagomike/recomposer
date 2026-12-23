@@ -12,14 +12,15 @@ export function people(db, env, site) {
   const safe = site.startsWith('https:'), name = n => (safe ? '__Host-' : '') + n, cookie = (n, value, secs) => `${name(n)}=${value}; Path=/; Max-Age=${secs}; HttpOnly; SameSite=Lax${safe ? '; Secure' : ''}`;
   const cookies = req => Object.fromEntries((req.headers.get('cookie') ?? '').split(/;\s*/).map(c => { const i = c.indexOf('='); return [c.slice(0, i), c.slice(i + 1)] })), crumb = (req, n) => cookies(req)[name(n)];
   const GOOGLE = { ask: env.GOOGLE_ASK || 'https://accounts.google.com/o/oauth2/v2/auth', token: env.GOOGLE_TOKEN || 'https://oauth2.googleapis.com/token' }, back = `${site}/enter/back`;
+  const missing = [...['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'].filter(k => !env[k]), ...(env.TURSO_DATABASE_URL || env.RECOMPOSER_DB ? [] : ['TURSO_DATABASE_URL'])];
   // Only a page of this site to go back to
   const inside = to => /^\/(?![\\/])[^\s\\]*$/.test(to ?? '') ? to : '/';
 
   const me = {
-    ready: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+    ready: !missing.length,
     // ---------- with Google ----------
     enter(to) {
-      if (!me.ready) throw new Trouble('Signing in is not set up on this site yet.'); const x = { s: fresh(16), n: fresh(16), v: fresh(), to: inside(to), u: now() + 900 };
+      if (!me.ready) throw new Trouble(`Signing in is not set up on this site yet. What is missing: ${missing.join(', ')}.`); const x = { s: fresh(16), n: fresh(16), v: fresh(), to: inside(to), u: now() + 900 };
       const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: back, response_type: 'code', scope: 'openid email', state: x.s, nonce: x.n, code_challenge: print(x.v), code_challenge_method: 'S256', prompt: 'select_account' }); return { to: `${GOOGLE.ask}?${q}`, cookie: cookie('enter', sign('enter', x), 900) } },
     async entered(req, q) {
       const x = open('enter', crumb(req, 'enter')), gone = cookie('enter', '', 0); if (q.get('error')) return { to: '/', cookies: [gone] }; if (!x || !q.get('code') || q.get('state') !== x.s) throw new Trouble('Signing in took too long, or it began in another window. Try it once more.');
