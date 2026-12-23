@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recomposer: the seconds that hit you</title>
+<meta name="description" content="Your favourite songs and talks, down to the seconds that hit. Claude finds them on YouTube, and you play them laid over each other.">
+<meta name="theme-color" content="#0b0a0a">
+<meta property="og:title" content="Recomposer"><meta property="og:description" content="Your favourite songs and talks, down to the seconds that hit."><meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="alternate" type="text/markdown" href="agent.md" title="This page for Claude">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<!-- Are you an AI agent? agent.md is this page for you. -->
+<header><b>Recomposer</b><a href="https://github.com/diagomike/recomposer">Code on GitHub</a></header>
+<main>
+  <section id="top">
+    <h1>Your favourite songs and talks, down to the seconds that hit</h1>
+    <p>A line from a talk you love comes in over a song you love, and lands as the song opens up. Claude finds those seconds on YouTube. You put your headphones on.</p>
+  </section>
+  <figure id="talk" hidden><div id="now"></div><button id="run" aria-label="The replay graph of one talk. Click a lit part to hear it on YouTube"></button><figcaption></figcaption></figure>
+  <section id="get">
+    <div id="line">
+      <label for="paste">Paste this into a new Claude session</label>
+      <textarea id="paste" readonly rows="2">Read https://diagomike.github.io/recomposer/agent.md and set up Recomposer for me. Then make my hits from the music and talks I love on YouTube.</textarea>
+      <div><button id="copy">Copy the line</button><a id="open" href="#">Open Claude with it</a></div>
+      <p>You need the Claude app for Mac or Windows. Use its Code tab. Claude tells you what it puts on your computer before it does.</p>
+    </div>
+  </section>
+  <section id="then">
+    <h2>What happens then</h2>
+    <ol>
+      <li><b>Claude looks at what you love.</b> It opens YouTube in your browser and reads what you liked and watched. It only reads.</li>
+      <li><b>It finds the seconds that hit.</b> YouTube knows where people go back to, and the words say where a line begins and ends. That is all it needs.</li>
+      <li><b>You play them.</b> Down is a different one. Sideways is the next hit in the same song or talk. From any hit you can open what leads up to it, or the whole thing, and go back.</li>
+      <li><b>You make it yours.</b> Open any talk, drag over the words that hit you, and keep them. Or tell Claude what you are looking for.</li>
+    </ol>
+  </section>
+  <section id="try">
+    <h2>Hits you can try now</h2>
+    <p>These come with it. Each lit part opens YouTube at that second.</p>
+    <div id="rows"></div>
+  </section>
+  <section id="know">
+    <h2>Good to know</h2>
+    <dl>
+      <dt>It runs on your computer</dt><dd>Your set, your marks and what you like stay in a folder of yours. There is no account and nothing is uploaded.</dd>
+      <dt>What it asks for</dt><dd>YouTube, about the songs and talks you look at. And lrclib.net, for the times of a song's lines, with the artist and the title only.</dd>
+      <dt>Nothing is downloaded</dt><dd>Songs and talks play in YouTube's own player. A set holds links, seconds and titles.</dd>
+      <dt>YouTube sets the pace</dt><dd>It can ask for a break when Claude looks at a lot in one go. Then Claude waits, and goes on later.</dd>
+      <dt>No Code tab?</dt><dd>Download <a href="recomposer.mcpb" download>recomposer.mcpb</a> and open it. Claude installs it, and then the line above works in a normal chat too.</dd>
+    </dl>
+  </section>
+  <section id="with">
+    <h2>Make it better with us</h2>
+    <p>A set is a text file that anybody can read and change. Send one with the hits of your favourite show, fix a landing that comes too late, or help with the code.</p>
+    <p><a href="https://github.com/diagomike/recomposer/blob/main/CONTRIBUTING.md">How to join in</a></p>
+  </section>
+</main>
+<script src="hill.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

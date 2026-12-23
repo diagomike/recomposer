@@ -203,10 +203,10 @@ tags courage, purpose
 * UF8uR6Z6KLc 752.15-757.29
 . UF8uR6Z6KLc 757.29-775.35
 
-voice alljewish loss Gabor Maté
-title All my Jewish babies are crying
+voice budapest loss Gabor Maté
+title Budapest, 1944
 tags grief, family
-need Budapest, 1944. He was two months old.
+need Hungary, 1944. He was two months old.
 . uPup-1pDepY 253.88-260.04
 * uPup-1pDepY 260.04-270.84
 . uPup-1pDepY 270.84-281.17

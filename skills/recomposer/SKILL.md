@@ -19,6 +19,8 @@ Not a hit: advice, definitions, numbers, explanations, lists, somebody else's qu
 
 Three to eight from an hour. More only while they are as strong as the others.
 
+Say with it what somebody has to know first, if anything (`need`: "Gianna was his daughter. She was 13."), and what it is good for (`tags`: grief, before a game, cannot sleep). That is how it is found again.
+
 **In a song** it is the second where everything opens: the first chorus, the drop, the last chorus when it all comes back. Recomposer finds it. You give the link and the feelings, the main one first:
 
 - alive: life is short and wide, go

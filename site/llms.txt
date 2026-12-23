@@ -1,0 +1,7 @@
+# Recomposer
+
+> Cuts the songs and talks a person loves on YouTube down to the seconds that hit, and plays them laid over each other on their own computer. Made to be set up and used by Claude.
+
+- [For agents](agent.md): what it is, how to set it up, how to work with it
+- [The skill](SKILL.md): what a hit is, and how to find what somebody loves
+- [Code](https://github.com/diagomike/recomposer): no dependencies, needs Node 20
