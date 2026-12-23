@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "node recomposer.mjs",
-    "test": "node --test test/sets.test.mjs test/mcp.test.mjs test/web.test.mjs test/net.test.mjs test/line.test.mjs test/tags.test.mjs test/past.test.mjs test/beds.test.mjs test/share.test.mjs test/edits.test.mjs test/reel.test.mjs test/cloud.test.mjs"
+    "test": "node --test test/sets.test.mjs test/mcp.test.mjs test/web.test.mjs test/net.test.mjs test/line.test.mjs test/tags.test.mjs test/past.test.mjs test/beds.test.mjs test/share.test.mjs test/edits.test.mjs test/reel.test.mjs test/cloud.test.mjs test/join.test.mjs test/account.test.mjs"
   },
   "homepage": "https://diagomike.github.io/recomposer/",
   "license": "MIT"

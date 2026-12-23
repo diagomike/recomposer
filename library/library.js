@@ -4,7 +4,7 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], body = document.body;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
 const answer = async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error ?? 'That did not work. Try it once more.'); return j };
-const get = u => fetch(u).then(answer), post = (u, v) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) }).then(answer);
+const get = u => fetch(u).then(answer), post = (u, v = {}) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) }).then(answer);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), clock = (t, fine) => { const s = Math.floor(t), h = Math.floor(s/3600), m = Math.floor(s/60) % 60, r = String(s % 60).padStart(2, '0') + (fine ? (t % 1).toFixed(1).slice(1) : ''); return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}` };
 const long = s => s >= 3600 ? `${Math.floor(s/3600)} h ${Math.round(s % 3600/60)} min` : s >= 90 ? `${Math.round(s/60)} min` : `${Math.round(s)} s`, many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, big = t => t[0].toUpperCase() + t.slice(1);
 const SITE = !!document.documentElement.dataset.site, PLAY = SITE ? 'Play it' : 'Play it in Flow', finger = matchMedia('(pointer: coarse)').matches;
@@ -12,8 +12,6 @@ const inFlow = parent !== window, before_ = (() => { try { const u = new URL(doc
 const flow = q => { const u = '/?' + new URLSearchParams(Object.entries(q).filter(([, v]) => v)); (inFlow ? parent : window).location.href = u };
 let sayT; function say(text, act, does) { const s = $('#say'); s.replaceChildren(text); if (act) { const b = el('button', '', act); b.onclick = () => { s.classList.remove('on'); does() }; s.append(b) } s.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => s.classList.remove('on'), act ? 9000 : 4000) }
 const trouble = e => say(e.message);
-// What you want goes to Claude, with your words already in its box.
-async function askClaude(text, src) { if (!text.trim()) return; try { const r = await post('/api/ask', { text, src }); SITE ? window.open(r.link, '_blank', 'noopener') : location.href = r.link; say('Claude opens with your words in it. Press Enter there.', 'Copy them instead', () => navigator.clipboard.writeText(r.text).then(() => say('Copied. Paste it into Claude.'))) } catch (e) { trouble(e) } }
 
 // A graph with its hits: [{ a, b, cls }] in seconds
 const graph = (curve, dur, lit, least = .5) => `<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="hill" d="${hill(curve)}"/><clipPath id="c${++graph.n}"><path d="${hill(curve)}"/></clipPath><g clip-path="url(#c${graph.n})">${lit.map(p => `<rect class="${p.cls}" x="${(p.a/dur*100).toFixed(2)}" width="${Math.max(least, (p.b - p.a)/dur*100).toFixed(2)}" height="30"${p.i == null ? '' : ` data-i="${p.i}"`}/>`).join('')}</g></svg>`; graph.n = 0;
@@ -28,7 +26,7 @@ const visits = () => L.data.past.filter(x => (L.past === 'left' ? x.left : x.day
 const focus = seen => L.q || L.past ? { src: seen.map(s => s.id).join(',') } : { kind: L.kind || 'all', feel: L.feel, set: L.set, hit: L.hit, by: L.by };
 
 async function list() { $('#one').hidden = true; $('#list').hidden = false; $('.back', $('#list')).textContent = SITE ? 'Play' : 'Back to Flow'; document.title = 'Library, Recomposer'; stop(); L.data = await get('/api/shelf'); show() }
-function show() { groups(); coming(); rows() }
+function show() { groups(); wishes(); coming(); rows() }
 function groups() {
   const all = L.data.sources, count = change => { const old = { ...L }; Object.assign(L, change); const n = L.past ? visits().length : all.filter(wants).reduce((n, s) => n + shown(s).length, 0); Object.assign(L, old); return n };
   // What is empty only because of what you chose keeps its place, so that nothing moves away under the mouse.
@@ -60,7 +58,7 @@ function row(s, seen) {
 function counted(x, seen) {
   const s = here(x), r = s ? row(s, seen) : el('div', 'row bare'), n = el('i', 'times', L.past === 'left' ? Math.max(1, Math.round(x.min*x.seen/100)) : x.days); n.append(el('small', '', L.past === 'left' ? `of ${long(x.min*60)}` : x.days === 1 ? 'day' : 'days')); r.classList.add('counted'); r.prepend(n); if (s) return r;
   const name = el('div', 'name'), does = el('div', 'does'), link = / [-–—:] /.test(x.title) ? x.title : `${x.title} ${x.by}`, button = (text, f) => { const b = el('button', '', text); b.onclick = f; does.append(b); return b }; name.append(el('b', '', x.title), el('span', '', x.by)); r.append(name, does);
-  if (x.coming || L.data.line.all.includes(link)) does.append(el('span', '', 'On its way')); else if (x.kind === 'song') button('Add it', () => post('/api/line', { things: [{ do: 'song', link }] }).catch(trouble)); else { button('Find its hits', () => askClaude(`Find the hits in “${x.title}” by ${x.by}.`, x.id)); button('Read and mark', () => add(link)) } return r }
+  if (x.coming || L.data.line.all.includes(link)) does.append(el('span', '', 'On its way')); else if (x.kind === 'song') button('Add it', () => post('/api/line', { things: [{ do: 'song', link }] }).catch(trouble)); else { button('Find its hits', () => askClaude(`Find the hits in “${x.title}” by ${x.by}.`, { src: x.id })); button('Read and mark', () => add(link)) } return r }
 
 // What was said, anywhere. What YouTube has.
 let typing; const isLink = t => /youtu\.?be|[?&]cut=[\w-]{11}_/.test(t) || /^[\w-]{11}$/.test(t);
@@ -177,7 +175,7 @@ function landHere() { const a = +now().toFixed(2), b = Math.min(V.d.dur - .5, a 
 const W = { all: [], i: -1 }, find = $('#within input'); find.oninput = () => { const q = plain(find.value).replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim(); $('#within button').hidden = !q; W.all = []; W.i = -1; if (q.length > 1) (V.d.words?.lines ?? []).forEach((l, i, all) => { const t = plain(l.t), next = all[i + 1] ? ' ' + plain(all[i + 1].t) : ''; let k = -1; while ((k = (t + next).indexOf(q, k + 1)) >= 0 && k < t.length) W.all.push([i, k, q.length]) });
   const ps = V.rows; if (window.CSS?.highlights) CSS.highlights.set('found', new Highlight(...W.all.slice(0, 400).map(([i, k, n]) => { const r = new Range(), first = ps[i].firstChild, left = first.length - k; r.setStart(first, Math.min(k, first.length)); if (n <= left) r.setEnd(first, k + n); else r.setEnd(ps[i + 1].firstChild, Math.min(ps[i + 1].firstChild.length, n - left)); return r }))); $('#within output').value = q.length > 1 && ps.length ? many(W.all.length, 'place') : ''; if (W.all.length) found(1) };
 const found = d => { if (!W.all.length) return; W.i = (W.i + d + W.all.length) % W.all.length; V.follow = false; center(W.all[W.i][0], true); $('#within output').value = `${W.i + 1} of ${W.all.length}` };
-$('#within').onsubmit = e => { e.preventDefault(); W.all.length ? found(1) : askClaude(find.value, V.id) }; $('#within button').onclick = () => askClaude(find.value, V.id);
+$('#within').onsubmit = e => { e.preventDefault(); W.all.length ? found(1) : askClaude(find.value, { src: V.id }) }; $('#within button').onclick = () => askClaude(find.value, { src: V.id });
 
 // ---------- while it plays ----------
 let quietScroll = 0; for (const t of ['wheel', 'touchmove']) $('#words').addEventListener(t, () => { V.follow = false; clearTimeout(quietScroll); quietScroll = setTimeout(() => V.follow = true, 9000) }, { passive: true });
@@ -199,6 +197,6 @@ addEventListener('popstate', () => route()); addEventListener('keydown', e => {
   if (k === ' ' || k === 'k') did(toggle); else if (k === 'j' || k === 'ArrowLeft') did(() => skip(e.shiftKey ? -30 : -5)); else if (k === 'l' || k === 'ArrowRight') did(() => skip(e.shiftKey ? 30 : 5)); else if (k === 'h') did(() => { if (!talk) return landHere(); const l = line(); l ? mark(l.a, l.b, true) : heard(true) }); else if (k === 'b' && talk) did(() => { const l = line(); l ? mark(l.a, l.b, false) : heard(false) }); else if (k === 'e' && !talk) did(endHere); else if (k === 'r') did(() => talk ? hear() : land()); else if ((k === ',' || k === '.') && !talk) did(() => V.lands[V.land] && shift(V.land, k === ',' ? -.1 : .1)); else if (k === 'Enter' && talk && V.draft) did(kept) });
 function route() { const m = location.pathname.match(/^\/video\/([\w-]{11})/), q = new URLSearchParams(location.search), t = +q.get('t') || 0; V.share = q.get('share'); m ? one(m[1], t, V.came ?? (inFlow ? 'flow' : before_ ? 'back' : 'list')) : list().catch(trouble) }
 // Claude, or another window, kept something: show it, and leave what you are doing alone.
-const news = () => { if (!$('#list').hidden) get('/api/shelf').then(d => { L.data = d; show() }).catch(() => {}); else if (V.d) again().catch(() => {}) };
-if (!SITE) new EventSource('/api/changes').onmessage = news; else { let v = null; const look = () => document.hidden || get('/api/version').then(x => { if (v !== null && x.v !== v) news(); v = x.v }).catch(() => {}); look(); setInterval(look, 40000); addEventListener('visibilitychange', look); const a = el('a', 'account', 'Account'); a.href = '/account'; $('#list > header').append(a) }
+const news = () => get('/api/shelf').then(d => { L.data = d; if (!$('#list').hidden) show(); else { wishes(); if (V.d) return again() } }).catch(() => {});
+if (!SITE) { new EventSource('/api/changes').onmessage = news; account() } else { let v = null, last = 0; const look = () => { last = Date.now(); return document.hidden || get('/api/version').then(x => { if (v !== null && x.v !== v) news(); v = x.v }).catch(() => {}) }; look(); setInterval(() => Date.now() - last > (Date.now() < Wish.until || L.data?.asks.some(lately) ? 11000 : 39000) && look(), 4000); addEventListener('visibilitychange', look); const a = el('a', 'account', 'Account'); a.href = '/account'; $('#list > header').append(a) }
 route();

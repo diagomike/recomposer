@@ -19,7 +19,7 @@ function turso(url, token) {
       if (r?.ok) { const [one] = (await r.json()).results; if (one.type === 'error') throw new Error(one.error.message); const { cols, rows, affected_row_count: n } = one.response.result; return { rows: rows.map(x => Object.fromEntries(x.map((v, i) => [cols[i].name, out(v)]))), n } }
       if (r && (r.status < 500 || !pause)) throw new Error(`The database answered with ${r.status}.`); await new Promise(ok => setTimeout(ok, pause)); } };
 }
-async function local(file) { const { DatabaseSync } = await import('node:sqlite'), d = new DatabaseSync(file); return async (sql, ...args) => { const s = d.prepare(sql); if (/^select/i.test(sql)) return { rows: s.all(...args).map(x => ({ ...x })), n: 0 }; return { rows: [], n: Number(s.run(...args).changes) } } }
+async function local(file) { const { DatabaseSync } = await import('node:sqlite'), d = new DatabaseSync(file); return async (sql, ...args) => { const s = d.prepare(sql); if (/^select|\breturning\b/i.test(sql)) { const rows = s.all(...args).map(x => ({ ...x })); return { rows, n: rows.length } } return { rows: [], n: Number(s.run(...args).changes) } } }
 
 export async function database({ TURSO_DATABASE_URL: url, TURSO_AUTH_TOKEN: token, RECOMPOSER_DB: file = ':memory:' }) {
   const run = url ? turso(url, token) : await local(file); let made;

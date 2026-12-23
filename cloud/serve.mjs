@@ -3,15 +3,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { GET, page, pictured, POST, video } from '../lib/answers.mjs';
-import { within } from '../lib/folder.mjs';
+import { kept, within } from '../lib/folder.mjs';
 import { APP } from '../lib/home.mjs';
 import { Trouble } from '../lib/net.mjs';
-import { known } from '../lib/store.mjs';
+import { known, marked } from '../lib/store.mjs';
 import { zip } from '../lib/zip.mjs';
 import { database } from './db.mjs';
 import { answers } from './mcp.mjs';
 import { people } from './people.mjs';
-import { kept, nobody, rooms } from './room.mjs';
+import { nobody, rooms } from './room.mjs';
 
 const file = f => fs.readFileSync(path.join(APP, f), 'utf8'), esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), fill = (html, x) => html.replace(/\{\{(\w+)\}\}/g, (_, k) => esc(x[k]));
 const RULES = own => `default-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors ${own ? "'self'" : "'none'"}`;
@@ -42,8 +42,11 @@ export async function website(env) {
       if (p === '/mcp') { if (!key) return shut(); if (!post) return reply(405, null, { Allow: 'POST' }); const r = await answers(JSON.parse(await text(req, 400000)), f => all.in(key.id, f), { site, app: key.app }); return r ? json(r) : reply(202, null) }
       // The app on a computer of theirs brings what is new there and takes what is new here.
       if (p === '/api/files' && bearer) {
-        if (!key) return shut(); if (!post) return json({ files: await all.files(key.id, new Map((u.searchParams.get('have') ?? '').split('|').filter(Boolean).map(x => { const i = x.lastIndexOf(' '); return [x.slice(0, i), +x.slice(i + 1)] }))) });
-        const { name, body, version = 0 } = JSON.parse(await text(req, 3e6)); if (!kept(name) || !(version >= 0)) return json({ error: 'That does not belong in here.' }, 422); const now = body === null ? await all.drop(key.id, name, version) : await all.save(key.id, name, String(body), version); return now ? json({ version: body === null ? 0 : now }) : json({ error: 'It has changed here in between.' }, 409) }
+        if (!key) return shut(); if (!post) return json({ files: (await all.files(key.id, new Map((u.searchParams.get('have') ?? '').split('|').filter(Boolean).map(x => { const [name, version, long] = x.split(' '); return [name, [+version || 0, +long || 0]] })))).filter(f => f.body !== null) });
+        const { name, body, version = 0 } = JSON.parse(await text(req, 3e6)); if (typeof body !== 'string' || !kept(name) || name === 'marks.jsonl' || !(version >= 0)) return json({ error: 'That does not belong in here.' }, 422); const now = await all.save(key.id, name, body, version); return now ? json({ version: now }) : json({ error: 'It has changed here in between.' }, 409) }
+      // Marks go behind the ones that are there, as they are, so they never stand in each other's way.
+      if (p === '/api/marks' && bearer && post) { if (!key) return shut(); const rows = String(JSON.parse(await text(req, 60000)).rows ?? '').split('\n').filter(Boolean); if (!rows.length || !rows.every(marked)) return json({ error: 'These are not marks.' }, 422); return json({ version: await all.note(key.id, rows) }) }
+      if (p === '/api/leave' && bearer && post) { if (!key) return shut(); await me.take(key.id, key.key); return json({}) }
       if (bearer) return shut();
 
       // ---------- signing in ----------
@@ -55,7 +58,7 @@ export async function website(env) {
       const inside = async () => {
         if (p === '/connect') {
           const q = post ? new URLSearchParams(JSON.parse(await text(req, 6000)).query) : u.searchParams, a = me.asks(q); if (a.no) return go(me.answer(a, { error: a.no }));
-          if (!post) return html(fill(file('site/connect.html'), { app: a.app, where: a.own ? 'a program on this computer' : a.host, email: who?.email, state: who ? 'in' : 'out', enter: `/enter?to=${encodeURIComponent(p + u.search)}`, site: u.host }));
+          if (!post) return html(fill(file('site/connect.html'), { app: a.app, where: a.own ? 'a program on this computer' : a.host, brings: a.own ? 'What is saved on this computer goes into your account, and from then on both stay the same.' : 'Your account stays the same everywhere.', email: who?.email, state: who ? 'in' : 'out', enter: `/enter?to=${encodeURIComponent(p + u.search)}`, site: u.host }));
           if (!who || !ours()) return json({ error: 'Sign in first.' }, 401); await me.tidy(); return json({ to: me.answer(a, { code: await me.allow(who.id, a) }) }) }
         if (post) {
           if (!ours()) return json({}, 403); const v = JSON.parse(await text(req, 300000) || '{}');
