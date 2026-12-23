@@ -1,0 +1,10 @@
+{
+  "name": "recomposer",
+  "version": "0.1.0",
+  "description": "The hits of the songs and talks you love, cut out and laid over each other. For you and Claude.",
+  "type": "module",
+  "bin": { "recomposer": "recomposer.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node recomposer.mjs", "test": "node --test test/" },
+  "license": "MIT"
+}

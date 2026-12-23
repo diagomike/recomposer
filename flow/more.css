@@ -1,0 +1,10 @@
+/* The row you are in: its replay graph with every hit in it, and how much of it you see. It sits between what the player had already. */
+#lane { position: absolute; left: 50%; bottom: 26px; width: 330px; margin-left: -165px } #lane > div { display: flex; align-items: center; gap: 6px } #lane > div > button:not(#graph) { width: 28px; height: 44px; font-size: 26px; line-height: 1; color: var(--soft); text-align: center } #lane button:hover { color: var(--ink) }
+#graph { flex: 1; height: 44px } #graph svg { display: block; width: 100%; height: 44px; overflow: visible } #graph .hill { fill: rgba(246, 244, 241, .26) } #graph .lit { fill: var(--ink) } #graph .struck { fill: var(--rose) } #graph .here { fill: var(--ink) }
+#lane nav { display: flex; justify-content: center; gap: 22px; margin-top: 4px } #lane nav button { min-height: 30px }
+body:not([data-mode=flow]) #lane { display: none }
+#whole.room { background: #0b0a0a } #whole.room iframe { width: 100%; height: 100% }
+#help { position: fixed; z-index: 9; inset: 0; margin: auto; width: 460px; max-width: calc(100vw - 32px); height: fit-content; padding: 22px 28px; background: rgba(16, 15, 15, .94); border-radius: 14px } #help p { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0 } #help kbd { font: inherit; color: var(--soft); text-align: right }
+@media (max-width: 1240px) { #lane { left: 40px; margin: 0; bottom: 122px; width: 300px } #lane nav { justify-content: flex-start; padding-left: 34px } }
+@media (max-width: 900px) { #lane { left: 20px; bottom: 176px } } @media (max-width: 480px) { #lane { width: calc(100vw - 40px) } }
+@media (prefers-reduced-motion: reduce) { #still { animation: none !important } }

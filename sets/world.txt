@@ -1,0 +1,673 @@
+# Talks everybody should hear once, cut down to the moments that land. Titles and times only.
+set World
+
+voice imnot fight Kobe Bryant
+title I'm not negotiating with myself
+tags discipline
+. g2cQ2kD6lzs 1246.72-1256.96
+. g2cQ2kD6lzs 1257.6-1273.36
+* g2cQ2kD6lzs 1273.36-1283.85
+. g2cQ2kD6lzs 1283.85-1295.52
+
+voice whatam fight Kobe Bryant
+title What am I actually afraid of?
+tags fear, calm
+. g2cQ2kD6lzs 427.28-464.8
+* g2cQ2kD6lzs 464.8-478.32
+. g2cQ2kD6lzs 491.12-515.51
+
+voice thereswednesday calm Kobe Bryant
+title There's Wednesday
+tags calm, discipline
+. g2cQ2kD6lzs 567.36-579.28
+* g2cQ2kD6lzs 579.28-584.4
+. g2cQ2kD6lzs 584.4-602.32
+
+voice zeroor love Kobe Bryant
+title Zero or sixty, I love you
+tags love, family
+. g2cQ2kD6lzs 348.16-352.8
+. g2cQ2kD6lzs 366.4-374.64
+* g2cQ2kD6lzs 374.64-382.64
+. g2cQ2kD6lzs 382.64-403.44
+
+voice alwaystell fight Kobe Bryant
+title You always tell us to go for it
+tags courage, family
+need Gianna was his daughter. She was 13.
+. g2cQ2kD6lzs 128.72-132.16
+. g2cQ2kD6lzs 150.72-164.4
+* g2cQ2kD6lzs 164.4-175.44
+. g2cQ2kD6lzs 175.44-177.76
+
+voice hadlook fight Kobe Bryant
+title I had to look long term
+tags discipline, hope
+. g2cQ2kD6lzs 686.72-714.56
+. g2cQ2kD6lzs 719.6-748.32
+* g2cQ2kD6lzs 790.48-806.88
+
+voice justwant love Kobe Bryant
+title I just want to feel like you need me
+tags love, acceptance
+. g2cQ2kD6lzs 1310.4-1337.36
+* g2cQ2kD6lzs 1337.36-1347.2
+. g2cQ2kD6lzs 1347.2-1356.88
+
+voice mostimportant calm David Goggins
+title The most important conversation
+tags thoughts, discipline
+. QIz15aJR3Mw 292.42-297.46
+* QIz15aJR3Mw 297.46-305.86
+. QIz15aJR3Mw 305.86-312.22
+. QIz15aJR3Mw 322.12-340.93
+
+voice everyday fight David Goggins
+title Every day I fight that dude
+tags fear, courage
+. QIz15aJR3Mw 117.06-127.23
+* QIz15aJR3Mw 127.23-139.59
+. QIz15aJR3Mw 143.13-162.09
+
+voice calluseson fight David Goggins
+title Calluses on your mind
+tags discipline, courage
+. QIz15aJR3Mw 529.97-537.11
+. QIz15aJR3Mw 624.82-638.81
+. QIz15aJR3Mw 645.56-653.09
+* QIz15aJR3Mw 653.09-660.19
+. QIz15aJR3Mw 660.19-670.48
+
+voice overthere fight David Goggins
+title Over there by the rock pile
+tags courage, discipline
+. QIz15aJR3Mw 704.17-738.67
+* QIz15aJR3Mw 738.67-748.09
+. QIz15aJR3Mw 748.09-756.28
+
+voice cantlive calm David Goggins
+title You can't live with hate
+tags acceptance, family
+need About his father, who beat him and his mother.
+. QIz15aJR3Mw 1030.57-1046.5
+* QIz15aJR3Mw 1046.5-1053.3
+. QIz15aJR3Mw 1053.3-1054.81
+. QIz15aJR3Mw 1121.95-1135.78
+. QIz15aJR3Mw 1153.45-1162.69
+. QIz15aJR3Mw 1180.3-1185.39
+
+voice theressidewalk alive David Goggins
+title There's a sidewalk
+tags hope, calm
+. QIz15aJR3Mw 426.26-435.76
+* QIz15aJR3Mw 435.76-441.37
+. QIz15aJR3Mw 441.37-458.03
+
+voice thingmost loss Stephen Colbert
+title The thing I most wish had not happened
+tags grief, gratitude
+need Colbert's father and two brothers died in a plane crash when he was ten.
+. Z85wCAbY2U4 173.82-196.95
+* Z85wCAbY2U4 196.95-209.36
+. Z85wCAbY2U4 217.58-235.37
+. Z85wCAbY2U4 249.75-255
+
+voice sowhat loss Stephen Colbert
+title So what do you get from loss?
+tags grief, love
+. Z85wCAbY2U4 255.81-262.01
+* Z85wCAbY2U4 262.01-268.26
+. Z85wCAbY2U4 268.26-301.2
+
+voice wishhad loss Anderson Cooper with Stephen Colbert
+title I wish I had a scar
+tags grief, acceptance
+need His father died when he was ten, his brother ten years later.
+. Z85wCAbY2U4 71.01-92.81
+. Z85wCAbY2U4 94.92-114.5
+* Z85wCAbY2U4 114.5-125.46
+. Z85wCAbY2U4 125.46-126.2
+
+voice startsinging alive Admiral McRaven
+title Start singing
+tags hope, courage
+need A night in Navy SEAL training, up to the neck in freezing mud.
+. yaQZFhrW0fU 987.75-1028.05
+* yaQZFhrW0fU 1028.05-1033.62
+. yaQZFhrW0fU 1033.62-1047.05
+. yaQZFhrW0fU 1064.62-1070.1
+
+voice darkestpart fight Admiral McRaven
+title The darkest part of the ship
+tags fear, calm
+. yaQZFhrW0fU 851.3-911.73
+* yaQZFhrW0fU 911.73-923.86
+. yaQZFhrW0fU 923.86-938.56
+
+voice sugarcookie calm Admiral McRaven
+title Sugar cookie
+tags acceptance, discipline
+. yaQZFhrW0fU 526.51-589.98
+* yaQZFhrW0fU 589.98-599.37
+. yaQZFhrW0fU 599.37-605.74
+
+voice fallforward fight Denzel Washington
+title Fall forward
+tags courage, hope
+. vpW2sGlCtaE 449.28-468.8
+* vpW2sGlCtaE 468.8-481.86
+. vpW2sGlCtaE 481.86-520.24
+
+voice sametheater alive Denzel Washington
+title The same theater
+tags hope, discipline
+. vpW2sGlCtaE 560.64-568.74
+. vpW2sGlCtaE 703.12-742.16
+. vpW2sGlCtaE 749.04-766
+* vpW2sGlCtaE 766-774.81
+
+voice howmany alive Denzel Washington
+title How many ghosts around your bed?
+tags purpose, courage
+. vpW2sGlCtaE 814.48-841.2
+* vpW2sGlCtaE 841.2-847.85
+. vpW2sGlCtaE 945.84-971.53
+
+voice herome alive Matthew McConaughey
+title My hero is me in ten years
+tags purpose, discipline
+. wD2cVhC-63I 212.95-241.83
+* wD2cVhC-63I 241.83-251.09
+
+voice howbeat fight Randy Pausch
+title How to beat the reaper
+tags courage, purpose
+need He had been told he had three to six months to live.
+. RcYv5x6gZTA 114.69-122.72
+* RcYv5x6gZTA 157.34-165.24
+. RcYv5x6gZTA 165.24-182.63
+. RcYv5x6gZTA 193.28-227.85
+
+voice stilllove fight Steve Jobs
+title I was still in love
+tags courage, purpose
+. UF8uR6Z6KLc 366.36-397.7
+. UF8uR6Z6KLc 418.57-427.8
+* UF8uR6Z6KLc 427.8-433.84
+. UF8uR6Z6KLc 433.84-440.32
+
+voice timelimited fight Steve Jobs
+title Your time is limited
+tags courage, purpose
+. UF8uR6Z6KLc 715.42-752.15
+* UF8uR6Z6KLc 752.15-757.29
+. UF8uR6Z6KLc 757.29-775.35
+
+voice alljewish loss Gabor Maté
+title All my Jewish babies are crying
+tags grief, family
+need Budapest, 1944. He was two months old.
+. uPup-1pDepY 253.88-260.04
+* uPup-1pDepY 260.04-270.84
+. uPup-1pDepY 270.84-281.17
+. uPup-1pDepY 297.76-313.85
+
+voice imso love Gabor Maté
+title I'm so sorry I made your life so difficult
+tags family, love
+need At 70, in a therapy session, he feels like a baby again.
+. uPup-1pDepY 439.68-452
+* uPup-1pDepY 452-460.18
+. uPup-1pDepY 460.18-471.43
+. uPup-1pDepY 482.4-495.05
+. uPup-1pDepY 545.64-565
+
+voice holework calm Gabor Maté
+title The hole that work can't fill
+tags enough, purpose
+need On never feeling good enough.
+. uPup-1pDepY 584-593.08
+* uPup-1pDepY 593.08-610.76
+. uPup-1pDepY 610.76-638.36
+
+voice patientscalled calm Gabor Maté
+title My patients called it the best thing that happened
+tags acceptance, purpose
+need He looked after dying patients for twenty years.
+. uPup-1pDepY 1140.6-1176.12
+* uPup-1pDepY 1176.12-1187.29
+. uPup-1pDepY 1208.16-1222.92
+
+voice whatus alive Gabor Maté
+title What is in us must out
+tags purpose, hope
+. uPup-1pDepY 1345.36-1359.46
+* uPup-1pDepY 1405.6-1419.84
+. uPup-1pDepY 1419.84-1451.88
+
+voice itsonly calm Gabor Maté
+title It's only a book
+tags enough, calm
+need He was panicking while writing it.
+. uPup-1pDepY 1509.12-1536.72
+* uPup-1pDepY 1536.72-1548.37
+. uPup-1pDepY 1592.24-1601
+
+voice normalnot calm Gabor Maté
+title Normal is not the same as healthy
+tags acceptance, thoughts
+. uPup-1pDepY 1726-1762.72
+* uPup-1pDepY 1762.72-1769.27
+. uPup-1pDepY 1827.88-1837.09
+
+voice whatwound loss Gabor Maté
+title What a wound does
+tags grief, thoughts
+need On the word trauma.
+. uPup-1pDepY 2687.64-2718.16
+* uPup-1pDepY 2718.16-2732.37
+. uPup-1pDepY 2732.37-2742.36
+. uPup-1pDepY 2806.48-2816.78
+
+voice nobodyborn calm Gabor Maté
+title Nobody is born a liar
+tags acceptance, fear
+. uPup-1pDepY 3429.64-3466.45
+. uPup-1pDepY 3471.24-3477.68
+* uPup-1pDepY 3477.68-3490.32
+
+voice puppetmaster calm Gabor Maté
+title The puppet master
+tags acceptance, courage
+. uPup-1pDepY 3792.12-3837.5
+. uPup-1pDepY 3897.12-3917.1
+* uPup-1pDepY 3931.28-3949.02
+. uPup-1pDepY 3949.02-3955.84
+
+voice dontask calm Gabor Maté
+title Don't ask why the addiction
+tags enough, acceptance
+. uPup-1pDepY 4282.56-4303.96
+* uPup-1pDepY 4303.96-4313.88
+. uPup-1pDepY 4313.88-4339.53
+
+voice whatyoure calm Gabor Maté
+title What you're looking for is always valid
+tags enough, love
+. uPup-1pDepY 4360.32-4379.84
+* uPup-1pDepY 4379.84-4387.58
+. uPup-1pDepY 4387.58-4405.29
+
+voice youllfind fight Gabor Maté
+title You'll find out who your friends are
+tags courage, acceptance
+. uPup-1pDepY 4622.88-4670.82
+. uPup-1pDepY 4673.32-4689.76
+* uPup-1pDepY 4689.76-4700.37
+. uPup-1pDepY 4700.37-4715.32
+
+voice justfive calm Gabor Maté
+title Just for five minutes
+tags enough, calm
+. uPup-1pDepY 4937.52-4970.68
+. uPup-1pDepY 5005.04-5011.76
+* uPup-1pDepY 5011.76-5029.05
+. uPup-1pDepY 5029.05-5040.92
+
+voice drivenor alive Gabor Maté
+title Driven, or called?
+tags purpose, enough
+. uPup-1pDepY 5119.32-5138.62
+. uPup-1pDepY 5167.68-5179.2
+* uPup-1pDepY 5189.56-5193.32
+
+voice theyjust love Gabor Maté
+title They just have to be
+tags love, family
+. uPup-1pDepY 6332.4-6343.68
+. uPup-1pDepY 6353.64-6355.84
+* uPup-1pDepY 6355.84-6368.78
+. uPup-1pDepY 6368.78-6386.91
+
+voice whenjohnny love Gabor Maté
+title When Johnny comes back to Earth
+tags family, love
+. uPup-1pDepY 6570.2-6583.6
+* uPup-1pDepY 6583.6-6597.93
+. uPup-1pDepY 6597.93-6604.92
+
+voice imstill calm Gabor Maté
+title I'm still looking for that
+tags calm, acceptance
+need He is in his late seventies. The question was what he still works on in himself.
+. uPup-1pDepY 6664.08-6686.22
+* uPup-1pDepY 6714.96-6722.67
+. uPup-1pDepY 6722.67-6742.52
+
+voice canplease alive Mo Gawdat
+title Can we please be serious for a minute?
+tags purpose, family
+. csA9YhzYvmk 383.96-398.92
+. csA9YhzYvmk 406.2-408.11
+. csA9YhzYvmk 688.28-722.28
+* csA9YhzYvmk 722.28-733.05
+. csA9YhzYvmk 733.05-739.06
+
+voice sixteencars calm Mo Gawdat
+title Sixteen cars
+tags enough, purpose
+. csA9YhzYvmk 4274.12-4319.89
+. csA9YhzYvmk 4326.2-4343.84
+* csA9YhzYvmk 4343.84-4353.8
+. csA9YhzYvmk 4353.8-4361.34
+
+voice raindoesnt calm Mo Gawdat
+title Rain doesn't make you happy or unhappy
+tags calm, acceptance
+. csA9YhzYvmk 1723.2-1751.3
+. csA9YhzYvmk 1780.8-1805
+* csA9YhzYvmk 1805-1809.96
+. csA9YhzYvmk 1854.28-1859.06
+
+voice true calm Mo Gawdat
+title Is it true?
+tags calm, thoughts
+. csA9YhzYvmk 2604.32-2626.48
+* csA9YhzYvmk 2626.48-2641.64
+. csA9YhzYvmk 2641.64-2666.08
+. csA9YhzYvmk 2666.08-2676.77
+. csA9YhzYvmk 2742.8-2766.48
+
+voice didwork calm Mo Gawdat
+title Did it work?
+tags acceptance, grief
+need Ali was his son, who died at 21.
+. csA9YhzYvmk 2683.64-2707.36
+* csA9YhzYvmk 2707.36-2719.54
+. csA9YhzYvmk 2766.92-2774.04
+. csA9YhzYvmk 2781.8-2795.42
+
+voice wouldbring loss Mo Gawdat
+title Would it bring Ali back?
+tags grief, acceptance
+need Ali was his son. He was 21.
+. csA9YhzYvmk 923.6-956.65
+. csA9YhzYvmk 1200.36-1219.96
+* csA9YhzYvmk 1219.96-1229.8
+. csA9YhzYvmk 1235-1259.28
+
+voice everywherepart loss Mo Gawdat
+title Everywhere and part of everyone
+tags grief, love
+. csA9YhzYvmk 963.92-977.66
+. csA9YhzYvmk 1261.2-1281.82
+. csA9YhzYvmk 1288.2-1305.28
+* csA9YhzYvmk 1305.28-1313.17
+. csA9YhzYvmk 1313.17-1343.37
+
+voice callbrain calm Mo Gawdat
+title I call my brain Becky
+tags thoughts, calm
+. csA9YhzYvmk 2999.84-3000.88
+. csA9YhzYvmk 3016.44-3026.89
+. csA9YhzYvmk 3103.96-3120.66
+. csA9YhzYvmk 3147.48-3173.68
+* csA9YhzYvmk 3173.68-3179.38
+. csA9YhzYvmk 3179.38-3194.74
+
+voice howquickly calm Mo Gawdat
+title How quickly do you bounce back?
+tags calm, discipline
+. csA9YhzYvmk 3216.2-3260.6
+* csA9YhzYvmk 3260.6-3269.16
+. csA9YhzYvmk 3281.44-3295.84
+
+voice havenever calm Mo Gawdat
+title You have never lived yesterday
+tags calm, fear
+. csA9YhzYvmk 3404.68-3416.16
+. csA9YhzYvmk 3429.56-3457.44
+* csA9YhzYvmk 3473.48-3480.66
+. csA9YhzYvmk 3480.66-3502.89
+
+voice gravitybattle calm Mo Gawdat
+title The gravity of the battle
+tags calm, grief
+need Ali was his son. He died in that operation.
+* csA9YhzYvmk 3614.92-3621.21
+. csA9YhzYvmk 3652-3673.24
+. csA9YhzYvmk 3676.44-3719.91
+
+voice woulderase calm Mo Gawdat
+title Would you erase it?
+tags acceptance, gratitude
+need Ali was his son, who died at 21.
+. csA9YhzYvmk 3790.68-3855.36
+. csA9YhzYvmk 3900.44-3910.76
+* csA9YhzYvmk 3910.76-3924.54
+
+voice anyambition alive Mo Gawdat
+title Any ambition you want
+tags purpose, enough
+. csA9YhzYvmk 4162.32-4182.96
+. csA9YhzYvmk 4187.64-4226.64
+* csA9YhzYvmk 4226.64-4236.38
+
+voice youretraining fight Mo Gawdat
+title You're training it every day
+tags discipline, thoughts
+. csA9YhzYvmk 2337.2-2370.44
+* csA9YhzYvmk 2413.52-2424.62
+. csA9YhzYvmk 2424.62-2437.8
+
+voice gobrain love Mo Gawdat
+title Go, brain, do your work
+tags gratitude, discipline
+. csA9YhzYvmk 4457.52-4472.78
+. csA9YhzYvmk 4478.08-4485.4
+* csA9YhzYvmk 4485.4-4494.28
+. csA9YhzYvmk 4494.28-4510.42
+
+voice thereno love Mo Gawdat
+title There are no conditions
+tags love, grief
+need His son died at 21.
+. csA9YhzYvmk 4780.6-4810.72
+* csA9YhzYvmk 4810.72-4817.28
+. csA9YhzYvmk 4817.28-4818.62
+. csA9YhzYvmk 4851.68-4859.69
+. csA9YhzYvmk 4919.12-4931.13
+
+voice falllove love Mo Gawdat
+title Fall in love again, six times
+tags love, acceptance
+need Nibal was his wife for 28 years. Ali was their son.
+. csA9YhzYvmk 5064.2-5089.24
+* csA9YhzYvmk 5089.24-5100.85
+. csA9YhzYvmk 5100.85-5110.38
+. csA9YhzYvmk 5138.12-5146.56
+. csA9YhzYvmk 5173.84-5182.43
+
+voice trueleaders alive Mo Gawdat
+title True leaders don't do
+tags purpose, love
+. csA9YhzYvmk 6665.32-6700.48
+. csA9YhzYvmk 6732-6750.93
+* csA9YhzYvmk 6762.28-6776
+
+voice amazingparents alive Mo Gawdat
+title Amazing parents, today
+tags hope, purpose
+need About artificial intelligence, in 2021.
+. csA9YhzYvmk 5585.4-5606.09
+. csA9YhzYvmk 6363.04-6377.4
+* csA9YhzYvmk 6377.4-6389.48
+. csA9YhzYvmk 6389.48-6404.23
+. csA9YhzYvmk 6423.92-6431.57
+
+voice ifyoure calm Naval Ravikant
+title If you're so smart, how come you aren't happy?
+tags thoughts, enough
+. 3qHkcs3kG44 1016.08-1045.92
+* 3qHkcs3kG44 1045.92-1050.4
+. 3qHkcs3kG44 1050.4-1058
+
+voice contractbe calm Naval Ravikant
+title A contract to be unhappy
+tags enough, calm
+* 3qHkcs3kG44 1100.32-1105.86
+. 3qHkcs3kG44 1105.86-1147.04
+
+voice backdown fight Naval Ravikant
+title Back down the mountain
+tags courage, hope
+. 3qHkcs3kG44 149.04-175.6
+* 3qHkcs3kG44 201.84-209.22
+
+voice thenone calm Naval Ravikant
+title Then one idiot comes along
+tags enough, calm
+. 3qHkcs3kG44 523.28-548
+* 3qHkcs3kG44 548-556.24
+. 3qHkcs3kG44 556.24-560.96
+
+voice turnoff calm Naval Ravikant
+title Turn it off
+tags calm, thoughts
+. 3qHkcs3kG44 4604.88-4627.84
+. 3qHkcs3kG44 4627.84-4649.84
+* 3qHkcs3kG44 4649.84-4655.92
+
+voice boredomdead calm Naval Ravikant
+title Boredom was dead
+tags calm, thoughts
+. 3qHkcs3kG44 4681.6-4699.6
+* 3qHkcs3kG44 4699.6-4706.72
+. 3qHkcs3kG44 4706.72-4728.08
+
+voice fortyyears calm Naval Ravikant
+title Forty years of unanswered email
+tags thoughts, calm
+. 3qHkcs3kG44 4802.64-4845.28
+* 3qHkcs3kG44 4845.28-4855.6
+. 3qHkcs3kG44 4855.6-4866
+
+voice unlimitedoutside calm Naval Ravikant
+title Unlimited outside problems
+tags calm, acceptance
+. 3qHkcs3kG44 5044.24-5053.76
+* 3qHkcs3kG44 5070.64-5081.04
+. 3qHkcs3kG44 5087.52-5107.44
+
+voice manwho alive Naval Ravikant
+title The man who threw away nothing
+tags purpose, hope
+. 3qHkcs3kG44 5108.8-5156.88
+* 3qHkcs3kG44 5156.88-5163.36
+
+voice amnothing alive Naval Ravikant
+title I am nothing and I am everything
+tags purpose, acceptance
+. 3qHkcs3kG44 5929.44-5972.08
+* 3qHkcs3kG44 5972.08-5980.56
+
+voice getmake alive Naval Ravikant
+title You get to make up your own answer
+tags purpose, courage
+. 3qHkcs3kG44 5782.32-5798.8
+. 3qHkcs3kG44 5860.48-5861.68
+* 3qHkcs3kG44 5861.68-5870.8
+. 3qHkcs3kG44 5870.8-5882.98
+
+voice whentoday alive Naval Ravikant
+title When today is complete, you're retired
+tags purpose, enough
+. 3qHkcs3kG44 6531.04-6538.57
+* 3qHkcs3kG44 6584.48-6595.76
+. 3qHkcs3kG44 6595.76-6617.36
+
+voice peacefrom calm Naval Ravikant
+title Peace from mind
+tags calm, thoughts
+. 3qHkcs3kG44 6470.72-6476.56
+* 3qHkcs3kG44 6476.56-6480.48
+. 3qHkcs3kG44 6480.48-6514.26
+
+voice storyall fight Naval Ravikant
+title The story of all your suffering
+tags courage, purpose
+. 3qHkcs3kG44 6849.44-6896.8
+* 3qHkcs3kG44 6899.2-6902.88
+. 3qHkcs3kG44 6902.88-6926.1
+
+voice treethere calm Naval Ravikant
+title To a tree there is no right or wrong
+tags acceptance, thoughts
+. 3qHkcs3kG44 6989.76-7012.8
+* 3qHkcs3kG44 7012.8-7021.52
+. 3qHkcs3kG44 7021.52-7031.28
+
+voice sickperson calm Naval Ravikant
+title A sick person wants one thing
+tags enough, courage
+. 3qHkcs3kG44 7061.28-7076.59
+. 3qHkcs3kG44 7090.16-7093.84
+* 3qHkcs3kG44 7093.84-7104.48
+. 3qHkcs3kG44 7104.48-7133.04
+
+voice hownice calm Naval Ravikant
+title How nice of her
+tags thoughts, gratitude
+. 3qHkcs3kG44 7205.12-7223.6
+* 3qHkcs3kG44 7223.6-7235.84
+. 3qHkcs3kG44 7235.84-7250
+
+voice neededsound calm Naval Ravikant
+title I needed to sound smart
+tags enough, thoughts
+. 3qHkcs3kG44 7304.96-7344
+* 3qHkcs3kG44 7344-7356.48
+. 3qHkcs3kG44 7356.48-7368.8
+
+voice wheel calm Naval Ravikant
+title The wheel
+tags enough, gratitude
+* 3qHkcs3kG44 7701.28-7712.25
+. 3qHkcs3kG44 7734.64-7755.28
+. 3qHkcs3kG44 7768.56-7776.16
+
+video g2cQ2kD6lzs 2584 e42222501364345b8e76566673338558222532343822244678a631210123346242222232332111010140253257333566dzn5 Jay Shetty Podcast | KOBE BRYANT'S LAST GREAT INTERVIEW On How To FIND PURPOSE In LIFE, Kobe Bryant & Jay Shetty
+video QIz15aJR3Mw 1200 z5cb52455777a6334333556876667b6443346667abf65667754458996456545555434223565676cb42333653274430001113 JRE Clips | Joe Rogan & David Goggins - Building Mental Toughness
+video Z85wCAbY2U4 363 q444333333322222222222222222233334444456789bdglrwzyvtqmjgecaa988777767777654444444444333322111100000 Palouse Mindfulness | Stephen Colbert / Anderson Cooper interview (6 min version)
+video yaQZFhrW0fU 1167 z56964323322210023343334876688s8632235432235743444476432234944332352122363211135731111112358657bbjcd The University of Texas at Austin | Admiral McRaven addresses the University of Texas at Austin Class of 2014
+video vpW2sGlCtaE 1355 f5322242010021111112347644456ahvzqkkjhhgd96555554668abedchosmec8668bca89b87544354334578aa77768988650 University of Pennsylvania | Penn's 2011 Commencement Address by Denzel Washington
+video wD2cVhC-63I 271 b44210046aadcffjpzxrruutkddc96421000012347666544221111122321233432245677876654444332111123569eltxvf5 Oscars | Matthew McConaughey winning Best Actor, 86th Oscars (2014)
+video RcYv5x6gZTA 392 c57876678acdddccccddeefgfeefjorsqlihjkmnooppoooopssrnmmmnnonmmnoopopprssstssrppqrsstwyzyxvrkkmifd740 Carnegie Mellon University | Randy Pausch Inspires Graduates
+video UF8uR6Z6KLc 904 fantomsuoolhjihjjijkklmjgghhjmurkmprqnpoihiiiffgkmkiiqstsomjuzuspnnmigdeddddcfhiknpvxslkjhghiljfc302 Stanford | Steve Jobs' 2005 Stanford Commencement Address
+video uPup-1pDepY 7178 zzd875baah72b7636bd8637d6aaa66788ca7bd9bcab9abaecbdldeajaca9aea98bhjcc8ea67ad7k74655a8ea8865bd361004 The Diary Of A CEO | Gabor Mate: The Childhood Lie That’s Ruining All Of Our Lives., E193
+video csA9YhzYvmk 7053 z3945c76947a7976a7d75545kidbdjqgaic9iba89bhebeikejrrdd976mc886gda95p79e76ddeab6765436374222249d54600 The Diary Of A CEO | The Happiness Expert That Made 51 Million People Happier: Mo Gawdat, E101
+video 3qHkcs3kG44 7916 m85343734f854aacl977f9hb4a40329j874345a6jj3925934i823552368fa54pn3411cf7f64586n36oc9ce77jxds4835452z PowerfulJRE | Joe Rogan Experience #1309 - Naval Ravikant
+level g2cQ2kD6lzs -14.7
+level QIz15aJR3Mw -12
+level Z85wCAbY2U4 -19.7
+level yaQZFhrW0fU -25.7
+level vpW2sGlCtaE -23.9 0.000 0.078
+level wD2cVhC-63I -18.5
+level RcYv5x6gZTA -16.5 0.000 0.125
+level UF8uR6Z6KLc -23.3 0.000 0.125
+level uPup-1pDepY -25.9
+notice uPup-1pDepY 23
+level csA9YhzYvmk -21.7
+notice csA9YhzYvmk 23
+level 3qHkcs3kG44 -14.5
+board g2cQ2kD6lzs 160 90 260 5 5 10 https://i.ytimg.com/sb/g2cQ2kD6lzs/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjmkLOoBg==&sigh=rs$AOn4CLBfqVFKdZ3lbAeGU5GTvv0HLQ7M3w
+board QIz15aJR3Mw 160 90 121 5 5 10 https://i.ytimg.com/sb/QIz15aJR3Mw/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiL96qpBg==&sigh=rs$AOn4CLCHCzeCgMsp7ttOO2FV00n7mSHOOA
+board Z85wCAbY2U4 160 90 74 5 5 5 https://i.ytimg.com/sb/Z85wCAbY2U4/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgishpTyBQ==&sigh=rs$AOn4CLDZPwc9ArLq9id0iRU1-QO224KELQ
+board yaQZFhrW0fU 160 90 118 5 5 10 https://i.ytimg.com/sb/yaQZFhrW0fU/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjG5InFBg==&sigh=rs$AOn4CLCVTqh3wPViopP84tEtrJwYTjKaXw
+board vpW2sGlCtaE 135 90 137 5 5 10 https://i.ytimg.com/sb/vpW2sGlCtaE/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgit4trCBg==&sigh=rs$AOn4CLCy5TQRXp1O1hVycJ-DyR2STsTdmQ
+board wD2cVhC-63I 160 90 137 5 5 2 https://i.ytimg.com/sb/wD2cVhC-63I/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjG47qpBg==&sigh=rs$AOn4CLAox6YKlaLGYz5M_aYBmqafwSI9cg
+board RcYv5x6gZTA 120 90 80 5 5 5 https://i.ytimg.com/sb/RcYv5x6gZTA/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjJ0Oe2Bg==&sigh=rs$AOn4CLDEcdO_260QlUIES2dkdZpooRWArw
+board UF8uR6Z6KLc 120 90 92 5 5 10 https://i.ytimg.com/sb/UF8uR6Z6KLc/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgic9-e3Bg==&sigh=rs$AOn4CLDMjRLSOXXKpbZcfdJVR2P8nIl3Qw
+board uPup-1pDepY 160 90 719 5 5 10 https://i.ytimg.com/sb/uPup-1pDepY/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjKyeOpBg==&sigh=rs$AOn4CLB7EHmna_f6JyM1vN8K9uSwUCdIQw
+board csA9YhzYvmk 159 90 707 5 5 10 https://i.ytimg.com/sb/csA9YhzYvmk/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgi7-9HFBg==&sigh=rs$AOn4CLByzsHbPSO2x4skyjcOHyqgAaptLQ
+board 3qHkcs3kG44 160 90 793 5 5 10 https://i.ytimg.com/sb/3qHkcs3kG44/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjd-9-pBg==&sigh=rs$AOn4CLCI8OYoKFrqADMOGOc60rSitfpOrA
