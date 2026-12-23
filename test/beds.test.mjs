@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 process.env.RECOMPOSER_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'recomposer-beds-'));
-const { ahead, named } = await import('../lib/sung.mjs'), { change, sets } = await import('../lib/store.mjs');
+const { apart } = await import('../lib/keep.mjs'), { ahead, named } = await import('../lib/sung.mjs'), { change, sets } = await import('../lib/store.mjs');
 
 // Twenty lines, four seconds apart but never quite, the way a person times them. "off" is what comes in front, "hand" is whose hand it was.
 const words = 'one lamp|two boats|green river|cold window|small fire|late train|quiet road|paper moon|open door|silver rain|early snow|old garden|long bridge|blue shirt|warm bread|wild horse|last bus|high tower|soft voice|new shoes'.split('|');
@@ -24,5 +24,16 @@ test('nobody can tell from a copy, or from a place no film can start at', async 
 test('who sings it, from the title of a video', () => {
   const n = (title, by) => Object.values(named({ title, by })).join(' | ');
   assert.equal(n('Avicii - The Nights (Official Video)', 'AviciiOfficialVEVO'), 'Avicii | The Nights'); assert.equal(n('Paper Boats: Second Wind ft. Ann Walker [OFFICIAL VIDEO]', 'Some Label'), 'Paper Boats | Second Wind');
-  assert.equal(n('twenty one pilots: Ride', 'twenty one pilots'), 'twenty one pilots | Ride'); assert.equal(n('Mission: Impossible Theme', 'Lalo Schifrin'), 'Lalo Schifrin | Mission: Impossible Theme'); assert.equal(n('Hurt', 'Johnny Cash - Topic'), 'Johnny Cash | Hurt') });
+  assert.equal(n('twenty one pilots: Ride', 'twenty one pilots'), 'twenty one pilots | Ride'); assert.equal(n('Mission: Impossible Theme', 'Lalo Schifrin'), 'Lalo Schifrin | Mission: Impossible Theme'); assert.equal(n('Hurt', 'Johnny Cash - Topic'), 'Johnny Cash | Hurt');
+  assert.equal(n('An Old Hymn | Lyric Video | Ann Walker | Acoustic Hymns with Lyrics', 'Ann Walker'), 'Ann Walker | An Old Hymn'); assert.equal(n('An Old Hymn by Ann Walker | Lyric Video | Christian Music Hymn', 'Ann Walker'), 'Ann Walker | An Old Hymn'); assert.equal(n('SONG NIGHT 14 || CITY SINGERS - NEW DAY', 'City Singers'), 'City Singers | NEW DAY');
+  assert.equal(n('Ann Walker - Rivers - New folk music video - ( Official Video )', 'Some Studio'), 'Ann Walker | Rivers'); assert.equal(n('The Buggles - Video Killed The Radio Star (Official Music Video)', 'TheBugglesVEVO'), 'The Buggles | Video Killed The Radio Star') });
 test('what was just saved is what you see, however fast it goes', () => { for (let i = 0; i < 40; i++) { change(set => { set.songs[`s${i}`] = { key: `s${i}`, src: 'aaaaaaaaaaa', by: 'A', title: `Song ${i}`, feels: ['calm'], lands: [{ a: 10, b: 30, bed: null }], only: [], yours: true } }); assert.ok(sets()[0].songs[`s${i}`], `song ${i}`) } });
+test('another song of the same name is not its version without the singer', () => {
+  const at = (title, by = 'Some Channel', dur = 189, views = 1000) => apart({ title, by, dur, views }, 'Ann Walker', 'Big River', 189); assert.equal(at('Somebody Else - Big River (Instrumental) Prod. By Nobody'), null); assert.equal(at('Big River (Official Video)', 'Ann Walker'), null, 'somebody sings in it'); assert.equal(at('Another One (Instrumental)', 'Ann Walker'), null);
+  const best = ['Big River (Instrumental)|Ann Walker', 'Ann Walker - Big River (Instrumental)|Beats', 'Ann Walker - Big River (Instrumental with hook)|Beats', 'Ann Walker - Big River (Violin Instrumental)|Beats', 'Ann Walker - Big River (Male Part Only - Karaoke)|Beats'].map(x => at(...x.split('|'))); assert.deepEqual([...best].sort((a, b) => a - b), best, 'own, whole, with the hook, on a violin, half of it sung');
+  assert.ok(at('Big River Instrumental', 'Nobody Known') > best[1], 'without a name nobody knows whose it is'); assert.notEqual(apart({ title: 'Counting Stars Instrumental- One Republic', by: 'Logan Mace', dur: 263, views: 5 }, 'OneRepublic', 'Counting Stars', 283), null); assert.notEqual(apart({ title: 'Ann Walker - Canción (Instrumental)', by: 'x', dur: 171, views: 5 }, 'Ann Walker', 'Cancion', 178), null) });
+
+test('a film with something in front of it is timed by whoever timed the film', async () => {
+  const { filmed } = await import('../lib/sung.mjs'), said = 'one two three|four five six|seven eight nine|ten eleven twelve|red green blue|north south east|sun moon stars|bread salt water'.split('|'), rows = by => said.map((t, i) => ({ a: 4 + i*5 + by, b: 8 + i*5 + by, t }));
+  const record = { dur: 176, rows: rows(0) }, copied = { dur: 236, rows: rows(0) }, own = { dur: 236, rows: rows(12) }, wrong = { dur: 236, rows: rows(70) };
+  assert.equal(filmed([copied, own, record], 236)[0], own); assert.equal(filmed([copied, record], 236)[0], copied); assert.equal(filmed([copied, wrong, record], 236)[0], copied); assert.equal(filmed([record, copied], 176)[0], record) });
