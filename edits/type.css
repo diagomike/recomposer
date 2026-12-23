@@ -1,0 +1,8 @@
+/* The writing on an edit. The page and the file maker both set it with this, so it looks the same in both. Everything is counted in a phone that is
+   1080 wide: --u is one of those points. The numbers are the ones LINE and SAID in lib/film.mjs have. */
+.type { container-type: inline-size }
+.type > * { --u: calc(100cqw/1080); margin: 0; position: absolute; left: 0; right: 0; box-sizing: border-box; text-align: center }
+.line { top: 0; height: calc(420*var(--u)); display: flex; align-items: flex-end; justify-content: center; padding: 0 calc(70*var(--u)); color: #fff; font: 600 calc(62*var(--u))/1.2 'Segoe UI Variable Display', 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.012em }
+.line span { max-width: 100%; text-wrap: balance; white-space: pre-line; overflow-wrap: anywhere } .line b { font-weight: inherit; color: #ffd23e }
+.said { top: 0; height: calc(220*var(--u)); display: flex; align-items: center; justify-content: center; gap: .24em; color: #fff; font: 700 calc(84*var(--u))/1 Bahnschrift, 'Avenir Next Condensed', 'Arial Narrow', sans-serif; font-stretch: 75%; text-transform: uppercase; letter-spacing: .005em; text-shadow: 0 0 calc(18*var(--u)) rgba(0, 0, 0, .55), 0 calc(3*var(--u)) calc(7*var(--u)) rgba(0, 0, 0, .7) }
+.said span { opacity: 0 } .said .in { opacity: 1 } .said .strong { color: #ffd23e }

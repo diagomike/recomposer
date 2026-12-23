@@ -8,7 +8,7 @@ const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), OU
 const all = dir => fs.readdirSync(here(dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? all(`${dir}/${e.name}`) : [`${dir}/${e.name}`]).sort();
 
 const manifest = JSON.parse(fs.readFileSync(here('manifest.json'), 'utf8')); manifest.tools = TOOLS.map(t => ({ name: t.name, description: t.description })); manifest.prompts = PROMPTS.map(p => ({ name: p.name, description: p.description, arguments: p.arguments.map(a => a.name), text: p.text(Object.fromEntries(p.arguments.map(a => [a.name, '${arguments.' + a.name + '}']))) }));
-const files = ['recomposer.mjs', 'package.json', 'icon.png', 'LICENSE', 'README.md', ...['lib', 'player', 'flow', 'library', 'sets', 'skills'].flatMap(all)];
+const files = ['recomposer.mjs', 'package.json', 'icon.png', 'LICENSE', 'README.md', ...['lib', 'player', 'flow', 'library', 'edits', 'sets', 'skills'].flatMap(all)];
 fs.rmSync(site, { recursive: true, force: true }); fs.mkdirSync(path.join(site, 'sets'), { recursive: true });
 fs.writeFileSync(path.join(site, 'recomposer.mcpb'), zip([['manifest.json', Buffer.from(JSON.stringify(manifest, null, 2))], ...files.map(f => [f, fs.readFileSync(here(f))])]));
 // ---------- the website: its own files, the set format to read with, and the sets that come with the app ----------

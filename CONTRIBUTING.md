@@ -15,13 +15,14 @@ A set holds links, seconds, names and titles. Leave out lyrics, transcripts, pic
 
 ## Fix a landing
 
-If a song lands too early or too late, change its `land` row and say in the pull request what you heard.
+If a song lands too early or too late, change its `land` row and say in the pull request what you heard. The beat goes on the row `beat`.
 
 ## Change the code
 
 - No dependencies. Node 20, plain JavaScript, plain CSS. If something needs a library, talk about it in an issue first.
 - `player/` is the first build, kept exactly as it was. What is new goes around it, in `flow/`.
-- `npm test` needs no network and takes a few seconds. `test/*.live.mjs` ask YouTube, so run them one at a time and not often.
+- `npm test` needs no network and takes less than a minute. With ffmpeg on the computer it also makes a small video and measures it. `test/*.live.mjs` ask YouTube, so run them one at a time and not often.
+- `test/reel.test.mjs` plays edits against a made-up YouTube, on a quick, a usual and a slow line, in a few seconds. Try changes to `edits/reel.js` there first: it shows every shot that comes late, and YouTube is not asked for anything.
 - Everything a person sees is written in plain words. Every error says what happened and what to do.
 - Be gentle with YouTube: all requests go through `lib/net.mjs`, and nothing tries to get around a refusal.
 
@@ -30,6 +31,7 @@ If a song lands too early or too late, change its `land` row and say in the pull
 | `lib/` | reading YouTube, finding hits, sets, the app's server, Claude's tools |
 | `player/`, `flow/` | the player, and the moves added around it |
 | `library/` | the library, the page with the words, and the window for sharing |
+| `edits/` | the page with the edits, and `lay.mjs`, which says where everything stands in one. The page and the file maker both use it |
 | `skills/`, `.claude-plugin/`, `.mcp.json`, `manifest.json` | what Claude loads |
 | `sets/` | the sets that come with it |
 | `site/`, `make/` | the website, and the script that builds what is handed out |

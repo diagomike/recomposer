@@ -24,6 +24,7 @@ land 183.82-217.1 183.82
 song unstoppable YaEG2aWJnZ8 Sia | Unstoppable
 feel fight, alive
 bed 6OPtCmU1U-0
+beat 87
 land 38.62-78 40
 land 97.31-147.3 98.69
 song fightsong xo1VInw-SKc Rachel Platten | Fight Song
@@ -34,6 +35,7 @@ land 88.81-138.8 88.81
 song believer 7wtfhZwyrcc Imagine Dragons | Believer
 feel fight
 bed Be5I_wI_uVk
+beat 125
 land 55.34-73.3 55.34
 land 195.87-213.9 195.87
 song rollingin rYEDA3JcQqw Adele | Rolling in the Deep
@@ -64,6 +66,7 @@ land 28.54-78.5 28.54
 song seeagain RgKAFK5djSk Wiz Khalifa | See You Again
 feel loss, love
 bed eV-K0Sdunnw
+beat 80
 land 196.93-220.9 196.59
 land 65.04-87.2 64.7
 song someoneloved zABLecsR5UE Lewis Capaldi | Someone You Loved
@@ -104,6 +107,7 @@ land 173.37-198.9 170.65
 song vivala dvgZkm1xWPE Coldplay | Viva La Vida
 feel beyond, alive
 bed lDxDQcsADKM
+beat 138
 land 68.76-93.8 68.76
 land 180.8-204.8 180.8
 song takeme PVjiKRfKpPI Hozier | Take Me To Church
@@ -121,6 +125,64 @@ feel loss, calm
 bed 5z4VwO0aZaU
 land 25.95-55.8 26.5
 land 192.02-242 192.57
+song someonelike hLQl3WQQoQ0 Adele | Someone Like You
+feel loss
+bed opPXFhoUdt0
+land 73.18-107.7 73.18
+land 203.53-253.5 203.53
+song fix k4V3Mo61fJM Coldplay | Fix You
+feel calm, love
+bed roi_tc3A_Ys
+land 11.01-35 11.01
+land 168.6-192.6 168.6
+song uptownfunk OPf0YbXqDm0 Mark Ronson | Uptown Funk
+feel joy
+bed egsbK6SRm-8
+land 35.16-85.2 35.16
+land 199.74-249.7 199.74
+song legionnaire 7uIYYEM45b4 Scott Buckley | Legionnaire
+feel fight
+credit 'Legionnaire' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+land 72.32-96.3
+land 123.52-147.5
+song sanctum BGYhc2zZj6g Scott Buckley | Sanctum
+feel beyond, alive
+credit 'Sanctum' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+land 145.8-169.8
+land 64.5-88.5
+song starfire P17PMGJGhWM Scott Buckley | Starfire
+feel alive, beyond
+credit 'Starfire' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+land 123.8-147.8
+land 270.4-294.4
+song bornsky XlMMzvqghAo Scott Buckley | Born Of The Sky
+feel joy, alive
+credit 'Born Of The Sky' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+land 138.14-162.1
+land 102.44-126.4
+song unraveling Fc4L4tZkF30 Scott Buckley | Unraveling
+feel loss
+credit 'Unraveling' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+land 332.5-356.5
+land 120.3-144.3
+song perfect 2Vv-BfVoq4g Ed Sheeran | Perfect
+feel love
+bed Ic458P8NMew
+land 21.24-45.2 8.5
+land 80.71-98.7 64.71
+song oceans OP-00EwLdiU Hillsong UNITED | Oceans
+feel beyond, calm
+land 185.6-209.6
+land 428-452
+song hallelujah YrLk4vdY28Q Leonard Cohen | Hallelujah
+feel beyond, loss
+land 260.6-281.2
+land 132.43-156.4
+song happy ZbZSe6N_BXs Pharrell Williams | Happy
+feel joy
+bed bSgl08QkR-U
+land 31.07-56.1 23.07
+land 7.55-31.6 3.02
 
 voice imnot fight Kobe Bryant
 title I'm not negotiating with myself
@@ -1088,6 +1150,23 @@ video d_HlPboLRL8 250 - iamAURORAVEVO | AURORA - Runaway
 video 8wV9vT2L72k 251 - LordArthurViper2 (hobby channel) | AURORA - Runaway [Official Instrumental]
 video RBumgq5yVrA 254 zlkllmmnnoopooooooooooonnnnnnnmnmmmmmmmlllllllllllkkkkkkkjjjjjjiiihhhhhgggggfffeeeeeddccbaa876543200 Passenger | Passenger   Let Her Go (Official Video)
 video 5z4VwO0aZaU 256 - EdKara | Karaoke♬ Let Her Go - Passenger 【No Guide Melody】 Instrumental
+video hLQl3WQQoQ0 285 ziiiiiiihhhhhhhgghhhhiiiijjiihgggfeeeedddcdccccccccccccccccbbccbcbbbbbbaa999988887777766665554432101 Adele | Adele - Someone Like You (Official Music Video)
+video opPXFhoUdt0 290 - Resilicious | Adele- Someone like You Instrumental + Lyrics
+video k4V3Mo61fJM 294 zgilnnmlkkkkkkkkkkkklklllllllllllllllmmmnnoppqstuwxxxxxyyyzzyyxxwwxwwxwwvuuttsssrrqqpponmkjhgfc84200 Coldplay | Coldplay - Fix You (Official Video)
+video roi_tc3A_Ys 301 - Coldplay Instrumentals | Coldplay Fix You Instrumental Official
+video OPf0YbXqDm0 270 zmllllkkjjiihggfffffffffffeddddcddddcbaa999998888888877777666666666556665555554443333333322221111000 MarkRonsonVEVO | Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars
+video egsbK6SRm-8 270 - All Acapellas & Instrumentals | Mark Ronson & Bruno Mars - Uptown Funk (Official Studio Instrumental)
+video 7uIYYEM45b4 183 039ceghilmopqrrrrrqrrrrrrrrsrrrrttrstvwwxxxvvvvvwwwxxxxwwwvvvuvuvxxzzyzyyyxxxwwvvwvvvuuuttsrqponmmmn Scott Buckley | Scott Buckley - 'Legionnaire' [Epic Orchestral CC-BY]
+video BGYhc2zZj6g 254 026abdefghijjklmnoppppqrsuuutsrssttttuuuwxxxyxxxyyyxyxxxxyzzzyxwwwxxxxyyyxwwvvutsrqonlkjiggffedcbaaa Scott Buckley | Scott Buckley - 'Sanctum' [Uplifting, Emotional Orchestral CC-BY]
+video P17PMGJGhWM 341 01113456acddcccdeefghhimomkjkkjiiiilswpjiiiiiiijjjkknpplllmnoqpnnnoprsssqppppqpxztppnmlkkkkllkigecba Scott Buckley | 'Starfire' [Inspirational Epic Orchestral CC-BY] - Scott Buckley
+video XlMMzvqghAo 188 01234444556666677777778888899999aaabbbcccdeefggiijknnnppoonmnoonoooqpqttuxzzyxxvuttttsqnkjhgfedccccc Scott Buckley | 'Born Of The Sky' [Epic Punk Rock Orchestral CC-BY] - Scott Buckley
+video Fc4L4tZkF30 441 069cefhijkklmmnnopppqrqrrstwxwtuvwxyxvvuutssrrrrssrsssstttttttuttttttssstsuyzzutsssrrqqqqrqpoonnmmlj Scott Buckley | 'Unraveling' [Ambient Neoclassical CC-BY] - Scott Buckley
+video 2Vv-BfVoq4g 282 zefhiklopponnmnnnnnmmlllllkklkkkkjkjjjjjiiiiiiiihhhhiihhhhhhhhhhggggggffffeeeddddcccccbbaa9987643100 Ed Sheeran | Ed Sheeran - Perfect (Official Music Video)
+video Ic458P8NMew 266 - Instrumental Channel | Perfect (Instrumental) - Ed Sheeran
+video OP-00EwLdiU 577 zccccddddddfddcdcccddddcdcddcdddofffhjihggffffffgfiifffghhiiiihffdcdccbcbei9889877766554333212110000 Hillsong UNITED | Oceans (Where Feet May Fail) - Hillsong UNITED - Live in Israel
+video YrLk4vdY28Q 440 z989a99999877777777888888888a9aa99999889899999a999989a88888b8887777787778879666687887766664445332203 LeonardCohenVEVO | Leonard Cohen - Hallelujah (Official Live in London 2008)
+video ZbZSe6N_BXs 241 zfffgeeddeefgffeedddccbbaaa99a9aaa999999a999999999aaaa9988888888776666665555555554443333333322222100 PharrellWilliamsVEVO | Pharrell Williams - Happy (Official Video)
+video bSgl08QkR-U 233 - EYTPS | Happy - Pharrell Williams (OFFICIAL INSTRUMENTAL)
 level g2cQ2kD6lzs -14.7
 level QIz15aJR3Mw -12
 level Z85wCAbY2U4 -19.7
@@ -1149,6 +1228,23 @@ level d_HlPboLRL8 -10 0.117 0.000
 level 8wV9vT2L72k -14
 level RBumgq5yVrA -9.6
 level 5z4VwO0aZaU -13.4
+level hLQl3WQQoQ0 -11 0.150 0.056
+level opPXFhoUdt0 -14
+level k4V3Mo61fJM -14.2
+level roi_tc3A_Ys -14
+level OPf0YbXqDm0 -10.5
+level egsbK6SRm-8 -14
+level 7uIYYEM45b4 -9.4
+level BGYhc2zZj6g -11.6
+level P17PMGJGhWM -14.8
+level XlMMzvqghAo -14.1
+level Fc4L4tZkF30 -16.5
+level 2Vv-BfVoq4g -8.1 0.128 0.000
+level Ic458P8NMew -14
+level OP-00EwLdiU -11.3 0.117 0.000
+level YrLk4vdY28Q -13.1 0.000 0.125
+level ZbZSe6N_BXs -10.6 0.156 0.000
+level bSgl08QkR-U -14
 board g2cQ2kD6lzs 160 90 260 5 5 10 https://i.ytimg.com/sb/g2cQ2kD6lzs/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjmkLOoBg==&sigh=rs$AOn4CLBfqVFKdZ3lbAeGU5GTvv0HLQ7M3w
 board QIz15aJR3Mw 160 90 121 5 5 10 https://i.ytimg.com/sb/QIz15aJR3Mw/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiL96qpBg==&sigh=rs$AOn4CLCHCzeCgMsp7ttOO2FV00n7mSHOOA
 board Z85wCAbY2U4 160 90 74 5 5 5 https://i.ytimg.com/sb/Z85wCAbY2U4/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgishpTyBQ==&sigh=rs$AOn4CLDZPwc9ArLq9id0iRU1-QO224KELQ
@@ -1184,3 +1280,15 @@ board dvgZkm1xWPE 160 90 123 5 5 2 https://i.ytimg.com/sb/dvgZkm1xWPE/storyboard
 board PVjiKRfKpPI 320 180 130 3 3 2 https://i.ytimg.com/sb/PVjiKRfKpPI/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgicmObYBg==&sigh=rs$AOn4CLCVq5mKtNqP9NRHNQ5TJ9dhtps_eQ
 board d_HlPboLRL8 159 90 126 5 5 2 https://i.ytimg.com/sb/d_HlPboLRL8/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj7uMe-Bg==&sigh=rs$AOn4CLDfY67k4BwPPoMOpRVMWE5AjgUUeA
 board RBumgq5yVrA 160 90 129 5 5 2 https://i.ytimg.com/sb/RBumgq5yVrA/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjenN-2Bg==&sigh=rs$AOn4CLCXEnwOMx-gkP6W_jPwcsIncc8Ncg
+board hLQl3WQQoQ0 160 90 144 5 5 2 https://i.ytimg.com/sb/hLQl3WQQoQ0/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjA3vOIBg==&sigh=rs$AOn4CLDQunH3nmD6_Wb9Oja4ycgwcwbOOA
+board k4V3Mo61fJM 320 180 148 3 3 2 https://i.ytimg.com/sb/k4V3Mo61fJM/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjhiM2nBg==&sigh=rs$AOn4CLBtrURFKUmPt6-RqR95uOLJdwjcJg
+board OPf0YbXqDm0 320 180 137 3 3 2 https://i.ytimg.com/sb/OPf0YbXqDm0/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjj3tHYBg==&sigh=rs$AOn4CLB9go7RSNYhmohgZ6kX5rd9m6wseA
+board 7uIYYEM45b4 320 180 93 3 3 2 https://i.ytimg.com/sb/7uIYYEM45b4/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiMjbmoBg==&sigh=rs$AOn4CLDqvJoTpetF45xgkKXntj7u1ky1YA
+board BGYhc2zZj6g 320 180 128 3 3 2 https://i.ytimg.com/sb/BGYhc2zZj6g/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiR6KOxBg==&sigh=rs$AOn4CLAZeI49ASyoxTyes8n6KVvwYXBh4A
+board P17PMGJGhWM 320 180 70 3 3 5 https://i.ytimg.com/sb/P17PMGJGhWM/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiWhfHLBg==&sigh=rs$AOn4CLA_AS4lDoYaPYScE_Ek5ZMJrO6S-g
+board XlMMzvqghAo 320 180 95 3 3 2 https://i.ytimg.com/sb/XlMMzvqghAo/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiy0bTGBg==&sigh=rs$AOn4CLDLrodkSUxaw2iMOX81aYt0ydqk9Q
+board Fc4L4tZkF30 320 180 90 3 3 5 https://i.ytimg.com/sb/Fc4L4tZkF30/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjDgIrRBg==&sigh=rs$AOn4CLD7spNq4OAs7KPX5UVhgo_t3W9GMA
+board 2Vv-BfVoq4g 159 90 142 5 5 2 https://i.ytimg.com/sb/2Vv-BfVoq4g/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgjB24jCBg==&sigh=rs$AOn4CLBnqoWtFPa2gvmBJxYTwgsntqSI-g
+board OP-00EwLdiU 320 180 117 3 3 5 https://i.ytimg.com/sb/OP-00EwLdiU/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgi0qpC3Bg==&sigh=rs$AOn4CLB8MukWcQ9GP2AoF-kjUT0V_DFZ8A
+board YrLk4vdY28Q 240 180 89 3 3 5 https://i.ytimg.com/sb/YrLk4vdY28Q/storyboard3_L3/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj6_7-oBg==&sigh=rs$AOn4CLB9zeeDkOya17mmrpP8AFJHApEpOw
+board ZbZSe6N_BXs 160 90 122 5 5 2 https://i.ytimg.com/sb/ZbZSe6N_BXs/storyboard3_L2/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgj97qWIBg==&sigh=rs$AOn4CLDxC2zYM-W0JpTIYzhDGlG2mC3KSg

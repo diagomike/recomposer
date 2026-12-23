@@ -1,6 +1,6 @@
 ---
 name: recomposer
-description: Finds the seconds that hit in the songs, podcasts, speeches and films a person loves on YouTube, and plays them in Recomposer. Use it when they want hits, cuts, edits or the best moments of music or talks, ask for a set for a feeling or a situation, mention Recomposer, or give a YouTube link and want what lands in it.
+description: Finds the seconds that hit in the songs, podcasts, speeches and films a person loves on YouTube, and plays them in Recomposer. Also makes edits, short vertical videos in which a song opens up on the frame where somebody changes. Use it when they want hits, cuts, edits or the best moments of music, talks or films, ask for a set for a feeling or a situation, want a video like the ones on TikTok, mention Recomposer, or give a YouTube link and want what lands in it.
 ---
 
 # Recomposer
@@ -70,6 +70,12 @@ Some people are moved by a good step in an argument. Then the hit is the turn: t
 - What the other one said before goes into the first piece, in their own voice, or into `need`, in one fair sentence.
 - If the other one gives in, or laughs, keep that. End before anybody explains it.
 - Look for a small world made up to test an idea, a contradiction inside the other one's view, two things that are usually mixed up, a question that hides an assumption.
+
+## When it is something to see
+
+Some moments need no voice: the runner who gets up, the lion that knows them again. Then make an edit: the clip, one line above it, and a song that opens up on the frame where somebody changes. It has its own page in the app. Read `edits.md` beside this file first (`guide` with the part `edits`), then `watch` the clip, `save_edits`, and `open` the room edits. `make_video` makes a file of it, when they have the clip on their computer.
+
+A wish that begins with "Make an edit" comes from that page.
 
 ## When they ask for something
 

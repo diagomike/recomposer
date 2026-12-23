@@ -30,6 +30,7 @@ on nights 2
 | `land` from-to second | The part that opens up, in seconds. The last number is where the version without the singer stands at that moment. |
 | `bed` video | A version without the singer, to lie under a voice |
 | `only` from-to | A part to play by itself, never under a voice |
+| `beat` | How many beats a minute. In an edit the cuts go to it after the landing |
 | `credit` | Who has to be named when it plays. For music that is free to use as long as its maker is named |
 | `film` name second | Take the picture from another song, from that second on |
 
@@ -47,6 +48,38 @@ on nights 2
 | `see`, `show`, `crop` | Finer things about the picture. Few sets need them. |
 
 Pieces play in the order they are written. All together they stay under 170 seconds.
+
+## An edit
+
+A short upright video: a clip runs, the song opens up on the frame where somebody changes, and a line of text stands above it.
+
+```
+edit fall fight
+title The fall
+tags courage
+text She fell on the *last lap*
+then 200 metres to go
+. g9rUUz8cMDM 65.6-67 x60
+. g9rUUz8cMDM 69.7-73.4 x45
+* g9rUUz8cMDM 77.6-79.9 z1.15
+. g9rUUz8cMDM 89.4-93.4 x45
+on unstoppable 1
+on believer 2
+```
+
+| Row | Means |
+|---|---|
+| `edit` name feeling | The name is short and yours to choose |
+| `text` | The line above the picture. `*Stars*` put words in colour |
+| `then` | The line that takes its place when the song opens up |
+| `.` video from-to | A piece. Behind it may stand `x60` `y40`, the point of the picture that is in the middle, in percent, `z1.2`, how much closer it is, and `loud` or `low`, when its own sound is heard |
+| `*` video from-to | The piece that begins where the song opens up. There is exactly one |
+| `on` name number | A song and which of its landings. Behind it may stand a small shift in seconds, like `+0.2`. The first row plays, the others wait behind the arrows |
+| `shape` | `wide` or `full`. Square when the row is missing |
+| `tone` | `dark`, `grey`, or `turn`: grey until the song opens up, then in colour |
+| `words`, `strong`, `colour` | `words off` hides what is said. `strong` names words in colour. `colour` is the one of the text |
+
+Instead of a video there may be the `@name` of a file on your computer. Such an edit plays only there, so leave it out of a set you share.
 
 ## What Recomposer writes itself
 
