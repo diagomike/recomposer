@@ -17,7 +17,7 @@ git clone https://github.com/diagomike/recomposer
 node recomposer/recomposer.mjs
 ```
 
-It opens at http://127.0.0.1:28793 with the set that comes with it, or says where when that address is taken.
+It opens at http://localhost:28793 with the set that comes with it, or says where when that address is taken.
 
 To give Claude its tools, type this in Claude Code:
 
@@ -40,12 +40,30 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 | Enter, or click the picture | this hits |
 | , . | the song lands a little earlier, a little later |
 | T | your categories |
+| E | an edit out of this hit |
 | / | the library |
 | ? | all keys |
 
 Beside the feelings stand three dots: your own categories. Type a name, like #joy or #before a game, and put the cut you are in into it. A cut can be in as many as you like, and each one plays by itself.
 
 In the library you search, choose a group and play only that. Open a talk to read its words, drag over what hits you, then over what leads up to it, and keep it. "Ask Claude" hands your wish to Claude.
+
+## Edits
+
+The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow is led by a voice, an edit by a picture. They have their own page, Edits, beside Flow and Library.
+
+Paste a link to a clip there, or tell Claude what you want: "Make edits like this one, about people who come back." Claude looks at the pictures, finds the second where it turns, chooses the song and writes the line. In Flow, E makes an edit out of the hit you are in.
+
+| | |
+|---|---|
+| ↓ ↑ | another edit |
+| → ← | another song under the same pictures |
+| , . | the song opens up a little earlier, a little later in the clip |
+| + - | closer, further away. Drag the picture to move it |
+| T, or click the line | write it yourself |
+| Space, or click the picture | pause |
+
+"Make the video" makes a file out of it, 1080 by 1920, ready for TikTok, Reels or Shorts. That needs [ffmpeg](https://ffmpeg.org) and the clip itself on your computer: your own recording, or the film you have. Recomposer takes nothing from YouTube. If you do not have the song as a file, it says from which second you add it as the sound where you post.
 
 ## How it finds a hit
 
@@ -55,7 +73,7 @@ Measured against 25 songs whose landings were set by sound, 14 were within two s
 
 ## What stays with you
 
-Everything of yours is in one folder, `Recomposer` in your home folder: your set (`mine.txt`), what hit you (`marks.jsonl`) and what YouTube said about the videos you looked at. The app answers your own computer only. It asks YouTube for videos and searches there for songs by title and artist, and it asks lrclib.net for the times of a song's lines the same way. Nothing else leaves. If Claude reads your YouTube history for you, what it takes out of it stays in that folder too (`history.json`).
+Everything of yours is in one folder, `Recomposer` in your home folder: your set (`mine.txt`), what hit you (`marks.jsonl`) and what YouTube said about the videos you looked at. The videos you make are in there under `made`. The app answers your own computer only. It asks YouTube for videos and searches there for songs by title and artist, and it asks lrclib.net for the times of a song's lines the same way. Nothing else leaves. If Claude reads your YouTube history for you, what it takes out of it stays in that folder too (`history.json`).
 
 ## Limits, said plainly
 

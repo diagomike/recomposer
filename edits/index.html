@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0a">
+<title>Edits, Recomposer</title>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="stylesheet" href="/edits/type.css">
+<link rel="stylesheet" href="/edits/edits.css">
+</head>
+<body>
+<aside id="list">
+  <nav aria-label="Rooms"><a href="/">Flow</a><a href="/library">Library</a><a aria-current="page">Edits</a></nav>
+  <div id="rows"></div>
+  <form id="new"><textarea rows="2" aria-label="A new edit" placeholder="Paste a link to a clip, or say what you want"></textarea><button>Ask Claude for it</button></form>
+</aside>
+
+<main id="phone" class="type shut" data-shape="square" data-tone="plain" data-phase="before">
+  <div id="clip"><div id="still"></div><div id="decks"></div></div>
+  <p class="said" id="said"></p>
+  <button id="touch" aria-label="Play or pause"></button>
+  <p class="line" id="line"><span contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="The text above the picture"></span></p>
+  <div id="bar"><i></i><u></u></div>
+</main>
+
+<aside id="panel">
+  <section id="music"><h2></h2><p></p><div id="songs"><button id="prev" aria-label="The song before">‹</button><button id="next" aria-label="Another song">›</button></div><div id="lands" class="pick"></div></section>
+  <section id="times"></section>
+  <section id="looks"></section>
+  <section id="acts"><button id="make" class="main">Make the video</button><p id="made" role="status"></p>
+    <form id="change"><textarea rows="1" aria-label="Tell Claude what to change" placeholder="Tell Claude what to change"></textarea><button>Ask Claude</button></form></section>
+  <p id="from"></p>
+</aside>
+<p id="hint" role="status"></p>
+<script src="/mixer.js"></script>
+<script src="/edits/reel.js"></script>
+<script type="module" src="/edits/edits.js"></script>
+</body>
+</html>
