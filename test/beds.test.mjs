@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 process.env.RECOMPOSER_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'recomposer-beds-'));
-const { apart } = await import('../lib/keep.mjs'), { ahead, named } = await import('../lib/sung.mjs'), { change, sets } = await import('../lib/store.mjs');
+const { apart } = await import('../lib/keep.mjs'), { ahead, named, sung } = await import('../lib/sung.mjs'), { change, sets } = await import('../lib/store.mjs');
 
 // Twenty lines, four seconds apart but never quite, the way a person times them. "off" is what comes in front, "hand" is whose hand it was.
 const words = 'one lamp|two boats|green river|cold window|small fire|late train|quiet road|paper moon|open door|silver rain|early snow|old garden|long bridge|blue shirt|warm bread|wild horse|last bus|high tower|soft voice|new shoes'.split('|');
@@ -21,10 +21,14 @@ test('nobody can tell from a copy, or from a place no film can start at', async 
   library.Copy = [record(200, 0, 1), { ...record(200, 0, 1), duration: 212 }]; assert.equal(await ahead(film(212), { by: 'A', title: 'Copy' }, 200), null, 'the same times on another length were only copied');
   library.Far = [record(200, 0, 1), record(206, 31, 3)]; assert.equal(await ahead(film(206), { by: 'A', title: 'Far' }, 200), null, 'six seconds longer cannot start thirty-one seconds later');
   assert.equal(await ahead(film(212), { by: 'A', title: 'Unknown' }, 200), null); assert.equal(await ahead(film(201), { by: 'A', title: 'Unknown' }, 200), 0, 'as long as each other: they start together') });
+test('a library that does not answer is not a song that nobody has timed', async () => {
+  const real = globalThis.fetch; assert.equal(await sung(film(200), { by: 'A', title: 'Nothing' }), null, 'nobody has, and that is remembered');
+  globalThis.fetch = async () => new Response('', { status: 500 }); assert.equal(await sung(film(200), { by: 'A', title: 'Nobody home' }), undefined, 'it is asked again later'); globalThis.fetch = real;
+  library['Nobody home'] = [record(200, 0, 1)]; assert.equal((await sung(film(200), { by: 'A', title: 'Nobody home' })).starts.length, 20) });
 test('who sings it, from the title of a video', () => {
   const free = t => Object.values(named({ title: t, by: 'Audio Library' })).join(' | '); assert.equal(free('Lights – Sappheiros (No Copyright Music)'), 'Sappheiros | Lights'); assert.equal(free('Dreamy Music for Travel & Films 🌅 (Free to Use) | A Maker - First Snow'), 'A Maker | First Snow');
   assert.equal(Object.values(named({ title: "'Snowfall' [Piano CC-BY] - Scott Buckley", by: 'Scott Buckley' })).join(' | '), 'Scott Buckley | Snowfall');
-  const n = (title, by) => Object.values(named({ title, by })).join(' | ');
+  const n = (title, by) => Object.values(named({ title, by })).join(' | '); assert.equal(n('One Maker x Another Maker "SHOES" Official Music Video', 'A Director'), 'One Maker x Another Maker | SHOES'); assert.equal(n('One Maker - "Shoes" (Official Video)', 'OneMakerVEVO'), 'One Maker | Shoes');
   assert.equal(n('Avicii - The Nights (Official Video)', 'AviciiOfficialVEVO'), 'Avicii | The Nights'); assert.equal(n('Paper Boats: Second Wind ft. Ann Walker [OFFICIAL VIDEO]', 'Some Label'), 'Paper Boats | Second Wind');
   assert.equal(n('twenty one pilots: Ride', 'twenty one pilots'), 'twenty one pilots | Ride'); assert.equal(n('Mission: Impossible Theme', 'Lalo Schifrin'), 'Lalo Schifrin | Mission: Impossible Theme'); assert.equal(n('Hurt', 'Johnny Cash - Topic'), 'Johnny Cash | Hurt');
   assert.equal(n('An Old Hymn | Lyric Video | Ann Walker | Acoustic Hymns with Lyrics', 'Ann Walker'), 'Ann Walker | An Old Hymn'); assert.equal(n('An Old Hymn by Ann Walker | Lyric Video | Christian Music Hymn', 'Ann Walker'), 'Ann Walker | An Old Hymn'); assert.equal(n('SONG NIGHT 14 || CITY SINGERS - NEW DAY', 'City Singers'), 'City Singers | NEW DAY');
