@@ -48,7 +48,7 @@ In the library you search, choose a group and play only that. Open a talk to rea
 
 Two things only: YouTube's replay graph, which has 100 points and says where people go back to, and the words with their times, which say where to cut. For a song, the times of its lines come from YouTube's captions or from [lrclib.net](https://lrclib.net). Only the times are used. Words of songs are never kept or shown.
 
-Measured against 25 songs whose landings were set by sound, 15 were within two seconds and the middle one was off by 1.3. The rest you move by ear with , and .
+Measured against 25 songs whose landings were set by sound, 14 were within two seconds and the middle one was off by 1.3. The rest you move by ear with , and .
 
 ## What stays with you
 
