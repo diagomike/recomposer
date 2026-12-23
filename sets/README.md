@@ -26,6 +26,7 @@ on nights 2
 |---|---|
 | `song` name video artist `\|` title | The name is short and yours to choose. The video is the 11 letters from its YouTube link. |
 | `feel` | One to three feelings, the main one first: alive, love, loss, fight, calm, beyond, joy |
+| `tags` | Other categories it belongs in, as many as you like: `rain, night drive` |
 | `land` from-to second | The part that opens up, in seconds. The last number is where the version without the singer stands at that moment. |
 | `bed` video | A version without the singer, to lie under a voice |
 | `only` from-to | A part to play by itself, never under a voice |
@@ -38,7 +39,7 @@ on nights 2
 |---|---|
 | `voice` name feeling who | Who says it stands at the end and may have spaces |
 | `title` | Two to seven words |
-| `tags` | What else it is about, or good for |
+| `tags` | Other categories it belongs in: `reasoning, before a game`. In the app they stand as #reasoning and #before a game, and each one can be played by itself |
 | `need` | What somebody has to know to feel it, in one short sentence |
 | `.` video from-to | A piece that leads up to it |
 | `*` video from-to | The line that hits. There is exactly one, under 24 seconds. |

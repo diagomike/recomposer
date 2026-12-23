@@ -13,13 +13,13 @@ globalThis.fetch = async url => {
   if (u.pathname === '/youtubei/v1/search') return json({ contents: [{ videoRenderer: { videoId: 'beddddddddd', title: { runs: [{ text: 'Somebody - A Song (Instrumental)' }] }, ownerText: { runs: [{ text: 'B' }] }, lengthText: { simpleText: '3:20' }, viewCountText: { simpleText: '5,000 views' } } }] });
   if (u.pathname === '/youtubei/v1/player') return json({ videoDetails: { title: 'x', author: 'y', lengthSeconds: '200' }, playabilityStatus: { status: 'OK' }, captions: { playerCaptionsTracklistRenderer: { captionTracks: [{ languageCode: 'en', kind: 'asr', baseUrl: 'https://www.youtube.com/api/timedtext?v=1' }] } } }); return new Response('', { status: 404 });
 };
-const { join, line, clear, next, when, work } = await import('../lib/line.mjs'), { known, sets } = await import('../lib/store.mjs'), wait = ms => new Promise(r => setTimeout(r, ms));
+const { join, line, clear, next, when, work } = await import('../lib/line.mjs'), { pace, rested } = await import('../lib/net.mjs'), { known, sets } = await import('../lib/store.mjs'), wait = ms => new Promise(r => setTimeout(r, ms)); pace.by = .02;
 test('a talk that has to wait does not hold up a song', { timeout: 15000 }, async () => {
   join([{ do: 'look', link: 'talkaaaaaaa', kind: 'talk' }, { do: 'song', link: 'songaaaaaaa', feels: ['loss'] }, { do: 'song', link: 'https://example.com/no', feels: ['joy'] }]); assert.equal(join([{ do: 'song', link: 'songaaaaaaa' }]).wait.length, 3, 'nobody stands in line twice');
-  const stop = work({ breath: 40, away: 60000, mine: () => true }); for (let i = 0; i < 300 && line().wait.length > 1; i++) await wait(40); stop(); const l = line();
+  const stop = work({ breath: 40, away: 60000, mine: () => true }); for (let i = 0; i < 200 && !(line().bad.length && when(line())); i++) await wait(40); stop(); const l = line();
   // The song has no timed record, so it needs words too and waits with the talk. Nothing was asked again in the meantime.
   assert.deepEqual(l.wait.map(x => x.link).sort(), ['songaaaaaaa', 'talkaaaaaaa']); assert.match(l.bad[0].why, /not a link/); assert.ok(when(l) > Date.now() + 50000); assert.equal(asked.filter(p => p === '/api/timedtext').length <= 3, true) });
 test('when the words are there again, both come in', { timeout: 15000 }, async () => {
   words = 200; fs.rmSync(path.join(HOME, 'break.txt'), { force: true }); const l = JSON.parse(fs.readFileSync(path.join(HOME, 'line.json'), 'utf8')); fs.writeFileSync(path.join(HOME, 'line.json'), JSON.stringify({ ...l, until: {} })); assert.equal(when(line()), 0); assert.ok(next(line()));
-  const { rested } = await import('../lib/net.mjs'); rested(); const stop = work({ breath: 40, away: 60000, mine: () => true }); for (let i = 0; i < 300 && line().wait.length; i++) await wait(40); stop();
+  rested(); const stop = work({ breath: 40, away: 60000, mine: () => true }); for (let i = 0; i < 300 && line().wait.length; i++) await wait(40); stop();
   assert.equal(known('talkaaaaaaa').words.lines[0].t, 'It began in winter.'); const s = Object.values(sets()[0].songs)[0]; assert.equal(s.title, 'A Song'); assert.equal(s.bed, 'beddddddddd'); assert.ok(s.lands.length); assert.equal(clear('bad').length, 1); assert.equal(line().bad.length, 0) });

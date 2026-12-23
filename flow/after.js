@@ -4,13 +4,23 @@
 const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: 'down', slot: null };
 {
   const keyOf = x => x.take ? null : x.v?.key ?? x.on.song, srcOf = x => x.take ? x.take.id : x.v ? x.v.cuts.find(c => c.hit).src : songOf(x).src, song = x => !x.v && !x.take;
-  const own = { feed, near, arrive, ahead, show, next, mode, close, bar };
+  const own = { feed, near, arrive, ahead, show, next, mode, close, bar, go, credit };
+  // The category you are in, what was open before it, and the feelings that lead back there.
+  const asked = new URLSearchParams(location.search), lone = asked.get('feel') && [...asked.keys()].every(k => k === 'feel' || k === 'at'), Cat = { on: lone ? asked.get('feel') : null, home: lone ? '?' : location.search || '?', feels: null };
 
   // ---------- which one ----------
-  feed = () => { own.feed(); if (!E.lanes) return;
-    for (const x of S.feed) if (song(x)) x.feel = songOf(x).feels?.[0] ?? 'joy'; S.feels = [...new Set(S.feed.map(x => x.feel))]; const nav = $('#feels'), kept = $('#kept');
-    nav.replaceChildren(...S.feels.map(f => { const b = el('button', '', f[0].toUpperCase() + f.slice(1)); b.dataset.feel = f; b.onclick = () => go(f, false); b.onpointerenter = () => body.dataset.look = f; b.onpointerleave = () => delete body.dataset.look; return b }), kept);
+  feed = () => { own.feed(); if (Cat.on) S.feed = S.feed.filter(x => !x.take); if (E.lanes) for (const x of S.feed) if (song(x)) x.feel = songOf(x).feels?.[0] ?? 'joy'; S.feels = [...new Set(S.feed.map(x => x.feel))]; if (!Cat.on) Cat.feels = S.feels; nav();
     if (E.at) { const i = S.feed.findIndex(x => keyOf(x) === E.at); if (i >= 0) S.i = i; delete E.at } };
+  function nav() {
+    const kept = $('#kept'), feels = (Cat.feels ?? []).map(f => { const b = el('button', '', f[0].toUpperCase() + f.slice(1)); if (!Cat.on) b.dataset.feel = f; b.onclick = () => go(f, false); b.onpointerenter = () => body.dataset.look = f; b.onpointerleave = () => delete body.dataset.look; return b });
+    const here = el('button', 'on', '#' + Cat.on); here.id = 'here'; here.onclick = () => { here.blur(); sort() }; $('#feels').replaceChildren(...feels, kept, ...(Cat.on ? [here] : []), dots) }
+  go = async (f, k) => { if (Cat.on && !await enter(null)) return; own.go(f, k) };
+  credit = x => { own.credit(x); $('#here')?.classList.add('on') };
+  // Another part of the library takes the place of this one. The music goes over into it as from one hit to the next.
+  async function enter(name) {
+    const d = await fetch('/api/edits' + (name ? '?feel=' + encodeURIComponent(name) : Cat.home)).then(r => r.json()).catch(() => null); if (!d?.voices.length && !Object.values(d?.songs ?? {}).some(s => s.only?.length)) return hint('Nothing is in there yet.', 3000), false;
+    leave(); Lane.slot = Lane.last = Lane.row = null; Lane.rows.clear(); Lane.items.clear(); variants.clear(); Object.assign(E, { songs: d.songs, voices: d.voices, lanes: d.lanes }); Object.assign(E.media, d.media); Cat.on = name; S.kept = false; S.i = 0; feed(); history.replaceState(null, '', name ? '/?feel=' + encodeURIComponent(name) : '/' + (Cat.home === '?' ? '' : Cat.home)); return true }
+  const into = async name => { if (!await enter(name)) return; if (S.mode !== 'flow') mode('flow', true); show(0) };
   // With a part of the library open, down goes to the next talk or song, where you last were in it.
   near = (i, d) => { if (!E.lanes || S.kept) return own.near(i, d); const n = S.feed.length, here = srcOf(S.feed[i]); let j = i; for (let k = 0; k < n; k++) { j = (j + d + n) % n; if (srcOf(S.feed[j]) !== here) break } const there = srcOf(S.feed[j]); if (there === here) return own.near(i, d); const last = Lane.last?.get(there); return last !== undefined && srcOf(S.feed[last]) === there ? last : S.feed.findIndex(x => srcOf(x) === there) };
   const remember = () => (Lane.last ??= new Map()).set(srcOf(now()), S.i);
@@ -18,7 +28,7 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
   // One row: every hit of the talk or song you are in, with its replay graph.
   async function row(x) {
     const key = keyOf(x); if (!key) return null;
-    if (!Lane.rows.has(key)) Lane.rows.set(key, fetch('/api/row?of=' + encodeURIComponent(key)).then(r => r.json()).then(r => { if (!r.of) return null;
+    if (!Lane.rows.has(key)) Lane.rows.set(key, fetch('/api/row?of=' + encodeURIComponent(key) + (Cat.on ? '&feel=' + encodeURIComponent(Cat.on) : '')).then(r => r.json()).then(r => { if (!r.of) return null;
       for (const [k, s] of Object.entries(r.songs)) if (!E.songs[k]) Object.defineProperty(E.songs, k, { value: s, enumerable: false, writable: true });      // there to be played, not a tile of its own
       for (const [k, m] of Object.entries(r.media)) E.media[k] ??= m;
       for (const v of r.voices) if (!Lane.items.has(v.key)) Lane.items.set(v.key, { v, feel: v.feel, on: v.on[S.pick[v.key] ?? 0] ?? v.on[0] });
@@ -78,6 +88,29 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
   arrive = async x => { own.arrive(x); remember(); if (Lane.row && !Lane.row.parts.some(p => p.key === Lane.row.of)) Lane.row = null; const r = await row(x); if (now() !== x) return; Lane.row = r; draw(); if (r && (r.parts.length > 1) && S.told.has('scroll') && !S.told.has('side')) setTimeout(() => now() === x && S.mode === 'flow' && !S.told.has('side') && hint(`Hold Shift and scroll for the next hit ${song(x) ? 'of this song' : 'from ' + (r.who || 'here')}.`, 6000), 9000) };
   bar = () => { own.bar(); if (Lane.row) draw() };
 
+  // ---------- categories ----------
+  // Beside the feelings: every category there is. Its name plays it, the mark at its end puts the cut you are in into it. Type a new one and it is there.
+  const dots = el('button', '', '…'), sheet = el('dialog'), T = { all: [], in: [], feel: null, at: -1, of: null }; dots.id = 'dots'; dots.title = 'Categories, T'; dots.setAttribute('aria-label', 'Categories'); dots.onclick = () => { dots.blur(); sort() };
+  sheet.id = 'sheet'; sheet.setAttribute('aria-label', 'Categories'); const finger = matchMedia('(pointer: coarse)').matches; if (finger) { sheet.tabIndex = -1; sheet.setAttribute('autofocus', '') } sheet.innerHTML = '<input placeholder="Find or make a category" aria-label="Find or make a category" autocomplete="off" spellcheck="false" maxlength="40"><ul></ul><button class="ask" hidden></button>'; body.append(sheet);
+  const field = $('#sheet input'), rows = $('#sheet ul'), more = $('#sheet .ask'), typed = () => field.value.replace(/[#|,\s]+/g, ' ').trim().toLowerCase(), takeIn = d => { Object.assign(T, { all: d.all, in: d.in, feel: d.feel, of: d.of }) };
+  const tagsOf = of => fetch('/api/tags?of=' + encodeURIComponent(of ?? '')).then(r => r.json()).catch(() => null), place = x => songOf(x).lands.length;
+  // It opens at once with what is known here, and the counts follow.
+  function sort() { if (sheet.open) return sheet.close(); const x = now(), of = S.mode !== 'keys' ? keyOf(x) : null; takeIn({ all: T.all, of, feel: of && x.feel, in: !of ? [] : x.v ? [x.feel, ...x.v.tags ?? []] : songOf(x).groups?.[place(x)] ?? [x.feel] }); T.at = -1; field.value = ''; list(); tagsOf(of).then(r => { if (r && sheet.open && now() === x) { takeIn(r); list() } }); const b = dots.getBoundingClientRect(); sheet.style.setProperty('--x', clamp(b.x - 20, 12, innerWidth - 372) + 'px'); sheet.style.setProperty('--y', b.bottom + 6 + 'px'); sheet.showModal(); rows.scrollTop = 0; if (!finger) field.focus() }
+  const seen = () => { const q = typed(), all = T.of ? [...T.all].sort((a, b) => T.in.includes(b.name) - T.in.includes(a.name)) : T.all, is = f => all.filter(g => f(g.name)); if (!q) return all;
+    // What you have and starts like that comes first, then a new one with exactly this name.
+    return [...is(n => n === q), ...is(n => n !== q && n.startsWith(q)), ...(T.of && !is(n => n === q).length ? [{ name: q, n: 0, fresh: true }] : []), ...is(n => !n.startsWith(q) && n.includes(q))] };
+  function list() {
+    const q = typed(), all = seen(); T.at = Math.min(T.at, all.length - 1); rows.replaceChildren(...all.map((g, i) => { const li = el('li', i === T.at ? 'at' : ''), play = el('button', 'to', '#' + g.name), put = el('button', 'put'), on = T.in.includes(g.name); play.append(el('small', '', g.fresh ? 'new' : g.n)); if (g.name === Cat.on) play.classList.add('on'); play.onclick = () => g.fresh ? toggle(g) : (sheet.close(), into(g.name));
+      put.hidden = !T.of; put.setAttribute('aria-pressed', on); put.setAttribute('aria-label', on ? `Take this one out of #${g.name}` : `Put this one into #${g.name}`); put.disabled = g.name === T.feel; put.title = put.disabled ? 'This is how it feels' : on ? 'Take this one out' : 'Put this one in'; put.onclick = () => toggle(g); li.append(play, put); return li }));
+    const name = q || Cat.on; more.hidden = !name; more.textContent = !name ? '' : T.all.some(g => g.name === name) ? `Ask Claude for more #${name}` : `Let Claude fill #${name}`; more.onclick = () => ask(name) }
+  async function toggle(g) { if (!T.of || g.name === T.feel) return; const on = !T.in.includes(g.name), r = await fetch('/api/tag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ of: T.of, tag: g.name, on }) }), d = await r.json(); if (!r.ok) return hint(d.error, 4000); takeIn(d); const x = now(); if (x.v) x.v.tags = d.in.filter(t => t !== d.feel); else if (songOf(x).groups) songOf(x).groups[place(x)] = d.in; field.value = ''; T.at = -1; list(); rows.scrollTop = 0; Lane.rows.clear() }
+  async function ask(name) { const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: T.all.some(g => g.name === name) ? `Find more for my category #${name}. Look at what is in it first.` : `Make a category #${name} and fill it, from what I have and with what is missing.` }) }).then(r => r.json()).catch(() => null); if (!r?.link) return; sheet.close(); location.href = r.link; hint('Claude opens with your words in it. Press Enter there.', 6000) }
+  field.oninput = () => { T.at = typed() ? 0 : -1; list(); rows.scrollTop = 0 }; sheet.onclick = e => { if (e.target === sheet) sheet.close() }; for (const w of ['wheel', 'touchstart', 'touchend', 'pointermove']) sheet.addEventListener(w, e => e.stopPropagation(), { passive: true }); sheet.onclose = () => awake();
+  function typing(e) { const k = e.key, all = seen(); e.stopImmediatePropagation(); if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); T.at = clamp(T.at + (k === 'ArrowDown' ? 1 : -1), 0, all.length - 1); list(); rows.children[T.at]?.scrollIntoView({ block: 'nearest' }) } else if (k === 'Enter' && e.target === field && all[T.at]) { e.preventDefault(); e.shiftKey && !all[T.at].fresh ? (sheet.close(), into(all[T.at].name)) : toggle(all[T.at]) } }
+  setTimeout(() => tagsOf().then(r => { if (r && !T.all.length) T.all = r.all }), 1500);
+  // Opened on a category, the feelings that lead away from it come from what you have besides it.
+  if (Cat.on) fetch('/api/edits?').then(r => r.json()).then(d => { Cat.feels = [...new Set([...d.voices.map(v => v.feel), ...Object.values(d.songs).filter(s => s.only.length).map(s => s.feels?.[0] ?? 'joy')])]; if (Cat.on && S.feed.length) { nav(); credit(now()) } }).catch(() => {});
+
   // ---------- the library and the whole thing lie over the player, which waits where you left it ----------
   function room(url) { M.pause(); const w = $('#whole'), f = el('iframe'); f.src = url; f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write'; f.onload = () => f.contentWindow.focus(); w.replaceChildren(f); w.classList.add('room'); w.hidden = false; Lane.room = true; history.pushState({ room: true }, '', url) }
   whole = (src, t) => room(`/video/${src}?t=${Math.max(0, Math.floor(t))}`);
@@ -87,15 +120,15 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
   mode = (m, silent) => { if (m === 'library') return room('/library'); if (m !== S.mode) Lane.slot = null; Lane.level = null; own.mode(m, silent) };
 
   // ---------- keys ----------
-  const KEYS = [['Next, back', 'Scroll, ↓ ↑'], ['Next hit in here', 'Shift and scroll, Shift → ←'], ['Hit, lead-up, whole', '1 2 3'], ['This hits', 'Click, Enter'], ['Another song under it', '→ ←'], ['Back or on 5 seconds', 'J L'], ['Pause', 'Space'], ['Land earlier, later', ', .'], ['Words, music', '[ ]'], ['Wall', 'W'], ['Library, search', '/'], ['Full screen', 'F'], ['One step out', 'Esc']];
+  const KEYS = [['Next, back', 'Scroll, ↓ ↑'], ['Next hit in here', 'Shift and scroll, Shift → ←'], ['Hit, lead-up, whole', '1 2 3'], ['This hits', 'Click, Enter'], ['Another song under it', '→ ←'], ['Back or on 5 seconds', 'J L'], ['Pause', 'Space'], ['Land earlier, later', ', .'], ['Words, music', '[ ]'], ['Wall', 'W'], ['Categories', 'T'], ['Library, search', '/'], ['Full screen', 'F'], ['One step out', 'Esc']];
   const help = el('div'); help.id = 'help'; help.hidden = true; help.append(...KEYS.map(([what, key]) => { const p = el('p', '', what); p.append(el('kbd', '', key)); return p })); help.onclick = () => help.hidden = true; body.append(help);
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || !$('#door').matches('.gone') || !$('#whole').hidden) return; const k = e.key, take = f => { e.preventDefault(); e.stopImmediatePropagation(); f() };
-    if (!help.hidden) return take(() => help.hidden = true); if (k === '?') return take(() => help.hidden = false); if (k === '/') return take(() => room('/library')); if (S.mode !== 'flow') return;
+    if (sheet.open) return typing(e); if (e.ctrlKey || e.metaKey || e.altKey || !$('#door').matches('.gone') || !$('#whole').hidden) return; const k = e.key, take = f => { e.preventDefault(); e.stopImmediatePropagation(); f() };
+    if (!help.hidden) return take(() => help.hidden = true); if (k === '?') return take(() => help.hidden = false); if (k === '/') return take(() => room('/library')); if (k === 't' || k === 'T' || k === '#') return take(sort); if (S.mode !== 'flow') return;
     if (e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft')) take(() => sideways(k === 'ArrowRight' ? 1 : -1)); else if (k === '1' || k === '2' || k === '3') take(() => zoom(['hit', 'lead', 'whole'][k - 1])); else if (k === 'j' || k === 'J') take(() => skip(-5)); else if (k === 'l' || k === 'L') take(() => skip(5)); else if (k === ',' || k === '.') take(() => nudge(k === ',' ? -.1 : .1)) }, true);
   let far = 0, rest, x0, y0; const inFlow = () => S.mode === 'flow' && $('#door').matches('.gone') && $('#whole').hidden;
-  addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !inFlow()) return; e.stopImmediatePropagation(); clearTimeout(rest); rest = setTimeout(() => far = 0, 160); far += e.deltaX; if (Math.abs(far) > 50 && Math.abs(far) < 1e5) { sideways(Math.sign(far)); far = 1e6*Math.sign(far) } }, { capture: true, passive: true });
-  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { capture: true, passive: true }); addEventListener('touchend', e => { const dx = x0 - e.changedTouches[0].clientX, dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) && inFlow()) { e.stopImmediatePropagation(); sideways(Math.sign(dx)) } }, { capture: true, passive: true });
+  addEventListener('wheel', e => { if (sheet.open || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !inFlow()) return; e.stopImmediatePropagation(); clearTimeout(rest); rest = setTimeout(() => far = 0, 160); far += e.deltaX; if (Math.abs(far) > 50 && Math.abs(far) < 1e5) { sideways(Math.sign(far)); far = 1e6*Math.sign(far) } }, { capture: true, passive: true });
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { capture: true, passive: true }); addEventListener('touchend', e => { const dx = x0 - e.changedTouches[0].clientX, dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) && inFlow() && !sheet.open) { e.stopImmediatePropagation(); sideways(Math.sign(dx)) } }, { capture: true, passive: true });
 
   // A video YouTube will not play here: the song itself under the words, or on to the next one, and it says so.
   fail = (src, code) => {
