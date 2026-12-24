@@ -66,7 +66,7 @@ function row(s, seen) {
 function counted(x, seen) {
   const s = here(x), r = s ? row(s, seen) : el('div', 'row bare'), n = el('i', 'times', L.past === 'left' ? Math.max(1, Math.round(x.min*x.seen/100)) : x.days); n.append(el('small', '', L.past === 'left' ? `of ${long(x.min*60)}` : x.days === 1 ? 'day' : 'days')); r.classList.add('counted'); r.prepend(n); if (s) return r;
   const name = el('div', 'name'), does = el('div', 'does'), link = / [-–—:] /.test(x.title) ? x.title : `${x.title} ${x.by}`, button = (text, f) => { const b = el('button', '', text); b.onclick = f; does.append(b); return b }; name.append(el('b', '', x.title), el('span', '', x.by)); r.append(name, does);
-  if (x.coming || L.data.line.all.includes(link)) does.append(el('span', '', 'On its way')); else if (x.kind === 'song') button('Add it', () => post('/api/line', { things: [{ do: 'song', link }] }).catch(trouble)); else { button('Find its hits', () => askClaude(`Find the hits in “${x.title}” by ${x.by}.`, { src: x.id })); button('Read and mark', () => add(link)) } return r }
+  if (x.coming || L.data.line.all.includes(link)) does.append(el('span', '', 'On its way')); else if (x.kind === 'song') button('Add it', () => post('/api/line', { things: [{ do: 'song', link }] }).catch(trouble)); else { button('Find its hits', () => askClaude(`Find the hits in “${x.title}” by ${x.by}.`, { src: x.id })); button('Read and mark', () => add(x.id ? 'https://youtu.be/' + x.id : link)) } return r }
 
 // What was said, anywhere. What YouTube has.
 let typing; const isLink = t => /youtu\.?be|[?&]cut=[\w-]{11}_/.test(t) || /^[\w-]{11}$/.test(t);
