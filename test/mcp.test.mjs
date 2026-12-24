@@ -24,6 +24,19 @@ test('every tool can be described and called', async () => {
   for (const t of tools) { assert.match(t.name, /^[a-z_]{3,20}$/); assert.ok(t.description.length > 30, t.name); assert.equal(t.inputSchema.type, 'object'); for (const k of t.inputSchema.required) assert.ok(t.inputSchema.properties[k], `${t.name}.${k}`) }
   assert.match((await use('guide', {})).content[0].text, /What a hit is/); const lib = (await use('library', {})).content[0].text; assert.match(lib, /\[tune\] A Tune, Somebody/); assert.match(lib, /\[x1\] something quiet/);
 });
+test('no cut is left out of the library without a word', async () => {
+  const file = path.join(HOME, 'mine.txt'), before = fs.readFileSync(file, 'utf8'), id = k => 'talk' + String(k).padStart(7, '0'), lib = async args => (await use('library', args)).content[0].text;
+  fs.writeFileSync(file, before + '\n' + Array.from({ length: 63 }, (_, k) => Array.from({ length: k ? 1 : 50 }, (_, i) => `voice c${k}x${i} calm Somebody\ntitle Thought ${k} ${i}\n. ${id(k)} ${i * 20 + 1}-${i * 20 + 5}\n* ${id(k)} ${i * 20 + 6}-${i * 20 + 10}\n`).join('\n') + `\nvideo ${id(k)} 1200 - Somebody | Talk number ${k}\n`).join('\n'));
+  const all = await lib({ set: 'mine', kind: 'talks' }), long = await lib({ query: `https://www.youtube.com/watch?v=${id(0)}&t=5` }), few = await lib({ query: 'Thought 0 7' }); fs.writeFileSync(file, before);
+  assert.match(all, /112 hits in 63 talks/); assert.match(all, /and 44 more\. All of them with query https:\/\/youtu\.be\/talk0000000/); assert.match(all, /Talk number 62, Somebody \| https:\/\/youtu\.be\/talk0000062 \| 1 hit/);
+  assert.match(long, /50 hits in 1 talk\./); assert.equal(long.match(/\[c0x\d+\]/g).length, 50); assert.doesNotMatch(long, / more\./); assert.match(few, /Talk number 0/);
+});
+test('a cut takes its ends from words or from the clock', async () => {
+  const said = 'the river does not ask the stone to move it goes around and still gets to the sea', id = 'talkoflines', cut = async (title, pieces) => (await use('save_hits', { hits: [{ link: 'https://youtu.be/' + id, title, feel: 'calm', who: 'Somebody', pieces }] })).content[0].text, kept = () => fs.readFileSync(path.join(HOME, 'mine.txt'), 'utf8');
+  fs.mkdirSync(path.join(HOME, 'videos'), { recursive: true }); fs.writeFileSync(path.join(HOME, 'videos', id + '.json'), JSON.stringify({ id, title: 'A talk of lines', by: 'Somebody', dur: 600, heat: [], got: new Date().toISOString(), kind: 'talk', words: { kind: 'auto', lang: 'en', lines: [{ a: 100, b: 109, t: said, w: said.split(' ').map((_, i) => 100 + i*.5) }] } }));
+  assert.match(await cut('By the clock', [{ from: 20.25, to: '1:30.5' }, { from: '1:30.5', to: 95, hit: true }]), /^Saved \[byclock\]/); assert.match(kept(), /\. talkoflines 20\.25-90\.5\r?\n\* talkoflines 90\.5-95/);
+  assert.match(await cut('By its words', [{ from: 'the river does not', to: 'to move', at: 100 }, { from: 'it goes around', to: 'to the sea', at: '1:44', hit: true }]), /^Saved .*it goes around and still gets to the sea/); assert.match(await cut('Neither one', [{ from: 'the river does not', to: 95, hit: true }]), /NOT SAVED/);
+});
 test('a finished request is gone, and mistakes are said in words', async () => {
   assert.equal((await use('done', { id: 'x1' })).isError, false); assert.doesNotMatch((await use('library', {})).content[0].text, /something quiet/);
   for (const [name, args, says] of [['done', { id: 'x1' }, /no open request/], ['look', {}, /needs links/], ['look', { links: ['https://example.com/hello'] }, /^NOT FOUND OUT https:\/\/example\.com\/hello: .*not a link/], ['read', { link: 'aaaaaaaaaaa', page: 2 }, /does not know page/], ['remove', { keys: ['nothing'] }, /nothing called/]]) { const r = await use(name, args); assert.equal(r.isError, true, name); assert.match(r.content[0].text, says) }

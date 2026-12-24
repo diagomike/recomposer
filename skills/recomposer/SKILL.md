@@ -34,9 +34,11 @@ A talk is more than its three best lines. They want to go through everything tha
 1. Read all of it, to the last word, before you choose anything.
 2. Note every concept in the order they come: each thought, story or argument that stands by itself. A question opens one, a new example does, "the second thing is", a change of subject.
 3. Make one cut of each, with a title, its build-up and its hit. Where a long discussion turns three times, that is three. What comes back later is still one cut: take the best telling of it.
-4. Save them all, up to twenty at a time. What is saved from this talk already stays as it is. Add what is missing.
+4. Save them all, up to twenty at a time. `library` with the link of the talk as `query` shows every cut there is from it already. Those stay as they are. Add what is missing.
 
 A sermon or a speech has about one for every minute, so twenty minutes give around twenty. A conversation takes longer for each: an hour has twenty to thirty, three hours fifty to eighty. Leave out only what is nothing by itself: greetings, adverts, housekeeping, the same thought said once more and weaker. Never leave a concept out because it is long, or quiet, or has no mark in the replay graph. The mark ^ shows where people go back to, no more than that, and it is coarse: in a two hour talk one point is more than a minute, so the line is often just after it.
+
+Some things are one thing. An opening speech, a story, a prayer that somebody says in one go: save it whole, as a single cut, even if it takes five minutes. All of it up to its last sentences is the build-up, in one piece, and those are the hit. The lines inside it that stand by themselves have cuts of their own beside it. In the list it stands where it begins, before them.
 
 The title names what it is about in two to seven words, best their own: "The servant who buried it", not "On responsibility". It stands over the graph while somebody goes from one to the next, so no two in a talk have the same.
 

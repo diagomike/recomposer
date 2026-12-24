@@ -34,6 +34,7 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 | Space | pause |
 | ↓ ↑ | a different one, and back |
 | Shift + → ← | the next hit in the same song or talk, and back |
+| G | everything in the talk you are in, by what it is about |
 | → ← | another song under the same words |
 | 1 2 3 | the hit, its build-up, the whole thing |
 | J L | back five seconds, on five seconds |

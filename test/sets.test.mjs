@@ -53,6 +53,22 @@ test('free music steps in only where none of your own songs fits, and says who m
   const saved = read('song f ddddddddddd Maker | Rise\nfeel fight\ncredit Rise by Maker\nland 40-60\n'); assert.deepEqual(Object.keys(feed([saved, free], { feel: 'fight' }, none()).songs).filter(k => k.includes('~')), ['f~1']) });
 test('a song does not land in the story its film tells first', () => { const heat = Array.from({ length: 100 }, (_, i) => [i*2.65, i > 8 && i < 13 ? .8 : i > 76 && i < 90 ? 1 : .4]), sung = { dur: 265, starts: [39.14, 41.5, 44, 81.8, 90, 209.5, 212], again: [[39.14, 60], [81.8, 123], [209.5, 251]] }, l = landings({ dur: 265, heat }, sung, 2).map(x => x.a); assert.ok(l.includes(38.84), JSON.stringify(l)); assert.ok(l.every(a => a > 38), JSON.stringify(l)) });
 test('a song never lands in its last seconds', () => { const heat = Array.from({ length: 100 }, (_, i) => [i*2.27, i === 97 || i === 98 ? 1 : i > 40 && i < 46 ? .7 : .2]), l = landings({ dur: 227, heat }, null, 3); assert.ok(l.length && l.every(x => x.b <= 227 && x.b - x.a >= 10), JSON.stringify(l)); assert.deepEqual(landings({ dur: 227, heat: [] }, { dur: 227, starts: [], again: [[23.5, 47], [118, 141], [221.8, 226]] }, 2).map(l => l.a), [23.2, 117.7]) });
+test('a whole speech is one cut: it stands where it begins, over a song that lasts as long', () => {
+  const songs = ['a', 'b'].map((k, i) => `song ${k} ${k.repeat(11)} Me | ${k}\nfeel beyond\nbed ${'cd'[i].repeat(11)}\nland 60-90 60\nland 215-240 215\n`).join('\n'), mine = read(songs + `
+voice line beyond Him
+. ttttttttttt 610-620
+* ttttttttttt 620-625
+
+voice speech beyond Him
+. ttttttttttt 600-780
+* ttttttttttt 780-800
+
+voice later beyond Him
+. ttttttttttt 300-310
+* ttttttttttt 790-795
+`), st = none(), [talk] = shelf([mine], st, () => null).sources.filter(s => s.kind === 'talk'), got = feed([mine], { src: 'ttttttttttt' }, st);
+  assert.deepEqual(talk.parts.map(p => [p.key, p.from, p.a]), [['speech', 600, 780], ['line', undefined, 620], ['later', undefined, 790]]); assert.deepEqual(got.voices.map(v => v.key), ['speech', 'line', 'later'], 'up and down in the same order');
+  assert.ok(got.voices[0].on.every(o => o.land === 1), 'three minutes of music before it lands') });
 test('a song that is in two sets is shown once, the way you have it', () => {
   const mine = read('song a aaaaaaaaaaa Me | One\nfeel loss\nland 40-60\n'), world = read('song x aaaaaaaaaaa Me | One\nfeel alive\nland 10-30\nland 40-60\nsong y bbbbbbbbbbb Me | Two\nfeel loss\nland 40-60\n', 'world'), own = (q, st = none()) => Object.keys(feed([mine, world], q, st).songs).filter(k => k.includes('~'));
   assert.deepEqual(own({ kind: 'music' }), ['a~1', 'world/y~1']); assert.deepEqual(own({ set: 'world' }), ['world/x~1', 'world/x~2', 'world/y~1']);
