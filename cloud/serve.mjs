@@ -68,7 +68,7 @@ export async function website(env) {
           if (!who) return json({ error: 'Sign in to keep it.', enter: true }, 401);
           if (p === '/api/leave') return json({}, 200, { 'Set-Cookie': me.leave() }); if (p === '/api/everywhere') { await me.everywhere(who.id); return json({}, 200, { 'Set-Cookie': me.leave() }) } if (p === '/api/forget') { await me.forget(who.id); return json({}, 200, { 'Set-Cookie': me.leave() }) } if (p === '/api/take') { await me.take(who.id, String(v.id)); return json({}) }
           if (!POST[p]) return json({}, 404); const r = await all.in(who.id, () => POST[p](v)); return json(p === '/api/ask' ? { ...r, claude: who.claude } : r) }
-        if (p === '/api/me') { if (!who) return json({ in: false }); const files = await all.files(who.id); return json({ in: true, email: who.email, since: who.since, keys: await me.keys(who.id), ...await all.in(who.id, () => mine(files)) }) }
+        const about = async () => { const files = await all.files(who.id); return { in: true, email: who.email, since: who.since, keys: await me.keys(who.id), ...await all.in(who.id, () => mine(files)) } }; if (p === '/api/me') return json(who ? await about() : { in: false });
         if (p === '/api/version') return json({ v: who ? await all.versions(who.id) : '' });
         if (p === '/api/all') { if (!who) return go('/enter?to=/account'); const files = await all.files(who.id); return reply(200, zip(files.map(f => [f.name, Buffer.from(f.body)])), { 'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="Recomposer.zip"' }) }
         if (p === '/api/hello') return json({ app: 'recomposer', site: true }); if (p === '/api/changes') return reply(204, null);
@@ -78,7 +78,7 @@ export async function website(env) {
         if (m = p.match(/^\/frames\/([\w+~/-]+)\.jpg$/)) { const at = await ask(() => { const [id, second] = pictured(m[1]); return id && [id, Math.max(1, Math.min(3, Math.round(second/((known(id)?.dur || 200)/4))))] }); return at ? reply(302, null, { Location: `https://i.ytimg.com/vi/${at[0]}/hq${at[1]}.jpg`, 'Cache-Control': 'private, max-age=3600' }) : reply(404, null) }
         if (open[p]) return open[p](req, u, who);
         if (p === '/' && (!who || u.searchParams.has('cut'))) return html(online(onSite(file('site/index.html'), who), site)); if (p === '/') return open['/play'](req, u, who);
-        if (p === '/account' || p === '/library' || p.startsWith('/video/')) { if (!who) return go(`/enter?to=${encodeURIComponent(p + u.search)}`); if (p === '/account') return html(file('site/account.html')) }
+        if (p === '/account' || p === '/library' || p.startsWith('/video/')) { if (!who) return go(`/enter?to=${encodeURIComponent(p + u.search)}`); if (p === '/account') { const now = JSON.stringify(await about()).replace(/</g, '\\u003c'); return html(file('site/account.html').replace('id="me">null', () => `id="me">${now}`)) } }
         if ((p === '/flow' || p === '/edits') && !wide(who)) return go(who ? '/' : `/enter?to=${encodeURIComponent(p + u.search)}`);
         const got = p === '/' ? null : page(p === '/flow' ? '/' : p); return got ? /html/.test(got[1]) ? html(onSite(String(got[0]), who, wide(who)), { own: true }) : reply(200, got[0], { 'Content-Type': `${got[1]}; charset=utf-8`, 'Cache-Control': 'public, max-age=300' }) : html(file('site/lost.html'), { status: 404 }) }; return await out();
     } catch (e) {

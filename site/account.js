@@ -7,8 +7,8 @@ if ($('#yes')) $('#yes').onclick = async e => { e.target.disabled = true; e.targ
 
 // ---------- the account ----------
 if (document.body.dataset.page === 'account') {
-  const show = async () => {
-    const me = await call('/api/me'); if (!me.in) return location.replace('/enter?to=/account');
+  let first = JSON.parse($('#me')?.textContent ?? 'null'); const show = async () => {
+    const me = first ?? await call('/api/me'); first = null; if (!me.in) return location.replace('/enter?to=/account');
     const { songs, hits, struck, past } = me, bits = [songs && many(songs, 'place in your songs', 'places in your songs'), hits && many(hits, 'line from talks', 'lines from talks'), struck && `${struck} that hit you`].filter(Boolean); $('#has').textContent = (bits.length ? `${bits.join(', ')}.` : 'Nothing is saved yet. Press “This hits” on something you hear, or connect your Claude and let it look at what you love.') + (past ? ` Claude knows ${many(past.songs, 'song')} and ${many(past.talks, 'talk')} you come back to.` : '');
     $('#who').textContent = `Signed in with Google as ${me.email}, here since ${day(me.since)}.`;
     $('#keys').replaceChildren(...me.keys.map(k => { const li = el('li'), b = el('button', '', 'Disconnect'); b.onclick = async () => { await post('/api/take', { id: k.id }).catch(x => say(x.message)); show() }; li.append(el('b', '', k.app), el('span', '', k.last === k.since ? `since ${day(k.since)}` : `since ${day(k.since)}, last here ${day(k.last)}`), b); return li }));
