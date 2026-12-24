@@ -13,7 +13,7 @@
 - On TikTok, not in the words of a post. That is why the address stands in the picture. The place for a link is the website in their profile, if their account has one.
 - On YouTube Shorts, not in the description and not in the comments. In the profile it does.
 - Under an ordinary YouTube video it works once the channel has the advanced features.
-- Everywhere else the link opens the cut: whoever follows it hears these seconds and can make their own. As long as it begins with github.com, the website is not up yet: then it leads to the code and plays nothing, so tell them that before they post it.
+- Everywhere else the link opens the cut: whoever follows it hears these seconds and can make their own.
 
 ## Posting for them
 
