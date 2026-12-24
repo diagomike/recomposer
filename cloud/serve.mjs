@@ -73,6 +73,7 @@ export async function website(env) {
         if (p === '/api/all') { if (!who) return go('/enter?to=/account'); const files = await all.files(who.id); return reply(200, zip(files.map(f => [f.name, Buffer.from(f.body)])), { 'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="Recomposer.zip"' }) }
         if (p === '/api/hello') return json({ app: 'recomposer', site: true }); if (p === '/api/changes') return reply(204, null);
         const ask = f => who ? all.in(who.id, f) : within(nobody(), f), q = Object.fromEntries([...u.searchParams].filter(([, v]) => v)); let m;
+        const typed = p.match(/^(\/\w[\w/-]*?)\/+$/); if (typed) return go(typed[1] + u.search);      // a page typed by hand often gets a slash at its end
         if (GET[p]) return json(await ask(() => GET[p](q))); if (m = p.match(/^\/api\/video\/([\w-]{11})$/)) return json(await ask(() => video(m[1], q.kind, q.length)));
         if (m = p.match(/^\/frames\/([\w+~/-]+)\.jpg$/)) { const at = await ask(() => { const [id, second] = pictured(m[1]); return id && [id, Math.max(1, Math.min(3, Math.round(second/((known(id)?.dur || 200)/4))))] }); return at ? reply(302, null, { Location: `https://i.ytimg.com/vi/${at[0]}/hq${at[1]}.jpg`, 'Cache-Control': 'private, max-age=3600' }) : reply(404, null) }
         if (open[p]) return open[p](req, u, who);
