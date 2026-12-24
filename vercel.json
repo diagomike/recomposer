@@ -4,6 +4,7 @@
   "installCommand": "",
   "buildCommand": "node make/build.mjs online",
   "outputDirectory": "build/site",
+  "regions": ["dub1"],
   "functions": {
     "api/index.mjs": { "includeFiles": "{package.json,cuts/**,edits/**,flow/**,library/**,player/**,sets/**,site/**,skills/**}", "maxDuration": 30 }
   },

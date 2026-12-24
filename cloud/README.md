@@ -19,12 +19,12 @@ About twenty minutes, once. You need a GitHub, a Vercel and a Google account.
 
 **1. The site.** On [vercel.com/new](https://vercel.com/new), import this repository and press Deploy. Change nothing: `vercel.json` says the rest. When it is done, the project page shows your address under Domains, like `https://recomposer.vercel.app`. The site plays already. Nobody can sign in yet.
 
-**2. The database.** In the project, open Storage, Create Database, choose Turso and its free plan, and connect it to the project. Leave the prefix empty. Vercel now knows `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. The tables are made when the first person comes in.
+**2. The database.** In the project, open Storage, Create Database, choose Turso and its free plan. The region is Ireland, because that is where `vercel.json` lets the site run. If you want another one, change it in both places, so that they stay beside each other. Connect it to the project for Production only, and leave the prefix empty. Vercel now knows `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. The tables are made when the first person comes in.
 
 **3. Signing in.** On [console.cloud.google.com](https://console.cloud.google.com), make a project, then open Google Auth Platform:
 
-- Branding: a name for the app and an email address people can write to.
-- Audience: External, then Publish app. The site only asks who somebody is, so Google has nothing to check first.
+- Branding: a name for the app and an email address people can write to. Home page: your address. Privacy policy: your address with `/privacy` behind it. Authorized domain: your address without `https://`. Leave out the logo, or Google wants to look at everything first.
+- Audience: External, then Publish app. Google opens that button once Branding is complete. The site only asks who somebody is, so there is nothing to check first.
 - Clients: Create client, Web application. Under Authorized redirect URIs add your address with `/enter/back` behind it, like `https://recomposer.vercel.app/enter/back`. Nothing else.
 
 Google shows a client ID and a client secret.
