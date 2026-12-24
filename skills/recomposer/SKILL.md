@@ -36,7 +36,7 @@ A talk is more than its three best lines. They want to go through everything tha
 3. Make one cut of each, with a title, its build-up and its hit. Where a long discussion turns three times, that is three. What comes back later is still one cut: take the best telling of it.
 4. Save them all, up to twenty at a time. What is saved from this talk already stays as it is. Add what is missing.
 
-Half an hour of preaching has eight to fifteen, an hour of conversation fifteen to thirty, three hours forty to seventy. Leave out only what is nothing by itself: greetings, adverts, housekeeping, the same thought said once more and weaker. Never leave a concept out because it is long, or quiet, or has no mark in the replay graph. The mark ^ shows where people go back to, no more than that, and it is coarse: in a two hour talk one point is more than a minute, so the line is often just after it.
+A sermon or a speech has about one for every minute, so twenty minutes give around twenty. A conversation takes longer for each: an hour has twenty to thirty, three hours fifty to eighty. Leave out only what is nothing by itself: greetings, adverts, housekeeping, the same thought said once more and weaker. Never leave a concept out because it is long, or quiet, or has no mark in the replay graph. The mark ^ shows where people go back to, no more than that, and it is coarse: in a two hour talk one point is more than a minute, so the line is often just after it.
 
 The title names what it is about in two to seven words, best their own: "The servant who buried it", not "On responsibility". It stands over the graph while somebody goes from one to the next, so no two in a talk have the same.
 
