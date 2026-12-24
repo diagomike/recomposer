@@ -29,13 +29,13 @@ About twenty minutes, once. You need a GitHub, a Vercel and a Google account.
 
 Google shows a client ID and a client secret.
 
-**4. The keys.** In Vercel, open Settings, Environment Variables and add these for Production. Then open Deployments and choose Redeploy on the last one.
+**4. The keys.** In Vercel, open Settings, Environment Variables and add these for Production. They count from the next deployment on. So push something, or open Deployments and choose Redeploy on the last one, where Vercel may ask for a code.
 
 | Name | What goes in |
 |---|---|
 | `GOOGLE_CLIENT_ID` | the client ID |
 | `GOOGLE_CLIENT_SECRET` | the client secret. Mark it as sensitive. It belongs nowhere else, least of all in this repository |
-| `RECOMPOSER_FLOW` | may stay out. See below |
+| `RECOMPOSER_FLOW` | may stay out. The email address of your own Google account, if Flow and Edits should open for you on the site too. See below |
 
 **5. Tell the app.** The app offers accounts once it knows where they are:
 
@@ -57,7 +57,7 @@ From now on every push puts the new version online.
 
 ## Flow and Edits on the site
 
-The app's own Flow and Edits run several YouTube players at once and draw over them. YouTube asks for one player, in view and uncovered, on a page for everybody. So the site plays with a page of its own, and these two open only for the accounts named in `RECOMPOSER_FLOW`: one or more email addresses, with commas between them. `all` opens them for everybody who is signed in. Whoever runs the site answers for that.
+The app's own Flow and Edits run several YouTube players at once and draw over them. YouTube asks for one player, in view and uncovered, on a page for everybody. So the site plays with a page of its own, and these two open only for the accounts named in `RECOMPOSER_FLOW`: one or more email addresses, with commas between them. `all` opens them for everybody who is signed in. Whoever runs the site answers for that. It has nothing to do with signing in: everybody does that the same way and finds their things in their own account.
 
 ## What is kept
 
