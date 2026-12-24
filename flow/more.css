@@ -18,3 +18,5 @@ body:not([data-mode=flow]) #lane { display: none }
 @media (max-width: 1240px) { #lane { left: 40px; margin: 0; bottom: 122px; width: 300px } #lane nav { justify-content: flex-start; padding-left: 34px } }
 @media (max-width: 900px) { #lane { left: 20px; bottom: 176px } } @media (max-width: 480px) { #lane { width: calc(100vw - 40px) } } @media (max-width: 700px) { [data-mode=flow] #hint { bottom: 268px } }
 @media (prefers-reduced-motion: reduce) { #still, #sheet { animation: none !important } }
+/* The wall can hold hundreds of cuts. Only those in view, and a little further, are drawn and get their pictures. */
+#wall .tile { content-visibility: auto }
