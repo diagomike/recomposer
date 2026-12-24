@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "The hits of the songs and talks you love, cut out and laid over each other. Claude finds them, you play them.",
   "author": { "name": "diagomike", "url": "https://github.com/diagomike" },
-  "homepage": "https://diagomike.github.io/recomposer/",
+  "homepage": "https://github.com/diagomike/recomposer",
   "repository": "https://github.com/diagomike/recomposer",
   "license": "MIT",
   "network": { "hosts": ["www.youtube.com", "i.ytimg.com", "lrclib.net"] },

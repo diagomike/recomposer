@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GET, page, pictured, POST, video } from '../lib/answers.mjs';
 import { kept, within } from '../lib/folder.mjs';
-import { APP } from '../lib/home.mjs';
+import { APP, online } from '../lib/home.mjs';
 import { Trouble } from '../lib/net.mjs';
 import { known, marked } from '../lib/store.mjs';
 import { zip } from '../lib/zip.mjs';
@@ -13,7 +13,7 @@ import { answers } from './mcp.mjs';
 import { people } from './people.mjs';
 import { nobody, rooms } from './room.mjs';
 
-const file = f => fs.readFileSync(path.join(APP, f), 'utf8'), HOMEPAGE = JSON.parse(file('package.json')).homepage.replace(/\/+$/, ''), esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), fill = (html, x) => html.replace(/\{\{(\w+)\}\}/g, (_, k) => esc(x[k]));
+const file = f => fs.readFileSync(path.join(APP, f), 'utf8'), esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), fill = (html, x) => html.replace(/\{\{(\w+)\}\}/g, (_, k) => esc(x[k]));
 const RULES = own => `default-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors ${own ? "'self'" : "'none'"}`;
 const reply = (status, body, headers = {}) => new Response(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', ...headers } });
 const json = (x, status = 200, headers) => reply(status, JSON.stringify(x ?? {}), { 'Content-Type': 'application/json; charset=utf-8', ...headers }), html = (t, { status = 200, own = false } = {}) => reply(status, t, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': RULES(own) }), go = (to, cookies = []) => { const r = reply(302, null, { Location: to }); for (const c of cookies) r.headers.append('Set-Cookie', c); return r };
@@ -77,7 +77,7 @@ export async function website(env) {
         if (GET[p]) return json(await ask(() => GET[p](q))); if (m = p.match(/^\/api\/video\/([\w-]{11})$/)) return json(await ask(() => video(m[1], q.kind, q.length)));
         if (m = p.match(/^\/frames\/([\w+~/-]+)\.jpg$/)) { const at = await ask(() => { const [id, second] = pictured(m[1]); return id && [id, Math.max(1, Math.min(3, Math.round(second/((known(id)?.dur || 200)/4))))] }); return at ? reply(302, null, { Location: `https://i.ytimg.com/vi/${at[0]}/hq${at[1]}.jpg`, 'Cache-Control': 'private, max-age=3600' }) : reply(404, null) }
         if (open[p]) return open[p](req, u, who);
-        if (p === '/' && (!who || u.searchParams.has('cut'))) return html(onSite(file('site/index.html'), who).replaceAll(HOMEPAGE, site)); if (p === '/') return open['/play'](req, u, who);
+        if (p === '/' && (!who || u.searchParams.has('cut'))) return html(online(onSite(file('site/index.html'), who), site)); if (p === '/') return open['/play'](req, u, who);
         if (p === '/account' || p === '/library' || p.startsWith('/video/')) { if (!who) return go(`/enter?to=${encodeURIComponent(p + u.search)}`); if (p === '/account') return html(file('site/account.html')) }
         if ((p === '/flow' || p === '/edits') && !wide(who)) return go(who ? '/' : `/enter?to=${encodeURIComponent(p + u.search)}`);
         const got = p === '/' ? null : page(p === '/flow' ? '/' : p); return got ? /html/.test(got[1]) ? html(onSite(String(got[0]), who, wide(who)), { own: true }) : reply(200, got[0], { 'Content-Type': `${got[1]}; charset=utf-8`, 'Cache-Control': 'public, max-age=300' }) : html(file('site/lost.html'), { status: 404 }) }; return await out();

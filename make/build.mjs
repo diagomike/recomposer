@@ -4,12 +4,13 @@
 // Vercel says in VERCEL_PROJECT_PRODUCTION_URL where the site stands. Then everything that is handed out there names that address and its accounts, whatever
 // package.json says.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { online } from '../lib/home.mjs';
 import { PROMPTS, TOOLS } from '../lib/tools.mjs';
 import { zip } from '../lib/zip.mjs';
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(APP, 'build'), site = path.join(OUT, 'site'), here = f => path.join(APP, f);
-const { homepage } = JSON.parse(fs.readFileSync(here('package.json'), 'utf8')), HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL, plain = t => t.replace(/\/+$/, '');
+const HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL, SITE = `https://${HOST}`;
 // A file as it is handed out
-const handed = f => { const b = fs.readFileSync(here(f)); if (!HOST || !/\.(md|txt|html|json)$/.test(f)) return b; const t = String(b).replaceAll(plain(homepage), `https://${HOST}`); return Buffer.from(f === 'package.json' ? JSON.stringify({ ...JSON.parse(t), accounts: `https://${HOST}` }, null, 2) : t) };
+const handed = f => { const b = fs.readFileSync(here(f)); if (!HOST) return b; if (/^(package|manifest)\.json$/.test(f)) return Buffer.from(JSON.stringify({ ...JSON.parse(b), homepage: `${SITE}/`, ...(f === 'package.json' ? { accounts: SITE } : {}) }, null, 2)); return /\.(md|txt|html)$/.test(f) ? Buffer.from(online(String(b), SITE)) : b };
 const all = dir => fs.readdirSync(here(dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? all(`${dir}/${e.name}`) : [`${dir}/${e.name}`]).sort();
 
 const manifest = JSON.parse(handed('manifest.json')); manifest.tools = TOOLS.map(t => ({ name: t.name, description: t.description })); manifest.prompts = PROMPTS.map(p => ({ name: p.name, description: p.description, arguments: p.arguments.map(a => a.name), text: p.text(Object.fromEntries(p.arguments.map(a => [a.name, '${arguments.' + a.name + '}']))) }));

@@ -4,11 +4,13 @@ Your favourite songs and talks, down to the seconds that hit.
 
 A line from a talk you love comes in over a song you love, and lands as the song opens up. Claude finds those seconds on YouTube. You put your headphones on.
 
+The website is not up yet, so your hits on a phone and the file for a normal chat have to wait. Everything else works from here.
+
 ## Get it
 
 Paste this into a new session in the Code tab of the Claude app for Mac or Windows:
 
-> Read https://diagomike.github.io/recomposer/agent.md and set up Recomposer for me. Then make my hits from the music and talks I love on YouTube.
+> Read https://raw.githubusercontent.com/diagomike/recomposer/main/site/agent.md and set up Recomposer for me. Then make my hits from the music and talks I love on YouTube.
 
 By hand, with Node 20 or newer:
 
