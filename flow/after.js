@@ -1,15 +1,19 @@
 /* What is new around the player. The player's own files stay exactly as they were.
-   Down is a different one, with what leads up to it. Sideways is the next hit: in the same talk or song, then in others that feel the same.
-   Every hit can be opened: the hit, what leads up to it, and the whole thing with its words. */
+   Down is a different talk or song. Sideways is the next thing in the same one, then in others that feel the same: hit after hit, or each with what
+   builds up to it, whichever you are in. Every hit can be opened: the hit, its build-up, and the whole thing with its words. */
 const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: 'down', slot: null };
 {
   const keyOf = x => x.take ? null : x.v?.key ?? x.on.song, srcOf = x => x.take ? x.take.id : x.v ? x.v.cuts.find(c => c.hit).src : songOf(x).src, song = x => !x.v && !x.take;
-  const own = { feed, near, arrive, ahead, show, next, mode, close, bar, go, credit }, HOME = location.pathname, SITE = !!document.documentElement.dataset.site;      // on the website this page has an address of its own
+  const own = { feed, near, arrive, ahead, show, next, mode, close, bar, go, credit, hit, build, name }, HOME = location.pathname, SITE = !!document.documentElement.dataset.site;      // on the website this page has an address of its own
   // The category you are in, what was open before it, and the feelings that lead back there.
   const asked = new URLSearchParams(location.search), lone = asked.get('feel') && [...asked].every(([k, v]) => k === 'feel' || k === 'at' || (k === 'kind' && v === 'all')), Cat = { on: lone ? asked.get('feel') : null, home: lone ? '?' : location.search || '?', feels: null };
 
+  // What hits you in a song is the cut, from its first second to its last. In a talk it is the line, and the song it lands in.
+  const cutOf = x => { const l = songOf(x).only[0]; return [0, l.b - l.a] };
+  hit = (x, y) => { const it = now(), k = id(it); own.hit(x, y); if (!song(it) || !S.hits.has(k)) return; const [from, to] = cutOf(it); S.hits.set(k, [from, to]); M.range(lineOf(it).len); post({ do: 'hit', what: k, from, to: +to.toFixed(2) }); bar() };
+
   // ---------- which one ----------
-  feed = () => { own.feed(); if (Cat.on) S.feed = S.feed.filter(x => !x.take); if (E.lanes) for (const x of S.feed) if (song(x)) x.feel = songOf(x).feels?.[0] ?? 'joy'; S.feels = [...new Set(S.feed.map(x => x.feel))]; if (!Cat.on) Cat.feels = S.feels; nav();
+  feed = () => { own.feed(); if (Cat.on) S.feed = S.feed.filter(x => !x.take); if (E.lanes) for (const x of S.feed) if (song(x)) x.feel = songOf(x).feels?.[0] ?? 'joy'; for (const x of S.feed) if (song(x) && S.hits.has(id(x))) S.hits.set(id(x), cutOf(x)); S.feels = [...new Set(S.feed.map(x => x.feel))]; if (!Cat.on) Cat.feels = S.feels; nav();
     if (E.at) { const i = S.feed.findIndex(x => keyOf(x) === E.at); if (i >= 0) S.i = i; delete E.at } };
   function nav() {
     const kept = $('#kept'), feels = (Cat.feels ?? []).map(f => { const b = el('button', '', f[0].toUpperCase() + f.slice(1)); if (!Cat.on) b.dataset.feel = f; b.onclick = () => go(f, false); b.onpointerenter = () => body.dataset.look = f; b.onpointerleave = () => delete body.dataset.look; return b });
@@ -23,8 +27,8 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
     const d = await fetch('/api/edits' + (name ? '?feel=' + encodeURIComponent(name) : Cat.home)).then(r => r.json()).catch(() => null); if (!d?.voices.length && !Object.values(d?.songs ?? {}).some(s => s.only?.length)) return hint('Nothing is in there yet.', 3000), false;
     leave(); Lane.slot = Lane.last = Lane.row = null; Lane.rows.clear(); Lane.items.clear(); variants.clear(); Object.assign(E, { songs: d.songs, voices: d.voices, lanes: d.lanes }); Object.assign(E.media, d.media); Cat.on = name; S.kept = false; S.i = 0; feed(); history.replaceState(null, '', HOME + (name ? '?feel=' + encodeURIComponent(name) : Cat.home === '?' ? '' : Cat.home)); return true }
   const into = async name => { if (!await enter(name)) return; if (S.mode !== 'flow') mode('flow', true); show(0) };
-  // With a part of the library open, down goes to the next talk or song, where you last were in it.
-  near = (i, d) => { if (!E.lanes || S.kept) return own.near(i, d); const n = S.feed.length, here = srcOf(S.feed[i]); let j = i; for (let k = 0; k < n; k++) { j = (j + d + n) % n; if (srcOf(S.feed[j]) !== here) break } const there = srcOf(S.feed[j]); if (there === here) return own.near(i, d); const last = Lane.last?.get(there); return last !== undefined && srcOf(S.feed[last]) === there ? last : S.feed.findIndex(x => srcOf(x) === there) };
+  // Down goes to the next talk or song. With a part of the library open that is where you last were in it, or where people go back to most.
+  near = (i, d) => { if (S.kept) return own.near(i, d); const n = S.feed.length, here = srcOf(S.feed[i]); let j = i; for (let k = 0; k < n; k++) { j = (j + d + n) % n; if (srcOf(S.feed[j]) !== here) break } const there = srcOf(S.feed[j]); if (there === here) return own.near(i, d); if (!E.lanes) return j; const last = Lane.last?.get(there), top = S.feed.findIndex(x => x.v?.top && srcOf(x) === there); return last !== undefined && srcOf(S.feed[last]) === there ? last : top >= 0 ? top : S.feed.findIndex(x => srcOf(x) === there) };
   const remember = () => (Lane.last ??= new Map()).set(srcOf(now()), S.i);
 
   // One row: every hit of the talk or song you are in, with its replay graph.
@@ -50,19 +54,24 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
   function giveBack(i) { const s = Lane.slot; if (!s || i === s.i) return i; Lane.slot = null; const x = S.feed[s.i]; S.feed[s.i] = s.was; if (S.hits.has(id(x))) { S.feed.splice(s.i + 1, 0, x); if (i > s.i) i++ } return i }
   show = (i, dir) => { leave(); i = giveBack(i); Lane.level = null; Lane.way = 'down'; own.show(i, dir) };
   function sideways(d, key) {
-    if (S.mode !== 'flow' || S.busy) return; const x = now(), found = key ? item(key) : beside(d), to = over(found); if (!to || found === x || keyOf(to) === keyOf(x)) return; S.busy = true; setTimeout(() => S.busy = false, 420); tell('side'); leave();
+    if (S.mode !== 'flow' || S.busy) return; const x = now(), found = key ? item(key) : beside(d), to = over(found); if (!to || found === x || keyOf(to) === keyOf(x)) return; const deep = level() === 'lead'; S.busy = true; setTimeout(() => S.busy = false, 420); tell('side'); leave();
     const j = S.feed.indexOf(found); if (E.lanes && j >= 0) { S.i = j; S.feed[j] = to } else { const i = S.i; Lane.slot ??= { i, was: x }; S.feed[i] = to }
-    S.kept = false; Lane.way = 'side'; Lane.level = song(to) ? null : 'hit'; S.since = performance.now(); S.rounds = 0; body.dataset.phase = 'before'; const s = $('#still'); still(face(to)); s.animate([{ translate: `${d < 0 ? -100 : 100}% 0`, opacity: 1 }, { translate: '0 0', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-    const l = plain(to); M.play(l, ...span(l), 360); arrive(to) }
+    S.kept = false; Lane.way = 'side'; Lane.level = deep ? 'lead' : song(to) ? null : 'hit'; S.since = performance.now(); S.rounds = 0; body.dataset.phase = 'before'; const s = $('#still'); still(face(to)); s.animate([{ translate: `${d < 0 ? -100 : 100}% 0`, opacity: 1 }, { translate: '0 0', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    const l = lineAt(to); M.play(l, ...span(l), 360); arrive(to) }
+
+  // On the wall the cuts of one talk go by what they are about. By the name of the speaker they would all be called the same.
+  let many = new Map(); build = () => { many = new Map(); for (const x of S.feed) if (x.v) many.set(srcOf(x), (many.get(srcOf(x)) ?? 0) + 1); own.build() };
+  name = x => { if (!x.v?.title || !(many.get(srcOf(x)) > 1)) return own.name(x); const t = el('span', '', x.v.title); t.append(el('small', '', x.v.who)); return t };
 
   // ---------- closer and further away ----------
   const plain = x => { if (Lane.built === x.line) delete x.line; return lineOf(x) }, level = () => Lane.level ?? (song(now()) || S.hits.has(id(now())) ? 'hit' : 'lead');
   const span = l => song(l.item) || Lane.level === 'lead' ? [0, l.len] : Lane.level === 'hit' ? tight(l) : rangeOf(l.item);
   // What builds up to a song's landing is the song itself, some seconds earlier.
-  function buildUp(x) { const s = songOf(x), land = s.only[0], back = Math.min(14, land.a), p = { kind: 'song', src: s.src, a: land.a - back, at: 0, to: land.b - land.a + back, tail: 1.8, fade: 1.6 }; return x.line = Lane.built = { on: x.on, item: x, song: s, mix: S.mix, spans: [p], shot: () => p, gain: () => set(s.src, -15), len: p.to, land: back, hit: back } }
+  function buildUp(x) { const s = songOf(x), land = s.only[0], back = Math.min(14, land.a), p = { kind: 'song', src: s.src, a: land.a - back, at: 0, to: land.b - land.a + back, tail: .7, fade: .5 }; return { on: x.on, item: x, song: s, mix: S.mix, spans: [p], shot: () => p, gain: () => set(s.src, -15)*M.ebb(), len: p.to, land: back, hit: back } }
+  const lineAt = x => Lane.level === 'lead' && song(x) ? x.line = Lane.built = buildUp(x) : plain(x);
   function zoom(to) {
     const x = now(); if (S.mode !== 'flow') return; tell('level'); if (to === 'whole') { const c = x.v?.cuts.find(c => c.hit); return c ? whole(c.src, c.a - 6) : whole(songOf(x).src, landOf(x).a) }
-    Lane.level = to; const l = to === 'lead' && song(x) ? buildUp(x) : plain(x), [a, b] = span(l); body.dataset.phase = 'before'; still(face(x)); M.play(l, a, b, 0); bar(); draw() }
+    Lane.level = to; const l = lineAt(x), [a, b] = span(l); body.dataset.phase = 'before'; still(face(x)); M.play(l, a, b, 0); bar(); draw() }
   next = last => S.mode === 'flow' && !S.kept && Lane.level && last.line.item === now() ? [last.line, ...span(last.line)] : own.next(last);
 
   // A few seconds back or on. Inside one piece the video simply jumps.
@@ -79,19 +88,24 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
 
   // ---------- what is made ready ----------
   // Sideways: the hits on both sides. Down: as before, and the next hit after everything else.
-  ahead = all => { if (S.mode !== 'flow') return; const x = now(), line = [lineOf(x), rangeOf(x)[0], all ? 9 : 0], hit = (y, n) => { if (!y || y === x) return []; const l = lineOf(y); return [[l, song(y) ? 0 : tight(l)[0], n]] }, a = near(S.i, 1), open = (i, n) => [lineOf(S.feed[i]), rangeOf(S.feed[i])[0], n], quick = Deck.pace() > 0;
-    M.prime(Lane.way === 'side' ? [line, ...hit(over(beside(1)), 3), ...(song(x) ? [] : [[lineOf(x), 0, 2]]), ...hit(over(beside(-1)), 2), ...hit(over(beside(2)), 2), open(a, 2)] : [line, open(a, 2), ...(quick ? [open(near(a, 1), 2), open(near(S.i, -1), 2)] : []), open(a, 9), ...(quick ? hit(over(beside(1)), 2) : [])]) };
+  ahead = all => { if (S.mode !== 'flow') return; const x = now(), deep = Lane.level === 'lead', line = [lineOf(x), rangeOf(x)[0], all ? 9 : 0], hit = (y, n) => { if (!y || y === x) return []; const l = deep && song(y) ? buildUp(y) : lineOf(y); return [[l, deep || song(y) ? 0 : tight(l)[0], n]] }, a = near(S.i, 1), open = (i, n) => [lineOf(S.feed[i]), rangeOf(S.feed[i])[0], n], quick = Deck.pace() > 0;
+    M.prime(Lane.way === 'side' ? [line, ...hit(over(beside(1)), 3), ...(song(x) || deep ? [] : [[lineOf(x), 0, 2]]), ...hit(over(beside(-1)), 2), ...hit(over(beside(2)), 2), open(a, 2)] : [line, open(a, 2), ...(quick ? [open(near(a, 1), 2), open(near(S.i, -1), 2)] : []), open(a, 9), ...(quick ? hit(over(beside(1)), 2) : [])]) };
 
   // ---------- on screen ----------
-  const lane = el('div'); lane.id = 'lane'; lane.innerHTML = '<div><button aria-label="The hit before this one">‹</button><button id="graph" aria-label="All hits in here"></button><button aria-label="The next hit">›</button></div><nav aria-label="How much of it"><button data-level="hit">Hit</button><button data-level="lead">Lead-up</button><button data-level="whole">Whole talk</button></nav>'; $('#ui').append(lane);
+  const lane = el('div'); lane.id = 'lane'; lane.innerHTML = '<p></p><div><button aria-label="The one before this one">‹</button><button id="graph" aria-label="Everything that is cut from it"></button><button aria-label="The next one">›</button></div><nav aria-label="How much of it"><button data-level="hit">Hit</button><button data-level="lead">Build-up</button><button data-level="whole">Whole talk</button></nav>'; $('#ui').append(lane);
   const [before, graph, after] = lane.querySelectorAll('div > button'), quiet = f => e => { e.currentTarget.blur(); f(e) }; before.onclick = quiet(() => sideways(-1)); after.onclick = quiet(() => sideways(1)); for (const b of lane.querySelectorAll('nav button')) b.onclick = quiet(() => zoom(b.dataset.level));
-  graph.onclick = quiet(e => { const r = Lane.row, t = (e.clientX - graph.getBoundingClientRect().x)/graph.offsetWidth*r.dur; const p = r.parts.reduce((m, p) => Math.abs(p.a - t) < Math.abs(m.a - t) ? p : m); if (p.key !== r.of) sideways(p.a < r.parts.find(p => p.key === r.of).a ? -1 : 1, p.key) });
+  // What each of them is about stands over the graph: the one that plays, or the one you point at.
+  const under = e => { const r = Lane.row, t = (e.clientX - graph.getBoundingClientRect().x)/graph.offsetWidth*r.dur; return r.parts.reduce((m, p) => Math.abs(p.a - t) < Math.abs(m.a - t) ? p : m) }, line = lane.querySelector('p'), about = p => { const x = now(), y = p ?? x?.v; line.textContent = !song(x) && y?.title || ''; line.classList.toggle('other', !!p && p.key !== keyOf(x)); for (const r of graph.querySelectorAll('[data-key]')) r.classList.toggle('over', !!p && r.dataset.key === p.key) };
+  graph.onpointermove = e => e.pointerType === 'mouse' && Lane.row && about(under(e)); graph.onpointerleave = () => about();
+  for (const [b, d] of [[before, -1], [after, 1]]) { b.onpointerenter = e => { const y = e.pointerType === 'mouse' && beside(d); if (y) about({ key: keyOf(y), title: y.v?.title }) }; b.onpointerleave = () => about() }
+  graph.onclick = quiet(e => { const r = Lane.row, p = under(e); if (p.key !== r.of) sideways(p.a < r.parts.find(p => p.key === r.of).a ? -1 : 1, p.key) });
   function draw() {
-    const r = Lane.row, x = now(), now_ = level(); lane.hidden = !r; if (!r) return; for (const b of lane.querySelectorAll('nav button')) b.classList.toggle('on', b.dataset.level === now_); const [, lead, all] = lane.querySelectorAll('nav button'); lead.textContent = song(x) ? 'Build-up' : 'Lead-up'; all.textContent = song(x) ? 'Whole song' : 'Whole talk';
+    const r = Lane.row, x = now(), now_ = level(); lane.hidden = !r; if (!r) return; for (const b of lane.querySelectorAll('nav button')) b.classList.toggle('on', b.dataset.level === now_); lane.querySelector('[data-level=whole]').textContent = song(x) ? 'Whole song' : 'Whole talk';
     const alone = r.parts.length < 2 && !r.next; before.style.visibility = after.style.visibility = alone ? 'hidden' : ''; const hill = window.hill(r.curve), at = p => [p.a/r.dur*100, Math.max(1.3, (p.b - p.a)/r.dur*100)], struck = p => [...S.hits.keys()].some(k => k.startsWith(p.key + ' > ') || k.startsWith(` > ${p.key} `));
-    graph.innerHTML = `<svg viewBox="0 0 100 34" preserveAspectRatio="none"><clipPath id="hill"><path d="${hill}"/></clipPath><path d="${hill}" class="hill"/><g clip-path="url(#hill)">${r.parts.map(p => { const [a, n] = at(p); return `<rect x="${a.toFixed(2)}" width="${n.toFixed(2)}" height="30" class="${struck(p) ? 'struck' : 'lit'}"/>` }).join('')}</g>${r.parts.filter(p => p.key === r.of).map(p => { const [a, n] = at(p); return `<rect x="${a.toFixed(2)}" width="${n.toFixed(2)}" y="31.6" height="2.4" class="here"/>` })}</svg>` }
-  arrive = async x => { own.arrive(x); if (x.v?.need) titles(4600 + 60*x.v.need.length); remember(); if (Lane.row && !Lane.row.parts.some(p => p.key === Lane.row.of)) Lane.row = null; const r = await row(x); if (now() !== x) return; Lane.row = r; draw(); if (r && (r.parts.length > 1) && S.told.has('scroll') && !S.told.has('side')) setTimeout(() => now() === x && S.mode === 'flow' && !S.told.has('side') && hint(`Hold Shift and scroll for the next hit ${song(x) ? 'of this song' : 'from ' + (r.who || 'here')}.`, 6000), 9000) };
-  bar = () => { own.bar(); if (Lane.row) draw() };
+    graph.innerHTML = `<svg viewBox="0 0 100 34" preserveAspectRatio="none"><clipPath id="hill"><path d="${hill}"/></clipPath><path d="${hill}" class="hill"/><g clip-path="url(#hill)">${r.parts.map(p => { const [a, n] = at(p); return `<rect x="${a.toFixed(2)}" width="${n.toFixed(2)}" height="30" class="${struck(p) ? 'struck' : 'lit'}" data-key="${p.key}"/>` }).join('')}</g>${r.parts.filter(p => p.key === r.of).map(p => { const [a, n] = at(p); return `<rect x="${a.toFixed(2)}" width="${n.toFixed(2)}" y="31.6" height="2.4" class="here"/>` })}</svg>`; about() }
+  arrive = async x => { own.arrive(x); about(); if (x.v?.need) titles(4600 + 60*x.v.need.length); remember(); if (Lane.row && !Lane.row.parts.some(p => p.key === Lane.row.of)) Lane.row = null; const r = await row(x); if (now() !== x) return; Lane.row = r; draw(); if (r && (r.parts.length > 1) && S.told.has('scroll') && !S.told.has('side')) setTimeout(() => now() === x && S.mode === 'flow' && !S.told.has('side') && hint(`Hold Shift and scroll for the next hit ${song(x) ? 'of this song' : 'from ' + (r.who || 'here')}.`, 6000), 9000) };
+  // In the build-up of a song the cut itself begins later in the line.
+  bar = () => { own.bar(); const l = lineOf(now()), b = $('#bar b'); if (Lane.built && l === Lane.built && !b.hidden) { b.style.left = l.land/l.len*100 + '%'; b.style.width = (1 - l.land/l.len)*100 + '%' } if (Lane.row) draw() };
 
   // ---------- categories ----------
   // Beside the feelings: every category there is. Its name plays it, the mark at its end puts the cut you are in into it. Type a new one and it is there.
@@ -136,7 +150,7 @@ const Lane = { rows: new Map(), items: new Map(), row: null, level: null, way: '
   mode = (m, silent) => { if (m === 'library') return room('/library'); if (m !== S.mode) Lane.slot = null; Lane.level = null; own.mode(m, silent) };
 
   // ---------- keys ----------
-  const KEYS = [['Next, back', 'Scroll, ↓ ↑'], ['Next hit in here', 'Shift and scroll, Shift → ←'], ['Hit, lead-up, whole', '1 2 3'], ['This hits', 'Click, Enter'], ['Another song under it', '→ ←'], ['Back or on 5 seconds', 'J L'], ['Pause', 'Space'], ['Land earlier, later', ', .'], ['Words, music', '[ ]'], ['Wall', 'W'], ['Categories', 'T'], ['Ask Claude to change it', 'C'], ['Share this one', 'S'], ['Make an edit of it', 'E'], ['Library, search', '/'], ['Full screen', 'F'], ['One step out', 'Esc']];
+  const KEYS = [['Next, back', 'Scroll, ↓ ↑'], ['Next one in here', 'Shift and scroll, Shift → ←'], ['Hit, build-up, whole', '1 2 3'], ['This hits', 'Click, Enter'], ['Another song under it', '→ ←'], ['Back or on 5 seconds', 'J L'], ['Pause', 'Space'], ['Land earlier, later', ', .'], ['Words, music', '[ ]'], ['Wall', 'W'], ['Categories', 'T'], ['Ask Claude to change it', 'C'], ['Share this one', 'S'], ['Make an edit of it', 'E'], ['Library, search', '/'], ['Full screen', 'F'], ['One step out', 'Esc']];
   const help = el('div'); help.id = 'help'; help.hidden = true; help.append(...KEYS.map(([what, key]) => { const p = el('p', '', what); p.append(el('kbd', '', key)); return p })); help.onclick = () => help.hidden = true; body.append(help);
   addEventListener('keydown', e => {
     if (sheet.open) return typing(e); if (e.ctrlKey || e.metaKey || e.altKey || !$('#door').matches('.gone') || !$('#whole').hidden) return; const k = e.key, take = f => { e.preventDefault(); e.stopImmediatePropagation(); f() };

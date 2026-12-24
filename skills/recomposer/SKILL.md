@@ -9,15 +9,11 @@ A line from a talk comes in over a song they love and lands as the song opens up
 
 ## What a hit is
 
-One line that is felt before it is understood: a confession, a loss, a dare, a picture you can see, something said that nobody says out loud. Three to ten seconds, in the person's own voice. Taken out of its place, it still does something.
+The moment it lands. A line that is felt before it is understood: a confession, a loss, a dare, a picture you can see, something said that nobody says out loud. Or the sentence a whole thought was heading for. In the person's own voice, and taken out of its place it still does something. Mostly 3 to 15 seconds, and up to a minute when it takes that long to say.
 
-Not a hit: advice, definitions, numbers, explanations, lists, somebody else's quote read out, an introduction, an advert. If it would fit on a slide, leave it.
+Not a hit: an introduction, an advert, somebody else's quote read out, the explaining that comes after the good sentence.
 
-**What leads up to it** is the little that makes it land: where they were, what was at stake, the question just before. 5 to 25 seconds, in one to three pieces. Begin where a sentence begins. End the hit on its strongest word, before the speaker starts to explain it. Pieces may come from other places in the same talk, but never so that somebody seems to say what they did not mean.
-
-**Read all of a talk before you choose.** The mark ^ shows where people go back to, and it is coarse: in a two hour talk one point is more than a minute, so the line is often just after it. Some marks are only a chapter beginning or an advert, and some of the best lines have no mark. Read what comes after a line too. If the speaker takes it back, leave it.
-
-Three to eight from an hour. More only while they are as strong as the others.
+**What builds up to it** is what makes it land: where they were, what was at stake, the question, the story, the steps of the thought. It takes as long as it takes: 5 to 25 seconds before a single line, one to four minutes before the point of a discussion. Begin where a sentence begins, and where somebody who never saw the talk can come in. End the hit on its strongest word, before the speaker starts to explain it. A detour is left out, so the build-up can be several pieces. They may come from other places in the same talk, but never so that somebody seems to say what they did not mean. Read what comes after a line too. If the speaker takes it back, leave it.
 
 Say with it what somebody has to know first, if anything (`need`: "Gianna was his daughter. She was 13."). It stands under the name while the cut begins, so keep it to one short sentence. Say what it is good for too (`tags`: grief, before a game, cannot sleep). Each of these is a category in the app that can be played by itself.
 
@@ -31,12 +27,25 @@ Say with it what somebody has to know first, if anything (`need`: "Gianna was hi
 - beyond: faith, awe, the big questions
 - joy: dance, play, laugh
 
+## A talk and its concepts
+
+A talk is more than its three best lines. They want to go through everything that is discussed in it, sideways, one concept after the other: from hit to hit, or each with its build-up. So:
+
+1. Read all of it, to the last word, before you choose anything.
+2. Note every concept in the order they come: each thought, story or argument that stands by itself. A question opens one, a new example does, "the second thing is", a change of subject.
+3. Make one cut of each, with a title, its build-up and its hit. Where a long discussion turns three times, that is three. What comes back later is still one cut: take the best telling of it.
+4. Save them all, up to twenty at a time. What is saved from this talk already stays as it is. Add what is missing.
+
+Half an hour of preaching has eight to fifteen, an hour of conversation fifteen to thirty, three hours forty to seventy. Leave out only what is nothing by itself: greetings, adverts, housekeeping, the same thought said once more and weaker. Never leave a concept out because it is long, or quiet, or has no mark in the replay graph. The mark ^ shows where people go back to, no more than that, and it is coarse: in a two hour talk one point is more than a minute, so the line is often just after it.
+
+The title names what it is about in two to seven words, best their own: "The servant who buried it", not "On responsibility". It stands over the graph while somebody goes from one to the next, so no two in a talk have the same.
+
 ## The order of work
 
 1. `library`. It shows what is there, what hit them, and what they asked for, here or on their phone. Do that first. What hit them says more about them than anything else.
 2. `history`, and if it is empty, look at what they love on YouTube (below).
 3. `save_songs` with everything they love, the most loved first, then `open` at once. They can listen while you go on, and new hits show up by themselves.
-4. The talks they loved: `look`, `read` to the end, `save_hits`.
+4. The talks they come back to, one after the other: `look`, `read` to the end, then `save_hits` with every concept in it.
 5. Something new, near what they love: another talk with somebody they liked, the same feeling from another country, the most watched of its kind. Save it with the set "To explore", so that it stays apart from their own.
 6. Say in a sentence or two how much there is and what to play first. No list, no summary of the talks.
 
@@ -64,7 +73,7 @@ Every cut has one of the seven feelings, because that decides which songs go und
 
 ## When it is how somebody thinks
 
-Some people are moved by a good step in an argument. Then the hit is the turn: the question that has no answer, the example that breaks the claim, the word that is taken apart. What leads up to it is the whole step, so it may run 10 to 35 seconds: the claim, what is assumed for a moment, then the turn. Somebody who never saw the talk has to be able to follow it.
+Some people are moved by a good step in an argument. Then the hit is the turn: the question that has no answer, the example that breaks the claim, the word that is taken apart. What builds up to it is the whole step, however long it is: the claim, what is assumed for a moment, then the turn. Somebody who never saw the talk has to be able to follow it.
 
 - Keep the small words that make it honest: suppose, if, "that is not to say". Without them somebody seems to claim what they only tried out.
 - What the other one said before goes into the first piece, in their own voice, or into `need`, in one fair sentence.
@@ -89,7 +98,7 @@ They can have more of it: "Find me something calm from the Audio Library", or "I
 - **"It begins too late", "Make it shorter"**, about a hit: `read` around its second, then `save_hits` with its `key` and all of its pieces. Change only what they asked for.
 - **"Find more like this"**: what is it about this one? The person, the kind of moment, the turn it takes. Find that again, in the same talk first.
 - **"Something for when I cannot sleep"**: search the library first, add what is missing, give the set a name, `open` it.
-- **"What hits in this one?"**: `look`, `read` to the end, `save_hits`, `open` with its link.
+- **"What hits in this one?", "Cut every concept in here"**: `look`, `read` to the end, `save_hits` with all of its concepts, `open` with its link.
 - **"It lands too late"**, about a song: `save_songs` again with its key and the second they name. In the app they can also press , and . while it plays.
 - **A link with `?cut=` in it**: somebody sent them a cut. It names the video and the seconds, so `save_hits` takes it without `pieces`. `look` tells you who is speaking and what about. Then `open` it.
 - **"Post this one"**: read `guide`, part sharing, first. `share` gives you the words that name everybody, the link and the video.

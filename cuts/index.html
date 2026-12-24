@@ -20,12 +20,13 @@
   <p id="hint" class="late" role="status">It is taking a while. <a href="">Load it again</a></p>
   <section id="credit"><button id="who"></button><p id="know"></p>
     <p id="music"><button id="song"></button><button id="prev-song" aria-label="Another song after the same words">‹</button><button id="next-song" aria-label="Another song after the same words">›</button></p></section>
-  <section id="lane"><div><button id="before" aria-label="The hit before this one">‹</button><button id="graph" aria-label="All hits in here"></button><button id="after" aria-label="The next hit">›</button></div>
-    <nav aria-label="How much of it"><button data-level="hit">Hit</button><button data-level="lead">Lead-up</button><button data-level="whole">Whole talk</button></nav></section>
+  <section id="lane"><p id="about"></p><div><button id="before" aria-label="The one before this one">‹</button><button id="graph" aria-label="Everything that is cut from it"></button><button id="after" aria-label="The next one">›</button></div>
+    <nav aria-label="How much of it"><button data-level="hit">Hit</button><button data-level="lead">Build-up</button><button data-level="whole">Whole talk</button></nav></section>
   <section id="acts"><button id="down">Next one</button><button id="hit" aria-pressed="false">This hits</button></section>
 </main>
 <dialog id="sheet" aria-label="Categories"><input placeholder="Find or make a category" aria-label="Find or make a category" autocomplete="off" spellcheck="false" maxlength="40"><ul></ul><button class="change">Ask Claude to change it</button><button class="send">Share this one</button></dialog>
 <div id="help" hidden></div>
+<script src="/library/again.js"></script>
 <script src="/score.js"></script>
 <script src="/library/hill.js"></script>
 <script src="/cuts/cuts.js"></script>

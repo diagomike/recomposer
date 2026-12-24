@@ -6,6 +6,8 @@ A line from a talk comes in over a song they love and lands as the song opens up
 
 {{What a hit is}}
 
+{{A talk and its concepts}}
+
 ## Getting at a video from here
 
 No tool in here looks into YouTube. There are three ways, the best one first.
@@ -52,7 +54,7 @@ Never type a password, never like, subscribe, comment or change anything on YouT
 1. `library`: what is there, what hit them, and what they asked for. What hit them says more about them than anything else.
 2. `history`. If it is empty and you can use their browser, `guide` with the part `history` says how to read it.
 3. `save_songs` with everything they love, the most loved first.
-4. The talks they come back to: read to the end, then `save_hits`.
+4. The talks they come back to, one after the other: read to the end, then `save_hits` with every concept in it.
 5. `open` gives you the address where it plays, or where one group of it plays. Give them that link, and say in a sentence or two what to play first. No list, no summary of the talks.
 
 Did they ask for something? `library` lists it with an id and the cut it is about. Do it, then `done` with the id, one short line about what you did ("It starts two seconds earlier now.") and the keys: they read it where they asked, and play it from there. To change a hit, save it again with its `key` and all of its pieces, and change only what they asked for. If it takes the words of a talk and you cannot see them from here, leave it open: Claude on their computer finds it too. Say that to them.

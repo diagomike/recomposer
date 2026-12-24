@@ -35,7 +35,7 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 | ↓ ↑ | a different one, and back |
 | Shift + → ← | the next hit in the same song or talk, and back |
 | → ← | another song under the same words |
-| 1 2 3 | the hit, what leads up to it, the whole thing |
+| 1 2 3 | the hit, its build-up, the whole thing |
 | J L | back five seconds, on five seconds |
 | Enter, or click the picture | this hits |
 | , . | the song lands a little earlier, a little later |
@@ -49,7 +49,7 @@ Beside the feelings stand three dots: your own categories. Type a name, like #jo
 
 **Share this one**, under the same three dots, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
 
-In the library you search, choose a group and play only that. Open a talk to read its words, drag over what hits you, then over what leads up to it, and keep it. "Ask Claude" hands your wish to Claude.
+In the library you search, choose a group and play only that. Open a talk to read its words, drag over what hits you, then over what builds up to it, and keep it. "Ask Claude" hands your wish to Claude.
 
 ## On your phone
 

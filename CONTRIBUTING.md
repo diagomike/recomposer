@@ -9,7 +9,7 @@ The best thing you can bring is a set: the hits of a show, a speaker, an artist 
 3. Copy the file into `sets/` here and run `node recomposer.mjs check sets/late-night-radio.txt`.
 4. Open a pull request. Say in a sentence who it is for.
 
-What makes a hit good is written down in [skills/recomposer/SKILL.md](skills/recomposer/SKILL.md). In short: one line that is felt, three to ten seconds, with just enough before it to make it land. No advice, no explanations.
+What makes a hit good is written down in [skills/recomposer/SKILL.md](skills/recomposer/SKILL.md). In short: the words where a thought lands, best under fifteen seconds, with as much before them as it takes to get there. A talk gives one cut for every concept in it.
 
 A set holds links, seconds, names and titles. Leave out lyrics, transcripts, pictures and anything about other people's private lives. Titles stay under eight words.
 

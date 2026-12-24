@@ -44,12 +44,12 @@ on nights 2
 | `title` | Two to seven words |
 | `tags` | Other categories it belongs in: `reasoning, before a game`. In the app they stand as #reasoning and #before a game, and each one can be played by itself |
 | `need` | What somebody has to know to feel it, in one short sentence |
-| `.` video from-to | A piece that leads up to it |
-| `*` video from-to | The line that hits. There is exactly one, under 24 seconds. |
+| `.` video from-to | A piece that builds up to it |
+| `*` video from-to | The words where it lands. There is exactly one, under a minute, best under 15 seconds. |
 | `on` name number | The song it plays over, and which of its landings. Leave it out and Recomposer picks some that feel the same. |
 | `see`, `show`, `crop` | Finer things about the picture. Few sets need them. |
 
-Pieces play in the order they are written. All together they stay under 170 seconds.
+Pieces play in the order they are written. All together they stay under six minutes.
 
 ## An edit
 

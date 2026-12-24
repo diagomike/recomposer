@@ -34,7 +34,7 @@ video bbbbbbbbbbb 200 - A Composer | First Light
 level aaaaaaaaaaa -14
 level bbbbbbbbbbb -14
 `);
-const { serve } = await import('../lib/web.mjs'), { cutLink, readCut } = await import('../lib/set.mjs'), { shared, SITE } = await import('../lib/share.mjs'), { keepHit, keepSong } = await import('../lib/keep.mjs'), { videoId } = await import('../lib/youtube.mjs'), { sets } = await import('../lib/store.mjs');
+const { serve } = await import('../lib/web.mjs'), { cutLink, readCut } = await import('../lib/set.mjs'), { shared, SITE } = await import('../lib/share.mjs'), { keepHit, keepSong } = await import('../lib/keep.mjs'), { videoId } = await import('../lib/youtube.mjs'), { change, mark, sets, standing } = await import('../lib/store.mjs');
 const server = await serve([0]), port = server.address().port, at = `http://127.0.0.1:${port}`; after(() => { server.closeAllConnections(); server.close(); fs.rmSync(HOME, { recursive: true, force: true }) });
 const browser = (...files) => { const w = { matchMedia: () => ({ matches: true }), Uint8Array, Math }; w.window = w; vm.createContext(w); for (const f of files) vm.runInContext(fs.readFileSync(new URL('../library/' + f, import.meta.url), 'utf8'), w); return w };
 
@@ -54,6 +54,15 @@ test('a shared cut can be saved as it is, without its words', async () => { cons
 test('the library reads the same link', async () => { const { GET } = await import('../lib/answers.mjs'), link = cutLink('', 'ccccccccccc', [{ a: 100, b: 103 }, { a: 110, b: 111.4, hit: true }], { src: 'aaaaaaaaaaa', a: 30 }), got = GET['/api/cut'](Object.fromEntries(new URLSearchParams(link))); assert.deepEqual(got.pieces.map(p => [p.a, p.b, p.hit]), [[100, 103, false], [110, 111.4, true]]); assert.deepEqual(GET['/api/cut']({ cut: '<b>' }), {}) });
 test('places where a song plays alone stay apart from the ones it lands on', async () => {
   const k = await keepSong({ src: 'aaaaaaaaaaa', key: 'tune', bed: null, lands: [{ a: 30, b: 60 }], only: [{ a: 120, b: 150 }] }); assert.deepEqual([k.lands.map(l => l.a), k.only.map(l => l.a)], [[30], [120]]); await keepSong({ src: 'aaaaaaaaaaa', key: 'tune', bed: null, lands: [{ a: 31, b: 60 }] }); const s = sets()[0].songs.tune; assert.deepEqual([s.lands.map(l => l.a), s.only.map(l => l.a)], [[31], [120]]); assert.match((await shared('tune~2')).text, /2:00/) });
+test('the places somebody chose in a song stay theirs', async () => {
+  const save = x => keepSong({ src: 'aaaaaaaaaaa', key: 'tune', bed: null, ...x }), song = () => sets()[0].songs.tune, hits = () => [...standing().hits.keys()].filter(k => k.includes('tune')).sort(), on = () => sets()[0].voices.find(v => v.key === 'waited').on.map(o => `${o.song} ${o.land + 1}`);
+  await save({ lands: [{ a: 31, b: 60 }, { a: 111.99, b: 117.2 }, { a: 140, b: 170 }], only: [] }); assert.deepEqual(song().lands.map(l => [l.a, l.b]), [[31, 60], [111.99, 117.2], [140, 170]], 'to the hundredth, and a short one stays short'); await assert.rejects(save({ lands: [{ a: 31, b: 34 }] }), /at least 4 seconds/);
+  await save({ feels: ['calm'] }); assert.deepEqual(song().lands.map(l => l.a), [31, 111.99, 140], 'saving something else about it leaves them alone');
+  change(set => { set.voices.find(v => v.key === 'waited').on = [{ song: 'tune', land: 2 }, { song: 'tune', land: 1 }] }); mark({ do: 'hit', what: ' > tune~3 1', from: 0, to: 12 }); mark({ do: 'hit', what: 'waited > tune 3', from: 2, to: 30 }); mark({ do: 'hit', what: ' > tune~2 1', from: 1, to: 5 }); mark({ do: 'tag', what: 'tune~3', tag: 'rain' });
+  // The page says which one was which. One from before the others is new, and the second is gone
+  await save({ lands: [{ a: 31, b: 60, was: 0 }, { a: 140.4, b: 170, was: 2 }, { a: 5, b: 20, was: null }], only: [] }); assert.deepEqual(on(), ['tune 2', 'tune 1']); assert.deepEqual(hits(), [' > tune~2 1', 'waited > tune 2']); assert.equal(standing().hits.get(' > tune~2 1').to, 12); assert.equal(standing().tags.get('tune~2').get('rain'), true); assert.equal(standing().tags.get('tune~3').get('rain'), false);
+  // Claude gives only seconds. The nearest one is meant
+  await save({ lands: [{ a: 141, b: 171 }] }); assert.deepEqual(on(), ['tune 1']); assert.deepEqual(hits(), [' > tune~1 1', 'waited > tune 1']); await save({ lands: [{ a: 30, b: 60 }] }) });
 
 test('only a video goes into the folder for videos', async () => {
   const film = Buffer.concat([Buffer.from([0, 0, 0, 16]), Buffer.from('ftypisom'), Buffer.alloc(2000)]), send = (q, body, headers = {}) => fetch(at + '/api/film' + q, { method: 'POST', headers: { 'Content-Type': 'video/mp4', ...headers }, body }), r = await (await send('?of=waited&shape=phone', film)).json(); assert.equal(r.name, 'nobody-came-back-phone.mp4'); assert.equal(path.dirname(r.file), path.join(HOME, 'share')); assert.equal(fs.statSync(r.file).size, film.length);

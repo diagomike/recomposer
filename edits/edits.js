@@ -7,7 +7,7 @@ const body = document.body, phone = $('#phone'), text = $('#line span'), inFlow 
 const S = { edits: [], songs: {}, media: {}, i: 0, pick: {}, at: 0 }; let M;
 // On the website the file cannot be made: it takes films that lie on the computer.
 const SITE = !!document.documentElement.dataset.site; $('#make').hidden = SITE;
-const now = () => S.edits[S.i], onOf = e => e.on[S.pick[e.key] ?? 0] ?? e.on[0], songOf = e => S.songs[onOf(e)?.song], clock = t => `${Math.floor(Math.max(0, t)/60)}:${(Math.max(0, t) % 60).toFixed(1).padStart(4, '0')}`;
+const now = () => S.edits[S.i], onOf = e => e.on[S.pick[e.key] ?? 0] ?? e.on[0], songOf = e => S.songs[onOf(e)?.song], clock = t => { const k = Math.round(Math.max(0, t)*10); return `${Math.floor(k/600)}:${(k % 600/10).toFixed(1).padStart(4, '0')}` };
 
 // ---------- an edit as a line for the player ----------
 // YouTube turns loud videos down to -14 and leaves quiet ones alone. A file is as loud as it is.

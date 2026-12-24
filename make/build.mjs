@@ -19,7 +19,7 @@ fs.rmSync(site, { recursive: true, force: true }); fs.mkdirSync(path.join(site, 
 fs.writeFileSync(path.join(site, 'recomposer.mcpb'), zip([['manifest.json', Buffer.from(JSON.stringify(manifest, null, 2))], ...files.map(f => [f, handed(f)])]));
 // ---------- the website: its own files, the set format to read with, and the sets that come with the app ----------
 for (const f of all('site')) { const to = path.join(site, f.slice(5)); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, handed(f)) }
-for (const [from, to] of [['lib/set.mjs', 'set.mjs'], ['library/hill.js', 'hill.js'], ['icon.png', 'icon.png'], ...all('skills/recomposer').map(f => [f, path.basename(f)]), ...all('sets').map(f => [f, f])]) fs.copyFileSync(here(from), path.join(site, to));
+for (const [from, to] of [['lib/set.mjs', 'set.mjs'], ['library/hill.js', 'hill.js'], ['library/again.js', 'again.js'], ['icon.png', 'icon.png'], ...all('skills/recomposer').map(f => [f, path.basename(f)]), ...all('sets').map(f => [f, f])]) fs.copyFileSync(here(from), path.join(site, to));
 // ---------- what its pages load, so that it comes from the nearest place and not from the program behind the site ----------
 for (const f of ['cuts', 'edits', 'flow', 'library', 'player'].flatMap(all).filter(f => /\.(m?js|css)$/.test(f))) { const to = path.join(site, f.replace('player/', '')); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(here(f), to) }
 fs.writeFileSync(path.join(site, 'sets/index.json'), JSON.stringify(all('sets').filter(f => f.endsWith('.txt')).map(f => path.basename(f, '.txt'))));
