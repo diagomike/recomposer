@@ -4,7 +4,7 @@ Your favourite songs and talks, down to the seconds that hit.
 
 A line from a talk you love comes in over a song you love, and lands as the song opens up. Claude finds those seconds on YouTube. You put your headphones on.
 
-The website is not up yet, so your hits on a phone and the file for a normal chat have to wait. Everything else works from here.
+The website is not up yet. So three things have to wait: your hits on a phone, links that play a shared cut, and the file for a normal chat. Everything else works from here.
 
 ## Get it
 
