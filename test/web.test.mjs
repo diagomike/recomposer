@@ -38,3 +38,6 @@ test('a landing can be moved by ear', async () => { await post('/api/nudge', { k
 test('an address that is taken is no reason to stop, and the app can be found where it is', async () => {
   const { running } = await import('../lib/home.mjs'), other = http.createServer(); await new Promise(ok => other.listen(0, '127.0.0.1', ok)); const taken = other.address().port, s = await serve([taken, 0]), now = s.address().port; assert.notEqual(now, taken); assert.equal((await running()).address, `http://localhost:${now}`);
   await assert.rejects(serve([taken]), /is taken on this computer/); other.close(); s.closeAllConnections(); s.close() });
+test('what did not work can be opened, and then it is theirs to mark', async () => {
+  const link = 'https://youtu.be/ccccccccccc', note = path.join(HOME, 'line.json'); fs.writeFileSync(note, JSON.stringify({ wait: [], bad: [{ do: 'look', link, title: 'A talk', why: 'No words.' }, { do: 'song', link: 'Another one', why: 'No graph.' }], until: {}, rests: {} }));
+  assert.deepEqual((await get('/api/shelf')).line.bad.map(b => b.link), [link, 'Another one']); assert.equal((await (await post('/api/add', { link })).json()).id, 'ccccccccccc'); assert.deepEqual((await get('/api/shelf')).line.bad.map(b => b.name), ['Another one']); fs.rmSync(note) });
