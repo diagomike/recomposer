@@ -18,8 +18,8 @@ const RULES = own => `default-src 'none'; script-src 'self' https://www.youtube.
 const reply = (status, body, headers = {}) => new Response(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', ...headers } });
 const json = (x, status = 200, headers) => reply(status, JSON.stringify(x ?? {}), { 'Content-Type': 'application/json; charset=utf-8', ...headers }), html = (t, { status = 200, own = false } = {}) => reply(status, t, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': RULES(own) }), go = (to, cookies = []) => { const r = reply(302, null, { Location: to }); for (const c of cookies) r.headers.append('Set-Cookie', c); return r };
 const text = async (req, most) => { if (+req.headers.get('content-length') > most) throw new Trouble('That is too much at once.'); const t = await req.text(); if (t.length > most) throw new Trouble('That is too much at once.'); return t };
-// What the library page needs to know about where it is: it is the website, and nobody asks YouTube from here.
-const onSite = (t, who, wide) => t.replace('<html lang="en">', `<html lang="en" data-site="${who ? 'in' : 'out'}"${wide ? ' data-wide' : ''}>`);
+// What a page needs to know about where it is: it is the website, nobody asks YouTube from here, and Claude is in here itself, on a computer of theirs, or not yet.
+const onSite = (t, who, wide) => t.replace('<html lang="en">', `<html lang="en" data-site="${who ? 'in' : 'out'}"${who ? ` data-claude="${who.claude ? 'here' : who.claude === null ? 'no' : 'away'}"` : ''}${wide ? ' data-wide' : ''}>`);
 
 export async function website(env) {
   const db = await database(env), all = rooms(db), house = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : env.RECOMPOSER_SITE; let doors = new Map();
@@ -67,7 +67,7 @@ export async function website(env) {
           if (!ours()) return json({}, 403); const v = JSON.parse(await text(req, 300000) || '{}');
           if (!who) return json({ error: 'Sign in to keep it.', enter: true }, 401);
           if (p === '/api/leave') return json({}, 200, { 'Set-Cookie': me.leave() }); if (p === '/api/everywhere') { await me.everywhere(who.id); return json({}, 200, { 'Set-Cookie': me.leave() }) } if (p === '/api/forget') { await me.forget(who.id); return json({}, 200, { 'Set-Cookie': me.leave() }) } if (p === '/api/take') { await me.take(who.id, String(v.id)); return json({}) }
-          return POST[p] ? json(await all.in(who.id, () => POST[p](v))) : json({}, 404) }
+          if (!POST[p]) return json({}, 404); const r = await all.in(who.id, () => POST[p](v)); return json(p === '/api/ask' ? { ...r, claude: who.claude } : r) }
         if (p === '/api/me') { if (!who) return json({ in: false }); const files = await all.files(who.id); return json({ in: true, email: who.email, since: who.since, keys: await me.keys(who.id), ...await all.in(who.id, () => mine(files)) }) }
         if (p === '/api/version') return json({ v: who ? await all.versions(who.id) : '' });
         if (p === '/api/all') { if (!who) return go('/enter?to=/account'); const files = await all.files(who.id); return reply(200, zip(files.map(f => [f.name, Buffer.from(f.body)])), { 'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="Recomposer.zip"' }) }

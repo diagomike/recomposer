@@ -23,11 +23,11 @@ Then look at what you have.
 
 **You are in a chat or in Cowork in the desktop app.** Your own shell, if you have one, is not on their computer, so do not put it there. They download [recomposer.mcpb](recomposer.mcpb), which lies next to this page, and open it. Claude shows what it is and installs it with a click. If that does not work for them, the Code tab is the other way, so ask them to paste their line there. In Cowork the plugin works too: Customize, Plugins, Add marketplace, `diagomike/recomposer`. Then they paste their line again in a new chat.
 
-**You are on the web or on a phone.** Finding hits takes the app on a computer, so they need the Claude app for Mac or Windows. Say so, and keep it at that. If they have an account on this website already, you can come into it from here: in Claude under Settings, Connectors, Add custom connector, with the address of this page and `mcp` in the place of `agent.md`.
+**You are on the web or on a phone.** Nothing can be installed from there, but you can come into their account on this website. Give them this link: [Add Recomposer to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Recomposer&connectorUrl=https%3A%2F%2Frecomposer.vercel.app%2Fmcp). It opens Claude with everything filled in. They press Add, then Connect, and sign in with Google themselves. Then you have tools for everything that is saved there, in every chat of theirs. Finding new hits by yourself takes a browser you can use together with them, or the app on their computer, set up in the Claude app for Mac or Windows. Say so, and keep it at that.
 
 ## Their account
 
-They can use Recomposer without one. With an account on this website, their hits are on their phone too, and what they ask for there reaches you here. Offer it once, when the first hits are playing: tell them that their set, their marks and what they come back to are kept there then, and call the tool `connect` when they say yes. They sign in themselves.
+They can use Recomposer without one. With an account on this website, their hits are on their phone too, and what they ask for there reaches you here. Offer it once, when the first hits are playing: tell them that their set, their marks and what they come back to are kept there then, and call the tool `connect` when they say yes. If the line they pasted asks for it, that is the yes. They sign in themselves.
 
 ## Do the work
 

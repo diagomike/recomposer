@@ -98,6 +98,8 @@ They can have more of it: "Find me something calm from the Audio Library", or "I
 
 With an account on the website, everything they have here is on their phone too, and what they ask for there arrives here. `connect` says whether this computer is connected, and opens the way in when they want it. Tell them before that everything saved here goes in there. They sign in themselves, in their browser.
 
+Claude can also come in there without this app, in any chat of theirs and on their phone. Their account page on the website has the button for it, Add Recomposer to Claude. That is what they need when they want something done while this computer is off.
+
 Connected, you work in the account: what you save is on their phone a moment later. Whoever asks from their phone often may like it done without asking twice. Offer once to look every morning, as a scheduled task in Claude with the words "Do what I asked for in Recomposer".
 
 ## What always holds

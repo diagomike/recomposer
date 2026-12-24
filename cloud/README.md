@@ -47,7 +47,7 @@ git push
 
 From now on every push puts the new version online.
 
-**6. See whether it works.** Sign in on the site. On your computer, open the library and press Connect your account. Mark something on your phone, and look for it on the computer.
+**6. See whether it works.** Sign in on the site. On your computer, open the library and press Connect your account. Mark something on your phone, and look for it on the computer. Then press Add Recomposer to Claude on your account page, and ask in a new chat what is in your Recomposer.
 
 ## If something does not work
 

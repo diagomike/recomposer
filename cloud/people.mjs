@@ -32,7 +32,8 @@ export function people(db, env, site) {
       return { to: x.to, cookies: [gone, me.stay(p.id, p.door, id.email ?? '')] } },
     // The address stands only in the cookie, so that the page can say who is signed in. door counts up when somebody signs out everywhere.
     stay: (p, d, e) => cookie('me', sign('me', { p, d, e, u: now() + 6*MONTH }), 6*MONTH), leave: () => cookie('me', '', 0),
-    async who(req) { const x = open('me', crumb(req, 'me')); if (!x) return null; const p = (await db('SELECT id, since FROM people WHERE id = ? AND door = ?', x.p, x.d)).rows[0]; return p ? { id: p.id, email: x.e, since: p.since, again: x.u < now() + 5*MONTH ? me.stay(x.p, x.d, x.e) : null } : null },
+    // claude: 1 when it comes in here itself, 0 when only the app on a computer of theirs does, null when nothing is connected.
+    async who(req) { const x = open('me', crumb(req, 'me')); if (!x) return null; const p = (await db("SELECT id, since, (SELECT max(app = 'Claude') FROM keys WHERE person = people.id AND code IS NULL) AS claude FROM people WHERE id = ? AND door = ?", x.p, x.d)).rows[0]; return p ? { id: p.id, email: x.e, since: p.since, claude: p.claude, again: x.u < now() + 5*MONTH ? me.stay(x.p, x.d, x.e) : null } : null },
     everywhere: id => db('UPDATE people SET door = door + 1 WHERE id = ?', id),
     async forget(id) { await db('DELETE FROM files WHERE person = ?', id); await db('DELETE FROM keys WHERE person = ?', id); await db('DELETE FROM people WHERE id = ?', id) },
     // A form of ours, sent from a page of ours by the person who is signed in
@@ -49,7 +50,8 @@ export function people(db, env, site) {
       const app = open('app', q.get('client_id')), to = q.get('redirect_uri') ?? app?.r[0], same = u => u === to || (loop(u) && loop(to) && bare(u) === bare(to)); if (!app || !app.r.some(same)) throw new Trouble('This app is not known here. Let it connect once more from the beginning.');
       const no = q.get('response_type') !== 'code' ? 'unsupported_response_type' : !/^[\w-]{43}$/.test(q.get('code_challenge') ?? '') || q.get('code_challenge_method') !== 'S256' ? 'invalid_request' : null; return { app: app.a, to, no, host: new URL(to).hostname, own: loop(to), client: q.get('client_id'), challenge: q.get('code_challenge'), state: q.get('state') } },
     answer(a, more) { const u = new URL(a.to); for (const [k, v] of Object.entries({ ...more, state: a.state, iss: site })) if (v != null) u.searchParams.set(k, v); return u.href },
-    async allow(id, a) { const code = fresh(); await db('INSERT INTO keys (id, person, app, client, since, last, code, challenge, back, ends) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', fresh(9), id, a.app, print(a.client), today(), today(), print(code), a.challenge, a.to, now() + 300); return code },
+    // An answer that goes to claude.ai goes to Claude, whatever name came with the question.
+    async allow(id, a) { const code = fresh(); await db('INSERT INTO keys (id, person, app, client, since, last, code, challenge, back, ends) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', fresh(9), id, a.own ? a.app.replace(/^claude$/i, 'Claude on a computer') : 'Claude', print(a.client), today(), today(), print(code), a.challenge, a.to, now() + 300); return code },
     async token(f) {
       const no = (error, error_description) => ({ status: 400, body: { error, ...(error_description ? { error_description } : {}) } }), hand = (k, refresh) => ({ status: 200, body: { access_token: sign('key', { k: k.id, p: k.person, u: now() + HOUR }), token_type: 'Bearer', expires_in: HOUR, refresh_token: refresh, scope: 'library' } }), next = fresh();
       if (f.get('grant_type') === 'authorization_code') {

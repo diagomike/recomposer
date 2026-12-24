@@ -17,18 +17,18 @@ No tool in here looks into YouTube. There are three ways, the best one first.
 ```js
 const every = function* (o, k) { if (o && typeof o === 'object') for (const [n, x] of Object.entries(o)) { if (n === k) yield x; yield* every(x, k) } }, v = document.querySelector('video'); v?.pause();
 const heat = [...every(ytInitialData, 'macroMarkersListEntity')].map(e => e.markersList).find(m => m?.markerType === 'MARKER_TYPE_HEATMAP')?.markers ?? [];
-({ title: document.title, length: Math.round(v?.duration ?? 0), graph: heat.map(m => Math.round(m.intensityScoreNormalized*35).toString(36)).join('') })
+({ title: document.title, length: Math.round(v?.duration ?? 0), graph: heat.map(m => Math.round(m.intensityScoreNormalized*35).toString(36)).join('').replace(/.{10}(?=.)/g, '$& ') })
 ```
 
-Hand `length` and `graph` over with everything you save from that video. For a song that is enough: with the graph and without `lands`, the seconds are found here. For a talk, open the transcript and read all of it:
+Hand `length` and `graph` over as they are, with everything you save from that video. For a song that is enough: with the graph and without `lands`, the seconds are found here. For a talk, open the transcript and read all of it:
 
 ```js
 document.querySelector('#expand')?.click(); await new Promise(r => setTimeout(r, 1500));
 [...document.querySelectorAll('button')].find(b => /transcript/i.test(b.ariaLabel ?? b.textContent))?.click(); await new Promise(r => setTimeout(r, 5000));
-window.said = [...document.querySelectorAll('transcript-segment-view-model, ytd-transcript-segment-renderer')].map(s => { const l = s.innerText.split('\n').map(t => t.trim()).filter(Boolean); return `${l[0]} ${l.at(-1)}` }); said.length
+window.said = ['']; for (const s of document.querySelectorAll('transcript-segment-view-model, ytd-transcript-segment-renderer')) { const l = s.innerText.split('\n').map(t => t.trim()).filter(Boolean), t = `${l[0]} ${l.at(-1)} | `; if ((said.at(-1) + t).length > 980) said.push(''); said[said.length - 1] += t }; said.length
 ```
 
-Then `said.slice(0, 200).join(' | ')` and so on to the end. The times there are whole seconds: a line begins at its own and ends where the next one begins. The app on their computer fits them to the words later.
+Then `said.slice(0, 40)`, `said.slice(40, 80)` and so on to the end. It stands in blocks because the tools of a browser cut off what is long: a text at 1,000 letters, a list at 100 entries. If something still says TRUNCATED, take fewer at a time. The times there are whole seconds: a line begins at its own and ends where the next one begins. The app on their computer fits them to the words later.
 
 **They tell you** the link and the second. Ask for it in one line, or let them press H in the library while it plays.
 

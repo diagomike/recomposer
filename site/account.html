@@ -16,16 +16,23 @@
     <p id="has"></p>
     <p id="who" class="hint"></p>
   </section>
-  <section>
-    <h2>What is connected</h2>
+  <section id="claude">
+    <h2>Connect your Claude</h2>
     <ul id="keys"></ul>
-    <details id="how" open>
-      <summary>Connect something else</summary>
-      <p>Connect the app on a computer, and everything Claude finds there shows up here. Say this to Claude, or press Connect in the app's library:</p>
-      <p class="say">Connect my Recomposer to my account.</p>
-      <p>Without the app, Claude can come in here directly. In Claude, open Settings, Connectors, Add custom connector, and give it this address:</p>
-      <p class="say" id="address"></p>
-    </details>
+    <p id="ready" hidden>In any chat with Claude you can say now: “Make my hits with Recomposer”, or “Do what I asked for in Recomposer”.</p>
+    <div id="here">
+      <h3>In any chat, on your phone too</h3>
+      <p>Nothing to install. Claude changes what you have, and on a computer it looks through YouTube with you in Chrome.</p>
+      <div class="does"><a class="main" id="add" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Add Recomposer to Claude</a></div>
+      <p class="hint">Claude opens with everything filled in. Press Add, then Connect. If it asks for the address, it is <span id="address"></span></p>
+    </div>
+    <div id="away">
+      <h3>On your computer, with the app</h3>
+      <p>Claude finds the seconds by itself, and everything is kept there as well. Paste this into a new session in the Code tab of the Claude app for Mac or Windows:</p>
+      <p class="say" id="words"></p>
+      <div class="does"><button id="copy">Copy the line</button><a id="open" href="#">Open Claude with it</a></div>
+    </div>
+    <details id="more"><summary>Connect another one</summary></details>
   </section>
   <section>
     <h2>It is yours</h2>

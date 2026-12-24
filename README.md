@@ -57,6 +57,8 @@ The website plays your hits as well, on whatever you have in your hand. Sign in 
 
 You can ask for things there too. "It begins too late", under the three dots of a cut, waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
 
+Claude can also come into your account by itself, in any chat and on your phone: [Add Recomposer to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Recomposer&connectorUrl=https%3A%2F%2Frecomposer.vercel.app%2Fmcp). Claude opens with everything filled in. Press Add, then Connect, and sign in with Google. From then on it changes a cut or does what you asked for wherever you are, without the app. To find new hits it needs YouTube in your browser, or the app on your computer.
+
 ## Edits
 
 The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow is led by a voice, an edit by a picture. They have their own page, Edits, beside Flow and Library.
