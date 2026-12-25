@@ -1093,11 +1093,11 @@ tags grief, acceptance, mothers
 * Z85wCAbY2U4 346.12-349.57
 
 # The headings categories stand under, when there are many of them. One that is in no row goes where most of its cuts are already.
-theme Faith and doubt | faith, doubt, god, atheism, religion, prayer, bible, gospels, resurrection, miracles, revelation, hell, heaven, sin, church
-theme How they argue | reasoning, contradiction, analogy, thought experiment, distinction, close reading, definitions, evidence, studying, speaking, language
-theme Right and wrong | kindness, forgiveness, morality, justice, slavery, animals, suffering, evil, emotivism, freedom, truth
-theme Mind and self | thoughts, feelings, fear, worry, patience, acceptance, rest, choice, free will, consciousness, worth, comparison, attention, habits
-theme Why we are here | purpose, meaning, death, first cause, fine tuning, evolution, science, beauty, time, wonder
+theme Faith and doubt | faith, doubt, god, atheism, hidden god, pascal's wager, religion, prayer, jesus, bible, gospels, old testament, resurrection, miracles, revelation, heaven and hell, hell, heaven, sin, church
+theme How they argue | reasoning, contradiction, analogy, thought experiment, distinction, close reading, truth, definitions, evidence, studying, speaking, speech, language
+theme Right and wrong | morality, suffering, animals, slavery, kindness, forgiveness, justice, evil, emotivism, freedom
+theme Mind and self | free will, consciousness, thoughts, feelings, fear, worry, patience, acceptance, rest, choice, worth, comparison, attention, habits
+theme Why we are here | purpose, meaning, death, first cause, design, fine tuning, evolution, science, beauty, time, wonder
 theme Love and family | love, family, children, childhood, mothers, fathers, marriage, dating, friends, loneliness, heartbreak, divorce
 theme Work and courage | work, discipline, courage, dreams, failure, being underestimated, late start, starting over, enough, money
 theme Hard times | grief, regret, illness, storm, growing old, hope, gratitude, war
