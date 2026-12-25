@@ -5,10 +5,13 @@ window.Ways = (() => {
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }, num = n => n.toLocaleString('en'), big = t => t.replace(/^./u, c => c.toUpperCase()), listed = t => (t ?? '').split(',').filter(Boolean);
   const address = q => new URLSearchParams(SAID.flatMap(k => q[k] ? [[k, q[k]]] : [])).toString(), read = text => { const a = new URLSearchParams(text); return Object.fromEntries(SAID.flatMap(k => a.get(k) ? [[k, a.get(k)]] : [])) }, get = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error('That did not work. Try it once more.')));
 
-  // One more choice, or one less when it is chosen already. A collection is a place of its own, so any other choice leaves it.
+  // One more choice, or one less when it is chosen already. A collection is a place of its own, so any other choice leaves it. Among what waits one stays there,
+  // as long as the choice says something about talks and songs nothing is cut from.
+  const OUTSIDE = ['who', 'by', 'form', 'year', 'label', 'q'];
   function plus(q, k, v) {
-    const n = { ...q }; if (k === 'run') return q.run === v ? {} : { run: v }; for (const x of ['run', 'keys', 'like', 'far']) if (x !== k) delete n[x];
+    const n = { ...q }; if (k === 'run') return q.run === v ? {} : { run: v }; for (const x of ['run', 'keys', 'like', 'far']) if (x !== k && !(x === 'far' && OUTSIDE.includes(k))) delete n[x];
     if (k === 'tag') { const on = listed(n.tag), left = on.includes(v) ? on.filter(t => t !== v) : [...on, v]; left.length ? n.tag = left.join() : delete n.tag }
+    else if (k === 'label') { const on = listed(n.label), left = on.includes(v) ? on.filter(t => t !== v) : [...on, v]; left.length ? n.label = left.join() : delete n.label }
     else if (k === 'kind') { const own = n.kind !== v && v; for (const x of ['who', 'by', 'form', 'label', 'theme', 'tag', 'src']) delete n[x]; own ? n.kind = v : delete n.kind }
     else if (!v || n[k] === v) delete n[k]; else n[k] = v; if (k === 'theme') delete n.tag; if (k === 'by') n.kind = 'music'; return n }
 
@@ -43,7 +46,7 @@ window.Ways = (() => {
     feels: (w, o) => { const all = Object.entries(w.feels).sort((a, b) => b[1] - a[1]); if (all.length < 2 && !o.q.feel) return null; const s = make('section'); s.append(make('h3', '', 'How it feels'), ...all.map(([f, n]) => row(big(f), n, o.q.feel === f, () => o.go(plus(o.q, 'feel', f))))); return s },
     more: (w, o) => {
       const out = [], some = (name, k, all, title = x => x.title ?? big(x.name)) => { if (all.length > 1 || (all.length && o.q[k])) { const s = make('section'); s.append(make('h3', '', name), ...all.map(x => row(title(x), x.n, k === 'label' ? listed(o.q.label).includes(x.name) : o.q[k] === x.name, () => o.go(plus(o.q, k, x.name))))); out.push(s) } };
-      some('Kind of talk', 'form', w.forms); some('Year', 'year', w.years); some('Language and style', 'label', w.labels); some('From', 'set', w.sets, x => x.name === 'mine' ? 'Yours' : x.title); if (!out.length) return null; const d = make('details', 'more'); d.open = !!(o.q.form || o.q.year || o.q.label || o.q.set) || o.wide; d.append(make('summary', '', 'More'), ...out); return d },
+      some('Kind of talk', 'form', w.forms); some('Year', 'year', w.years); some(o.q.kind === 'talks' ? 'What it is about' : 'Language and style', 'label', w.labels); some('From', 'set', w.sets, x => x.name === 'mine' ? 'Yours' : x.title); if (!out.length) return null; const d = make('details', 'more'); d.open = !!(o.q.form || o.q.year || o.q.label || o.q.set) || o.wide; d.append(make('summary', '', 'More'), ...out); return d },
     kept: (w, o) => {
       const h = o.home, s = make('section', 'kept'); if (!h) return null; const all = h.collections.concat(h.given), rows = all.slice(0, o.few ?? 6).map(c => row(c.title, c.n, o.q.run === c.key, () => o.go(plus(o.q, 'run', c.key)))); s.append(make('h3', '', 'Your things')); if (h.saved.n) s.append(row('What hit you', h.saved.n, o.q.hit && !o.q.loose, () => o.go(o.q.hit ? plus(o.q, 'hit', '1') : { hit: '1' }), 'struck')); if (h.loose && h.collections.length) s.append(row('In no collection yet', h.loose, o.q.loose, () => o.go(o.q.loose ? {} : { loose: '1' })));
       s.append(...rows, ...h.together.slice(0, 3).map(g => row(g.name, g.keys.length, o.q.keys === g.keys.join(), () => o.go({ keys: g.keys.join() })))); if (all.length > rows.length) { const b = make('button', 'all', `All ${num(all.length)}`); b.onclick = () => o.wideKept ? o.wideKept() : s.replaceChildren(...parts.kept(w, { ...o, few: 999 }).children); s.append(b) } return s.children.length > 1 ? s : null },
