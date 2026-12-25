@@ -24,14 +24,14 @@ const Pick = (() => {
 
   // ---------- what can be done with them ----------
   function line() {
-    const box = $('#pick'), sign = P && JSON.stringify([P.to, P.far, place(), L.q.kind]); box.hidden = !P; if (!P) return box.replaceChildren(); const n = P.all.size;
+    const box = $('#pick'), sign = P && JSON.stringify([P.to, P.far, place(), L.q.kind]); box.hidden = !P; if (!P) { document.body.style.removeProperty('--bar'); return box.replaceChildren() } const n = P.all.size;
     if (box.dataset.sign !== sign || !box.children.length) { box.dataset.sign = sign; const at = place(), does = el('div', 'does'), add = (text, f, cls) => { const b = act(text, f, cls); b.dataset.some = ''; does.append(b); return b };
       if (P.to) add(`Put them in ${name(P.to)}`, put, 'main'); else if (P.far) { L.q.kind === 'talks' ? add('Let Claude cut them', claude, 'main') : add('Add them', bring, 'main'); if (L.q.far) add('Take them off the list', off) }
       else { const b = add('Put them in…', () => Keep.sheet({ keys: keys(), anchor: b, finger, say, done: () => L.stale = true }), 'main'); if (at) add('Take them out', () => out(at)); add('Delete', away).dataset.away = '' }
       const every = act('All in here', everything, 'every'), end = el('div', 'does'); end.append(every, act(P.to ? 'Not now' : 'Done', () => { const to = P.to; stop(); if (to) visit(to.run ? { run: to.run } : { tag: to.tag }); else if (L.stale) { L.stale = false; show() } })); box.replaceChildren(el('output'), does, end) }
     $('output', box).textContent = n ? `${Ways.num(n)} chosen` : P.to ? `Choose what belongs in ${name(P.to)}` : P.far ? 'Choose the ones you mean' : 'Choose the cuts you mean'; for (const b of $$('[data-some]', box)) b.disabled = !n; $('.every', box).hidden = !$('#head h1') || !Object.keys(L.q).length;
     // A song goes as a whole. Its single places are taken out where it is.
-    const songs = new Set(keys().filter(k => /~\d+$/.test(k)).map(k => k.replace(/~\d+$/, ''))).size, rest = keys().filter(k => !/~\d+$/.test(k)).length, b = $('[data-away]', box); if (b) b.textContent = songs ? `Delete ${[many(songs, 'song'), rest && cuts(rest)].filter(Boolean).join(' and ')}` : NARROW.matches ? 'Delete' : 'Delete from the library' }
+    document.body.style.setProperty('--bar', box.offsetHeight + 'px'); const songs = new Set(keys().filter(k => /~\d+$/.test(k)).map(k => k.replace(/~\d+$/, ''))).size, rest = keys().filter(k => !/~\d+$/.test(k)).length, b = $('[data-away]', box); if (b) b.textContent = songs ? `Delete ${[many(songs, 'song'), rest && cuts(rest)].filter(Boolean).join(' and ')}` : NARROW.matches ? 'Delete' : 'Delete from the library' }
   // Everything in this place, or nothing of it when it is chosen already. A collection and a short list are there as a whole.
   async function everything() { const at = P; try { const d = L.q.run || (waits() && !L.q.far) ? null : await get('/api/keys?' + Ways.address(L.q)); if (P !== at) return; if (d?.more) return say(`That is ${many(d.more, 'video')} at once. Narrow it down first.`); turn(d ? d.keys.map(k => [k, d.things?.[k]]) : (L.q.run ? $$('#rows .step') : all()).map(thing)) } catch (e) { trouble(e) } }
   const undo = (text, back) => () => back().then(() => show(), trouble), done = f => async () => { try { await f() } catch (e) { trouble(e) } };
