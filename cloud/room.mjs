@@ -19,6 +19,8 @@ class Room {
   alone(f) { return f() }
 }
 export const nobody = () => new Room('', new Map());
+// Sorting hundreds of cuts at once gives more rows than go in one piece.
+const lots = rows => { const out = []; let size = 1e9; for (const r of rows) { if (size + r.length > 15000) { out.push([]); size = 0 } out.at(-1).push(r); size += r.length + 1 } return out };
 
 export function rooms(db) {
   const day = () => new Date().toISOString().slice(0, 10), at = () => new Date().toISOString().slice(0, 19);
@@ -63,5 +65,5 @@ export function rooms(db) {
     versions: async person => { const { rows } = await db('SELECT name, version FROM files WHERE person = ? ORDER BY name', person); return rows.length ? crypto.createHash('sha256').update(rows.map(f => `${f.name} ${f.version}`).join('|')).digest('base64url').slice(0, 16) : '' },
     // Does something in somebody's folder. When another device saved in between, it is done again on what is there now: nothing went out before it was saved.
     async in(person, work) {
-      for (let i = 0; i < 4; i++) { const room = await open(person), out = await within(room, work), did = await saves(person, [...room.changed].map(name => ({ name, body: room.read(name), version: room.files.get(name).version })), true); if (did.includes(0)) continue; if (room.rows.length) await note(person, room.rows); return out } throw new Trouble('Two places saved at the same moment. Try it once more.') } };
+      for (let i = 0; i < 4; i++) { const room = await open(person), out = await within(room, work), did = await saves(person, [...room.changed].map(name => ({ name, body: room.read(name), version: room.files.get(name).version })), true); if (did.includes(0)) continue; for (const lot of lots(room.rows)) await note(person, lot); return out } throw new Trouble('Two places saved at the same moment. Try it once more.') } };
 }

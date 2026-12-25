@@ -55,7 +55,24 @@ Above stand the few places you use most. Behind the three dots are all of them: 
 
 **Share it**, under Put it in, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
 
-The library shows a few of each kind first, and more when you go into it. Every way in says how much is behind it, so thousands of cuts stay easy to go through. Open a talk to read its words, drag over what hits you, then over what builds up to it, and keep it. "Ask Claude" hands your wish to Claude.
+The library shows a few of each kind first, and more when you go into it. Every way in says how much is behind it, so thousands of cuts stay easy to go through.
+
+## By hand, or with Claude
+
+Everything Claude does in your library you can do yourself. Both go through the same functions, so what comes out is the same, and what you changed stays changed.
+
+| | |
+|---|---|
+| Cut a talk | Open it. Drag over what hits you, then over what builds up to it, and keep it |
+| Cut a song | Open it and let it play. H where it opens up, E where that ends |
+| Move many cuts at once | Choose several, then Put them in a category or a collection |
+| Sort your categories | Categories: make them, give them names, pull them onto another heading, delete them |
+| A sequence in your order | Make a collection and pull its cuts to where they belong |
+| Bring in a lot | Paste a list of songs or a playlist into the search |
+| Say who is in a talk, when it was, what it is about | About this talk |
+| Take something out | Delete. There is a way back every time |
+
+"Ask Claude" hands your wish to Claude instead: one talk, one part of the library, or whatever you write.
 
 ## On your phone
 
@@ -69,7 +86,7 @@ Claude can also come into your account by itself, in any chat and on your phone:
 
 The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow is led by a voice, an edit by a picture. They have their own page, Edits, beside Flow and Library.
 
-Paste a link to a clip there, or tell Claude what you want: "Make edits like this one, about people who come back." Claude looks at the pictures, finds the second where it turns, chooses the song and writes the line. In Flow, E makes an edit out of the hit you are in.
+Paste a link to a clip there, say at which second the song opens up, and press Make it. Every piece of an edit can be cut, moved, taken out or joined with one from another clip. Or tell Claude what you want: "Make edits like this one, about people who come back." Claude looks at the pictures, finds the second where it turns, chooses the song and writes the line. In Flow, E makes an edit out of the hit you are in.
 
 | | |
 |---|---|

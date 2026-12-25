@@ -52,7 +52,7 @@ If the page has changed and this finds nothing, scroll and read it as text. The 
 
 ## Without a browser
 
-They can have the whole history as a file: takeout.google.com, only YouTube, only the history, as JSON. It comes by mail after a while. `history` with `file` counts it and shows you what they played on more than one day.
+They can have the whole history as a file: takeout.google.com, only YouTube, only the history, as JSON. It comes by mail after a while. `history` with `file` counts it and shows you what they played on more than one day. They can sort it themselves too: in the library under Waiting, You come back to, Read a history file.
 
 ## What it tells
 

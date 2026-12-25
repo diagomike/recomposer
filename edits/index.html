@@ -14,7 +14,9 @@
 <aside id="list">
   <nav aria-label="Rooms"><a href="/">Flow</a><a href="/library">Library</a><a aria-current="page">Edits</a></nav>
   <div id="rows"></div>
-  <form id="new"><textarea rows="2" aria-label="A new edit" placeholder="Paste a link to a clip, or say what you want"></textarea><button>Ask Claude for it</button></form>
+  <form id="new"><textarea rows="2" aria-label="A new edit" placeholder="Paste a link to a clip, or say what you want"></textarea>
+    <label hidden>The song opens up at<input inputmode="numeric" placeholder="1:23" autocomplete="off" spellcheck="false"></label>
+    <div><button id="self" type="button" class="main" hidden>Make it</button><button id="join" type="button" hidden>Add to this edit</button><button id="asks">Ask Claude for it</button></div></form>
 </aside>
 
 <main id="phone" class="type shut" data-shape="square" data-tone="plain" data-phase="before">
@@ -28,8 +30,9 @@
 <aside id="panel">
   <section id="music"><h2></h2><p></p><div id="songs"><button id="prev" aria-label="The song before">‹</button><button id="next" aria-label="Another song">›</button></div><div id="lands" class="pick"></div></section>
   <section id="times"></section>
+  <details id="pieces"><summary></summary><div></div><button>Add a piece</button></details>
   <section id="looks"></section>
-  <section id="acts"><button id="make" class="main">Make the video</button><p id="made" role="status"></p>
+  <section id="acts"><div><button id="make" class="main">Make the video</button><button id="away">Delete</button></div><p id="made" role="status"></p>
     <form id="change"><textarea rows="1" aria-label="Tell Claude what to change" placeholder="Tell Claude what to change"></textarea><button>Ask Claude</button></form></section>
   <p id="from"></p>
 </aside>

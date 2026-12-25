@@ -25,10 +25,11 @@
     <div id="rows"></div>
     <div id="found"></div>
   </main>
+  <div id="pick" role="toolbar" aria-label="What you chose" hidden></div>
 </section>
 
 <section id="one" hidden>
-  <header><button class="back">Back</button><h1></h1><p></p></header>
+  <header><button class="back">Back</button><h1></h1><p></p><button id="correct" hidden></button></header>
   <div id="screen"><div id="player"></div></div>
   <div id="line">
     <button id="graph" aria-label="The replay graph. Click to go there"></button>
@@ -57,7 +58,8 @@
   </div>
 </dialog>
 <dialog id="account" aria-label="Your account"></dialog>
-<dialog id="name"><form method="dialog"><label><span></span><input maxlength="80" autocomplete="off" spellcheck="false"></label><div class="does"><button class="main" value="ok">Keep</button><button value="">Not now</button></div></form></dialog>
+<dialog id="about" aria-label="What is known about it"></dialog>
+<dialog id="name"><form method="dialog"><label><span></span><input maxlength="80" autocomplete="off" spellcheck="false"></label><p class="hint"></p><div class="does"><button class="main" value="ok">Keep</button><button value="">Not now</button></div></form></dialog>
 <p id="say" class="late" role="status">It is taking a while. <a href="">Load it again</a></p>
 <script src="/library/again.js"></script>
 <script src="/library/hill.js"></script>
@@ -68,6 +70,9 @@
 <script src="/library/keep.js"></script>
 <script src="/library/base.js"></script>
 <script src="/library/ask.js"></script>
+<script src="/library/pick.js"></script>
+<script src="/library/sorts.js"></script>
+<script src="/library/about.js"></script>
 <script src="/library/shelves.js"></script>
 <script src="/library/library.js"></script>
 </body>

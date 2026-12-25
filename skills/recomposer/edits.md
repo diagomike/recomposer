@@ -88,6 +88,6 @@ The page plays everything through YouTube's own player. A file can only be made 
 ## When they ask
 
 - **"Make an edit of this hit"**: in Flow the key E does it. From here: `save_edits` with the piece that leads up to it and the hit, both `sound: "loud"`, and a third piece from somewhere else that lands.
-- **"It lands too late"**: move `from` of the piece that lands and `to` of the one before it, together. In the app it is the row Drops.
+- **"It lands too late"**: move `from` of the piece that lands and `to` of the one before it, together. In the app it is the row Drops, and under it stand the pieces: there they cut, move, add and take out every one of them by themselves.
 - **"Something like this one"** with a link to somebody's edit: see what makes it work (which kind, where it lands, what the line does), then make another one with other people in it. Do not copy it.
 - **"More of these"**: look at the ones they kept and which song they left on. Same feeling, another world: from sport to animals, from a film to a street.

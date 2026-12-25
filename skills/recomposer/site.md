@@ -65,6 +65,10 @@ Did they ask for something? `library` lists it with an id and the cut it is abou
 
 {{Categories}}
 
+{{What waits}}
+
+{{By hand}}
+
 {{When it is how somebody thinks}}
 
 {{Music that is free to use}}

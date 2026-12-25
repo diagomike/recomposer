@@ -107,7 +107,7 @@ step kermit on nights 1
 
 | Row | Means |
 |---|---|
-| `theme` heading `\|` categories | With thousands of cuts the categories stand under headings: `theme Hard times \| grief, regret, illness`. A category that is in no row goes where most of its cuts are |
+| `theme` heading `\|` categories | With thousands of cuts the categories stand under headings: `theme Hard times \| grief, regret, illness`. A category that is in no row goes where most of its cuts are. In the row of the heading `-` stand the ones that belong under none. A heading with nothing behind the line is empty so far |
 | `talk` video length day kind labels `\|` people `\|` title `\|` channel | A talk that is known and nothing is cut from yet: `talk kOzmwGmiDHQ 4247 2024-05-31 debate god \| Alex O'Connor \| A title`. The kind is `debate`, `podcast`, `interview` or `speech`. What nobody knows is a `-` |
 | `tune` video length day labels `\|` artist `\|` title `\|` landings | The same for a song: `tune UtF6Jej8yb4 190 - english, pop \| Avicii \| The Nights \| 35.7-86.5` |
 
