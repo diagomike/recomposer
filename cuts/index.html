@@ -10,11 +10,12 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="stylesheet" href="/library/ways.css">
 <link rel="stylesheet" href="/cuts/cuts.css">
 </head>
 <body data-phase="before">
 <div id="light" aria-hidden="true"></div>
-<header><nav id="feels" aria-label="Feelings"></nav><nav id="ways" aria-label="Your things"></nav></header>
+<header><div><nav id="feels" aria-label="Where to go"></nav><p id="turn" hidden><span></span><button id="goes" aria-pressed="false" title="A">Goes on by itself</button></p></div><nav id="ways" aria-label="Your things"></nav></header>
 <main>
   <div id="screen"><div id="frame"><div id="picture"></div><div id="bar" aria-hidden="true"><b></b><i></i><u></u></div></div></div>
   <p id="hint" class="late" role="status">It is taking a while. <a href="">Load it again</a></p>
@@ -22,14 +23,16 @@
     <p id="music"><button id="song"></button><button id="prev-song" aria-label="Another song after the same words">‹</button><button id="next-song" aria-label="Another song after the same words">›</button></p></section>
   <section id="lane"><button id="about" title="Everything in here, G"></button><div><button id="before" aria-label="The one before this one">‹</button><button id="graph" aria-label="Everything that is cut from it"></button><button id="after" aria-label="The next one">›</button></div>
     <nav aria-label="How much of it"><button data-level="hit">Hit</button><button data-level="lead">Build-up</button><button data-level="whole">Whole talk</button></nav></section>
-  <section id="acts"><button id="down">Next one</button><button id="hit" aria-pressed="false">This hits</button></section>
+  <section id="acts"><button id="down">Next one</button><button id="putin" title="Into a collection or a category, P">Put it in</button><button id="hit" aria-pressed="false">This hits</button></section>
 </main>
-<dialog id="sheet" aria-label="Categories"><input placeholder="Find or make a category" aria-label="Find or make a category" autocomplete="off" spellcheck="false" maxlength="40"><ul></ul><button class="change">Ask Claude to change it</button><button class="send">Share this one</button></dialog>
+<dialog id="sheet"><input autocomplete="off" spellcheck="false" maxlength="200"><ul></ul></dialog>
 <div id="help" hidden></div>
 <script src="/library/again.js"></script>
 <script src="/score.js"></script>
 <script src="/library/hill.js"></script>
 <script src="/library/row.js"></script>
+<script src="/library/ways.js"></script>
+<script src="/library/keep.js"></script>
 <script src="/cuts/cuts.js"></script>
 </body>
 </html>

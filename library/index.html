@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0b0a0a">
 <title>Library, Recomposer</title>
 <link rel="stylesheet" href="/library/library.css">
+<link rel="stylesheet" href="/library/ways.css">
 </head>
 <body>
 <section id="list" hidden>
@@ -13,11 +14,14 @@
     <form id="seek" role="search"><input id="q" type="search" placeholder="Search, paste a YouTube link, or ask Claude" aria-label="Search, paste a YouTube link, or ask Claude" autocomplete="off" spellcheck="false"><button type="button" id="onyoutube" hidden>Look on YouTube</button><button type="button" id="askclaude" hidden>Ask Claude</button></form>
     <button class="back">Back to Flow</button>
   </header>
-  <nav id="groups" aria-label="Groups"></nav>
+  <nav id="kinds" aria-label="Kinds"></nav>
+  <nav id="open" aria-label="Ways in"></nav>
+  <aside id="rail" aria-label="Where to go"></aside>
   <main>
-    <div id="head"><h1></h1><button id="play" class="main"></button></div>
+    <div id="to"></div>
     <div id="asked" aria-label="What you asked Claude for" hidden></div>
     <div id="coming" hidden></div>
+    <div id="head"></div>
     <div id="rows"></div>
     <div id="found"></div>
   </main>
@@ -53,13 +57,18 @@
   </div>
 </dialog>
 <dialog id="account" aria-label="Your account"></dialog>
+<dialog id="name"><form method="dialog"><label><span></span><input maxlength="80" autocomplete="off" spellcheck="false"></label><div class="does"><button class="main" value="ok">Keep</button><button value="">Not now</button></div></form></dialog>
 <p id="say" class="late" role="status">It is taking a while. <a href="">Load it again</a></p>
 <script src="/library/again.js"></script>
 <script src="/library/hill.js"></script>
 <script src="/library/teaser.js"></script>
 <script src="/library/film.js"></script>
 <script src="/library/share.js"></script>
+<script src="/library/ways.js"></script>
+<script src="/library/keep.js"></script>
+<script src="/library/base.js"></script>
 <script src="/library/ask.js"></script>
+<script src="/library/shelves.js"></script>
 <script src="/library/library.js"></script>
 </body>
 </html>
