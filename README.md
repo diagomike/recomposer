@@ -118,7 +118,7 @@ Nothing else leaves, unless you connect an account. Then your set, your marks an
 ## Limits, said plainly
 
 - It plays through YouTube's own player and downloads neither songs nor talks. The Flow view lays two players over each other and draws over them. YouTube's rules for its player ask for one that is not covered or changed, so treat this as something for yourself, and do not put the Flow view on a public website. The website plays with a page of its own instead, with one player in view and nothing over it.
-- YouTube does not offer the replay graph and the words officially. Recomposer reads them as a browser does. That can stop working any day, and YouTube may ask for a break when you look at a lot at once.
+- YouTube does not offer the replay graph and the words officially. Recomposer reads them as a browser does. That can stop working any day, and YouTube may ask for a break when you look at a lot at once. Until it gives the words of a talk out again you mark that talk by ear, and Claude's cuts wait in line. Both move to the exact words by themselves once those are here.
 - A video whose owner does not allow playing outside YouTube cannot be in a set.
 - Automatic captions mishear. Listen before you share a hit.
 
