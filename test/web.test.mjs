@@ -24,7 +24,7 @@ test('the player comes with its own files and what was added around them', async
 test('a hit marked in the words is kept, played, changed and taken out', async () => {
   const v = await get('/api/video/ccccccccccc'); assert.equal(v.kind, 'talk'); assert.equal(v.words.lines.length, 3); assert.equal(v.parts.length, 0);
   const kept = await (await post('/api/keep', { hit: { src: 'ccccccccccc', title: 'Not coming back', feel: 'loss', who: 'Her', pieces: [{ a: 100, b: 109 }, { a: 110, b: 114, hit: true }] } })).json(); assert.equal(kept.key, 'notcoming');
-  const f = await get('/api/edits'); assert.equal(f.voices.length, 1); assert.equal(f.voices[0].on[0].song, 'tune', 'it got a song that feels the same'); assert.equal((await get('/api/edits?set=mine&feel=joy')).voices.length, 0); assert.equal((await get('/api/said?q=she%20stopped'))[0].at, 105);
+  const f = await get('/api/edits'); assert.equal(f.voices.length, 1); assert.equal(f.voices[0].on[0].song, 'tune', 'it got a song that feels the same'); assert.equal((await get('/api/edits?set=mine&feel=joy')).voices.length, 0); assert.equal((await get("/api/said?q=she%20stopped")).rows[0].at, 105);
   assert.equal((await get('/api/row?of=notcoming')).parts.length, 1); const bad = await post('/api/keep', { hit: { src: 'ccccccccccc', feel: 'loss', pieces: [{ a: 100, b: 109 }] } }); assert.equal(bad.status, 422); assert.match((await bad.json()).error, /has to be the hit/);
   const was = await (await post('/api/drop', { key: 'notcoming' })).json(); assert.equal((await get('/api/edits')).voices.length, 0); await post('/api/restore', was); assert.equal((await get('/api/edits')).voices.length, 1) });
 test('what hits you is written down, and what you ask for opens Claude', async () => {

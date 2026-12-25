@@ -4,9 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GET, page, pictured, POST, video } from '../lib/answers.mjs';
 import { kept, within } from '../lib/folder.mjs';
+import { here } from '../lib/here.mjs';
 import { APP, online } from '../lib/home.mjs';
+import { struck } from '../lib/library.mjs';
 import { Trouble } from '../lib/net.mjs';
-import { known, marked } from '../lib/store.mjs';
+import { known, marked, standing } from '../lib/store.mjs';
 import { zip } from '../lib/zip.mjs';
 import { database } from './db.mjs';
 import { answers } from './mcp.mjs';
@@ -45,8 +47,10 @@ export async function website(env) {
       if (p === '/mcp') { if (!key) return shut(); if (!post) return reply(405, null, { Allow: 'POST' }); const r = await answers(JSON.parse(await text(req, 400000)), f => all.in(key.id, f), { site, app: key.app }); return r ? json(r) : reply(202, null) }
       // The app on a computer of theirs brings what is new there and takes what is new here.
       if (p === '/api/files' && bearer) {
-        if (!key) return shut(); if (!post) return json({ files: (await all.files(key.id, new Map((u.searchParams.get('have') ?? '').split('|').filter(Boolean).map(x => { const [name, version, long] = x.split(' '); return [name, [+version || 0, +long || 0]] })))).filter(f => f.body !== null) });
-        const { name, body, version = 0 } = JSON.parse(await text(req, 3e6)); if (typeof body !== 'string' || !kept(name) || name === 'marks.jsonl' || !(version >= 0)) return json({ error: 'That does not belong in here.' }, 422); const now = await all.save(key.id, name, body, version); return now ? json({ version: now }) : json({ error: 'It has changed here in between.' }, 409) }
+        if (!key) return shut(); if (!post) { const got = (await all.files(key.id, new Map((u.searchParams.get('have') ?? '').split('|').filter(Boolean).map(x => { const [name, version, long] = x.split(' '); return [name, [+version || 0, +long || 0]] })))).filter(f => f.body !== null); return got.some(f => f.name.startsWith('talks/')) ? json({ error: 'Your library has grown, and Recomposer on this computer is too old for it. Update it, and everything comes in.' }, 422) : json({ files: got }) }      // from before every talk had a file of its own
+        const { have, files, ...one } = JSON.parse(await text(req, 3.5e6)); if (Array.isArray(have)) return json(await all.some(key.id, new Map(have.map(([name, version, long]) => [String(name), [+version || 0, +long || 0]])))); const right = f => typeof f?.body === 'string' && kept(f.name) && f.name !== 'marks.jsonl' && (f.version ?? 0) >= 0;
+        if (Array.isArray(files)) return files.length && files.length <= 100 && files.every(right) ? json({ versions: await all.saves(key.id, files.map(f => ({ ...f, version: f.version ?? 0 }))) }) : json({ error: 'That does not belong in here.' }, 422);
+        if (!right(one)) return json({ error: 'That does not belong in here.' }, 422); const now = await all.save(key.id, one.name, one.body, one.version ?? 0); return now ? json({ version: now }) : json({ error: 'It has changed here in between.' }, 409) }
       // Marks go behind the ones that are there, as they are, so they never stand in each other's way.
       if (p === '/api/marks' && bearer && post) { if (!key) return shut(); const rows = String(JSON.parse(await text(req, 60000)).rows ?? '').split('\n').filter(Boolean); if (!rows.length || !rows.every(marked)) return json({ error: 'These are not marks.' }, 422); return json({ version: await all.note(key.id, rows) }) }
       if (p === '/api/leave' && bearer && post) { if (!key) return shut(); await me.take(key.id, key.key); return json({}) }
@@ -85,4 +89,4 @@ export async function website(env) {
       const known = e instanceof Trouble || e instanceof SyntaxError || e instanceof URIError; if (!known) console.error(e); const say = e instanceof Trouble ? e.message : known ? 'That cannot be read.' : 'Something went wrong here. Try it once more.', status = e instanceof Trouble ? 422 : known ? 400 : 500;
       return post || p.startsWith('/api/') ? json({ error: say }, status) : html(fill(file('site/trouble.html'), { say }), { status }) } };
 }
-const mine = files => { const s = GET['/api/shelf'](), lent = new Set(s.sets.filter(x => x.ships).map(x => x.name)), own = s.sources.flatMap(x => x.parts.filter(p => !lent.has(p.set)).map(p => p.key.includes('~') ? 'song' : 'talk')), past = files.find(f => f.name === 'history.json'), h = past && JSON.parse(past.body); return { songs: own.filter(k => k === 'song').length, hits: own.filter(k => k === 'talk').length, struck: s.sources.flatMap(x => x.parts).filter(p => p.hit).length, past: h ? { songs: h.songs?.length ?? 0, talks: h.talks?.length ?? 0, at: h.at } : null, saved: files.map(f => f.at).sort().at(-1) ?? null } };
+const mine = files => { const lib = here(), on = struck(standing().hits), lent = new Set(lib.all.sets.filter(x => x.ships).map(x => x.name)), all = [...lib.part.values()].map(x => x[0]), own = all.filter(p => !lent.has(p.set)).map(p => p.song ? 'song' : 'talk'), past = files.find(f => f.name === 'history.json'), h = past && JSON.parse(past.body); return { songs: own.filter(k => k === 'song').length, hits: own.filter(k => k === 'talk').length, struck: all.filter(p => p.song ? on.songs.has(p.song) : on.voices.has(p.key)).length, past: h ? { songs: h.songs?.length ?? 0, talks: h.talks?.length ?? 0, at: h.at } : null, saved: files.map(f => f.at).sort().at(-1) ?? null } };

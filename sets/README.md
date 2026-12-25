@@ -83,6 +83,36 @@ on believer 2
 
 Instead of a video there may be the `@name` of a file on your computer. Such an edit plays only there, so leave it out of a set you share.
 
+## A collection
+
+Cuts somebody keeps together, to go back and forth in them. They play in the order of the rows, and after the last one the first comes again.
+
+```
+collection beforeexam
+title Before the exam
+tags studying
+goes on
+step sugarcookie
+step nights~2
+step kermit on nights 1
+```
+
+| Row | Means |
+|---|---|
+| `collection` name | The name is short and yours to choose. `title` is what people read |
+| `step` name | A cut. A song needs the number of its place: `nights~2`. Behind it may stand the song a line comes over in this collection |
+| `goes on` | The next cut comes by itself. Without the row every cut repeats until somebody goes on |
+
+## Headings and what waits
+
+| Row | Means |
+|---|---|
+| `theme` heading `\|` categories | With thousands of cuts the categories stand under headings: `theme Hard times \| grief, regret, illness`. A category that is in no row goes where most of its cuts are |
+| `talk` video length day kind labels `\|` people `\|` title `\|` channel | A talk that is known and nothing is cut from yet: `talk kOzmwGmiDHQ 4247 2024-05-31 debate god \| Alex O'Connor \| A title`. The kind is `debate`, `podcast`, `interview` or `speech`. What nobody knows is a `-` |
+| `tune` video length day labels `\|` artist `\|` title `\|` landings | The same for a song: `tune UtF6Jej8yb4 190 - english, pop \| Avicii \| The Nights \| 35.7-86.5` |
+
+Your own library is many files, so that no change touches much: `mine.txt` has your songs, `talks/` a file for every talk with the cuts from it, `collections.txt` what you keep together, and `catalogue.txt` what waits.
+
 ## What Recomposer writes itself
 
 At the end stand rows it fills in: `video` (length, replay graph, channel, title), `level` (how loud it is, and black edges), `notice` (YouTube writes over the picture for that many seconds) and `board` (where the small previews are). You never have to write these. When they are missing, the app asks YouTube.
