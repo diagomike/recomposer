@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "recomposer",
   "display_name": "Recomposer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The hits of the songs and talks you love, cut out and laid over each other.",
   "long_description": "A line from a talk you love comes in over a song you love, and lands as the song opens up. Claude finds the seconds that hit, from the replay graph and the words. Recomposer plays them on your own computer, through YouTube's own player.\n\nIt keeps your set in a folder called Recomposer in your home folder. It asks YouTube about the songs and talks you look at, and lrclib.net for the times of a song's lines. Nothing about you goes anywhere else, unless you connect an account. Then your set, your marks and what you come back to are kept there too, so that you have them on your phone.",
   "author": { "name": "diagomike", "url": "https://github.com/diagomike" },

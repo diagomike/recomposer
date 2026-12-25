@@ -1,6 +1,6 @@
 {
   "name": "recomposer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The hits of the songs and talks you love, cut out and laid over each other. For you and Claude.",
   "type": "module",
   "bin": {
