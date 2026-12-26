@@ -11,7 +11,7 @@ window.Press = (() => {
   function on(el, o) {
     const ok = e => o.ok?.(e.target) !== false;
     el.addEventListener('pointerdown', e => {
-      if (e.button || e.ctrlKey || !e.isPrimary || !ok(e)) return; end(); const at = o.at?.() ?? [e.clientX, e.clientY], ring = make('i', 'hold'); ring.innerHTML = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="37"/></svg>'; ring.style.left = at[0] + 'px'; ring.style.top = at[1] + 'px'; document.body.append(ring);
+      if (e.button || e.ctrlKey || !e.isPrimary || !ok(e)) return; end(); const at = o.at?.() ?? [e.clientX, e.clientY], ring = make('i', 'hold'); ring.innerHTML = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="37"/></svg>'; ring.style.left = at[0] + 'px'; ring.style.top = at[1] + 'px'; (el.closest('dialog') ?? document.body).append(ring);
       P = { el, o, at, ring, on: e.target, id: e.pointerId, from: [e.clientX, e.clientY], now: [e.clientX, e.clientY], timer: setTimeout(open, LONG) }; o.soon?.(e.target) });
     el.addEventListener('click', e => {
       if (performance.now() < mute) return stop(e); if (!ok(e)) return; const t = performance.now(), two = !!e.detail && last?.el === el && t - last.t < TWICE && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 40;
