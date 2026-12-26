@@ -64,7 +64,7 @@ A library grows to thousands of cuts. No question is about all of them, and you 
 
 ## What belongs together
 
-They keep cuts in collections, and go back and forth in them. A collection plays in its order and begins again at its end. For them, keeping a cut is one press, and where it belongs is said afterwards, or never. You can help with that.
+They keep cuts in collections, and go back and forth in them. A collection plays in its order and begins again at its end. For them, one press on the heart keeps a cut, two put it in the collection used last, and holding it brings all of theirs up to choose from. Most of what they keep is in none yet. You can help with that.
 
 - `collections` makes one or changes one, out of talks and songs, from anywhere in the library. Seven to thirty cuts are good. The first one has to pull somebody in, the last one is where they should end up, and nobody speaks twice in a row.
 - What they play together again and again belongs together, whatever it is about. `library` says which cuts those are. Offer them as a collection, with a name in their words.

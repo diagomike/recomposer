@@ -22,6 +22,7 @@ If a song lands too early or too late, change its `land` row and say in the pull
 - No dependencies. Node 20, plain JavaScript, plain CSS. If something needs a library, talk about it in an issue first.
 - `player/` is the first build, kept exactly as it was. What is new goes around it, in `flow/`.
 - By hand first. Whatever changes a library stands once in the table `DO` in `lib/do.mjs`: cuts, songs, categories, headings, collections, edits, what waits. A page reaches an entry as `POST /api/<name>`, and Claude's tools call the same function. Something new goes there first, then onto a page, then into a tool. `test/hands.test.mjs` fails when Claude can do something that nobody can do by hand.
+- One press, two, or a long one: `library/press.js` does that for a mouse and a finger alike. Whatever shows a cut hands it over there, and `Keep.again` and `Keep.reach` in `library/keep.js` do the rest. Rose and the heart mean one thing everywhere: this hits.
 - `npm test` needs no network, Node 22.13 or newer, and less than a minute. With ffmpeg on the computer it also makes a small video and measures it. `test/*.live.mjs` ask YouTube, so run them one at a time and not often.
 - `test/reel.test.mjs` plays edits against a made-up YouTube, on a quick, a usual and a slow line, in a few seconds. Try changes to `edits/reel.js` there first: it shows every shot that comes late, and YouTube is not asked for anything.
 - Everything a person sees is written in plain words. Every error says what happened and what to do.

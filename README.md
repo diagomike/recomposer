@@ -38,9 +38,10 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 | → ← | another song under the same words |
 | 1 2 3 | the hit, its build-up, the whole thing |
 | J L | back five seconds, on five seconds |
-| Enter, or click the picture | this hits |
+| Click the picture, or Enter | this hits, and the heart is lit |
+| Click twice, or Shift + P | into the collection you used last as well |
+| Hold, or P | your collections come up under your hand: go to one and let go |
 | , . | the song lands a little earlier, a little later |
-| P | put it in a collection or a category |
 | T | where to: moods, topics, people, what you keep |
 | M | more like this |
 | A | goes on to the next by itself, or repeats until you go on |
@@ -51,9 +52,9 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 
 Above stand the few places you use most. Behind the three dots are all of them: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere.
 
-**Keeping.** Enter keeps a cut, in one press. Right after it you can say where it belongs, or never: in a collection, which plays in your order and begins again at its end, or in a category like #before a game. A cut can be in as many as you like. What you play together again and again is offered to you as a collection. "From one mood to another" makes a way on the spot, from loss to alive.
+**Keeping.** One click says that it hits you, and the heart lights up. A second one right after it puts the cut in the collection you used last. Hold instead, and your collections come up under your hand: go to one and let go. A mouse and a finger do the same, also on the wall and in the library. A collection plays in your order and begins again at its end. The mark beside the heart, or the right button of the mouse, has everything else, like categories (#before a game). A cut can be in as many as you like. What you play together again and again is offered to you as a collection. "From one mood to another" makes a way on the spot, from loss to alive.
 
-**Share it**, under Put it in, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
+**Share it**, under the mark beside the heart, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
 
 The library shows a few of each kind first, and more when you go into it. Every way in says how much is behind it, so thousands of cuts stay easy to go through.
 
@@ -78,7 +79,7 @@ Everything Claude does in your library you can do yourself. Both go through the 
 
 The website plays your hits as well, on whatever you have in your hand. Sign in there with Google, then press Connect in the library of the app, or tell Claude: "Connect my Recomposer to my account." From then on your set, your marks and your categories are the same in both places, and the app still works when you are offline.
 
-You can ask for things there too. "It begins too late", under Put it in, waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
+You can ask for things there too. "It begins too late", under the mark beside the heart, waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
 
 Claude can also come into your account by itself, in any chat and on your phone: [Add Recomposer to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Recomposer&connectorUrl=https%3A%2F%2Frecomposer.vercel.app%2Fmcp). Claude opens with everything filled in. Press Add, then Connect, and sign in with Google. From then on it changes a cut or does what you asked for wherever you are, without the app. To find new hits it needs YouTube in your browser, or the app on your computer.
 

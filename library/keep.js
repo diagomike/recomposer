@@ -1,25 +1,63 @@
-/* Saving is one press. Where it belongs is said afterwards, or never: the collections it fits best stand ready in one line, everything else in a sheet. A cut can
-   be in as many collections and categories as you like, and it stays where it came from. */
+/* Saving is one press. Where it belongs is a gesture: two presses put it in the collection used last, a long one brings all of them up under the hand. Everything
+   else is in a sheet. A cut can be in as many collections and categories as you like, and it stays where it came from. */
 window.Keep = (() => {
   const { make, num, big } = Ways, get = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error('That did not work. Try it once more.')));
   const post = (u, v) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) }).then(async r => { const d = await r.json().catch(() => null); if (!r.ok || !d) throw Object.assign(new Error(d?.error ?? 'That did not work. Try it once more.'), { enter: d?.enter }); return d });
-  const collect = v => post('/api/collect', v), plain = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f#]/g, ''), name = t => t.replace(/[|\s]+/g, ' ').trim();
+  const collect = v => { N = null; return post('/api/collect', v) }, art = pic => `url("/frames/${encodeURIComponent(pic)}.jpg")`, plain = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f#]/g, ''), name = t => t.replace(/[|\s]+/g, ' ').trim();
 
-  // ---------- the line after saving ----------
-  // It stays a few seconds, and as long as somebody is at it. o: of (the key), say(text) for what went wrong, open() for the sheet, box if it has a place of its own
-  let L = null;
-  async function saved(o) {
-    if (!L) { L = make('div'); L.id = 'saved'; L.setAttribute('role', 'status'); (o.box ?? document.body).append(L); const stay = on => { clearTimeout(L.t); if (!on) L.t = setTimeout(hide, 3500) }; L.onpointerenter = () => stay(true); L.onpointerleave = () => stay(false); L.onfocusin = () => stay(true); L.onfocusout = () => stay(false) }
-    const d = await get('/api/collections?of=' + encodeURIComponent(o.of)).catch(() => null); if (!d || o.still?.() === false) return; const had = d.all.filter(c => c.in), all = d.all.filter(c => !c.in).slice(0, 3);
-    const into = c => async () => { try { const r = await collect({ do: 'put', key: c.key, keys: [o.of] }); L.replaceChildren(make('span', '', `In ${r.title} now.`), act('Take it out', async () => { await collect({ do: 'take', key: c.key, keys: [o.of] }).catch(e => o.say(e.message)); hide() })); wait(4000); o.done?.() } catch (e) { hide(); o.say(e.message) } }, act = (text, f) => { const b = make('button', '', text); b.onclick = e => { e.currentTarget.blur(); f() }; return b };
-    L.replaceChildren(make('span', '', !all.length ? 'Saved.' : had.length ? 'Saved. Also put it in' : 'Saved. Put it in'), ...all.map(c => act(c.title, into(c))), act(d.all.length ? 'Somewhere else' : 'Put it in a collection', () => { hide(); o.open() })); L.classList.add('on'); wait(7000) }
+  // Everything below is told the same: of (the key), x and y (where the hand is), say(text) for what went wrong, done() after a change, more() for the sheet, still()
+  // whether it is still about this cut, box if the line has a place of its own or tell(text, act, does) if the page has one for such lines, from when the hand
+  // is on a button, which stays in sight, and dim when all of the window is a picture.
+  // ---------- the line that says where it is ----------
+  // It stays a few seconds, and as long as somebody is at it.
+  let L = null, N = null;
+  async function told(o, r, out) {
+    o.done?.(r); const busy = until + 260 - performance.now(); if (busy > 0) await new Promise(ok => setTimeout(ok, busy)); if (R || o.still?.() === false) return;
+    const back = v => () => collect(v).then(() => o.done?.(), e => o.say(e.message)), says = [out ? `Out of ${r.title}.` : r.changed?.length === 0 ? `Already in ${r.title}.` : `In ${r.title} now.`, out ? 'Put it back' : 'Take it out', back(out ? { do: 'back', ...r.back } : { do: 'take', key: r.key, keys: [o.of] })]; if (o.tell) return o.tell(...says);
+    if (!L) { L = make('div'); L.id = 'saved'; L.setAttribute('role', 'status'); (o.box ?? document.body).append(L); const stay = on => { clearTimeout(L.t); if (!on) wait(3500) }; L.onpointerenter = () => stay(true); L.onpointerleave = () => stay(false); L.onfocusin = () => stay(true); L.onfocusout = () => stay(false) }
+    const [text, act, does] = says, b = make('button', '', act); b.onclick = () => { b.blur(); hide(); does() }; L.replaceChildren(make('span', '', text), b); L.classList.add('on'); wait(5000) }
   const wait = ms => { clearTimeout(L.t); L.t = setTimeout(hide, ms) }, hide = () => { if (!L) return; clearTimeout(L.t); L.classList.remove('on') };
+
+  // ---------- two presses ----------
+  // Into the one that was used last. On the picture its name comes up where the hand is and goes again.
+  async function again(o) {
+    hide(); try { const r = await collect({ do: 'again', keys: [o.of] }); if (r.none) return naming(stand(o)); if (!o.from) { const c = make('div', 'into', r.title); c.style.top = Math.min(o.y, innerHeight - 110) + 'px'; document.body.append(c); const w = c.offsetWidth/2 + 14; c.style.left = Math.max(w, Math.min(innerWidth - w, o.x)) + 'px'; setTimeout(() => c.remove(), 1500) } told(o, r) } catch (e) { o.say(e.message) } }
+
+  // ---------- a long press ----------
+  // Their collections stand up from where the hand is, the one used last nearest. Go to one and let go, and it is in there. Whoever lets go at once has them in
+  // front of them and presses one. One it is in already has a tick, and going there takes it out. They keep their places for as long as somebody stays.
+  const MOST = 5, STEP = 56, FIRST = 68, NAME = 270; let R = null, order = null, until = 0;
+  const soon = of => (N?.of === of && performance.now() - N.t < 5000 ? N : N = { of, t: performance.now(), d: get('/api/collections?of=' + encodeURIComponent(of)).catch(() => null) }).d;
+  const inOrder = all => { const have = all.map(c => c.key); order = order ? [...have.filter(k => !order.includes(k)), ...order.filter(k => have.includes(k))] : have; return order.map(k => all.find(c => c.key === k)) };
+  // The names stand where there is more room. In a narrow window the pictures go aside a little, until a name fits.
+  function stand(o) { shut(); hide(); const box = make('div'), w = innerWidth, left = o.x > w/2, cx = left ? Math.max(o.x, Math.min(NAME, w - 40)) : Math.min(o.x, Math.max(w - NAME, 40)), r = R = { o, box, left, cx, rows: [], at: -1 }; box.id = 'reach'; for (const [k, v] of [['x', o.x], ['y', o.y], ['cx', cx], ['room', (left ? cx : w - cx) + 11]]) box.style.setProperty('--' + k, v + 'px'); box.classList.toggle('left', left); box.classList.toggle('from', !!o.from); box.classList.toggle('dim', !!o.dim); document.body.append(box); box.onpointermove = e => r.free && move(r, e.clientX, e.clientY); box.onclick = e => { if (e.target === box) shut() }; for (const w of ['wheel', 'touchstart', 'touchend']) box.addEventListener(w, e => e.stopPropagation(), { passive: true }); return r }
+  function shut(slow) { const r = R; if (!r) return; R = null; until = performance.now() + 150; r.box.classList.add('off'); setTimeout(() => r.box.remove(), slow ? 480 : 200); if (r.box.contains(document.activeElement)) document.activeElement.blur() }
+  function reach(o) { const r = stand(o); soon(o.of).then(d => { if (R !== r) return; if (!d) { shut(); return o.say('That did not work. Try it once more.') } d.all.length ? fill(r, inOrder(d.all)) : naming(r) }); return { move: (x, y) => move(r, x, y), drop: () => { if (R !== r) return; if (r.field) return r.field.focus(); if (r.at >= 0) return choose(r, r.at); if (r.went) return shut(); r.free = true }, stay: () => { r.free = true } } }
+  function fill(r, all) {
+    const { o, box } = r, room = up => Math.floor(((up ? o.y : innerHeight - o.y) - FIRST - 34)/STEP) + 1, up = r.up = room(true) > 4 || room(true) >= room(false), n = Math.max(1, Math.min(MOST, all.length, room(up) - 2));
+    box.style.setProperty('--n', n + 2); box.classList.toggle('down', !up); r.rows = [...all.slice(0, n).map(c => ({ c, text: c.title, n: c.n, pic: c.pic })), { does: 'new', text: 'A new one' }, { does: 'more', text: all.length > n ? `All ${all.length}, categories and more` : 'Categories and more' }].map((x, i) => {
+      const b = make('button', x.does ?? ''), pic = make('i'); if (x.pic) pic.style.backgroundImage = art(x.pic); b.append(pic, make('span', '', x.text)); if (x.n != null) b.append(make('small', '', num(x.n))); b.setAttribute('role', x.c ? 'menuitemcheckbox' : 'menuitem'); if (x.c) b.setAttribute('aria-checked', !!x.c.in);
+      b.style.setProperty('--at', (FIRST + i*STEP)*(up ? -1 : 1) + 'px'); b.style.setProperty('--i', i); b.onclick = () => choose(r, i); return { ...x, b } });
+    box.setAttribute('role', 'menu'); box.setAttribute('aria-label', 'Your collections'); box.append(...r.rows.map(x => x.b)); if (r.last) move(r, ...r.last) }
+  const pick = (r, i) => { if (i === r.at) return; r.rows[r.at]?.b.classList.remove('at'); r.at = i; r.rows[i]?.b.classList.add('at'); if (i >= 0 && !r.free) navigator.vibrate?.(5) };
+  function move(r, x, y) { const { o } = r, dy = r.up ? o.y - y : y - o.y, side = r.left ? r.cx - x : x - r.cx, i = Math.round((dy - FIRST)/STEP); r.last = [x, y]; if (Math.hypot(x - o.x, y - o.y) > 30) r.went = true; pick(r, r.rows.length && dy > FIRST - STEP*.6 && side > -90 && side < 380 && i <= r.rows.length ? Math.min(i, r.rows.length - 1) : -1) }
+  async function choose(r, i) {
+    const { o } = r, x = r.rows[i]; if (x.does === 'new') return naming(r); if (x.does === 'more') { shut(); return o.more() } r.box.classList.add('done'); x.b.classList.add('chosen'); if (x.c.in) x.b.setAttribute('aria-checked', false); else { x.b.setAttribute('aria-checked', true); fly(r, x) } shut(true); navigator.vibrate?.(12);
+    if (order.indexOf(x.c.key) >= MOST) order.splice(MOST - 1, 0, ...order.splice(order.indexOf(x.c.key), 1)); try { told(o, await collect({ do: x.c.in ? 'take' : 'put', key: x.c.key, keys: [o.of] }), x.c.in) } catch (e) { o.say(e.message) } }
+  // The cut goes in where it was dropped
+  function fly({ o, box, cx }, { b }) { if (!o.pic || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const f = make('i', 'flies'); f.style.backgroundImage = `url("${o.pic}")`; box.append(f); const to = `translate(${cx - o.x}px, ${b.style.getPropertyValue('--at')})`; f.animate([{ transform: 'none', opacity: 1 }, { transform: `${to} scale(.5)`, opacity: 1, offset: .85 }, { transform: `${to} scale(.4)`, opacity: 0 }], { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' }) }
+  // The first one, or a new one, gets its name where the hand is, and on a phone above the keyboard.
+  function naming(r) {
+    const { o, box } = r, f = make('form'), i = r.field = make('input'), wide = Math.min(340, innerWidth - 32); r.rows = []; r.at = -1; i.placeholder = 'Name the collection'; i.setAttribute('aria-label', 'The name of the new collection'); i.maxLength = 80; i.autocomplete = 'off'; i.spellcheck = false; f.append(i, make('button', '', 'Make it')); f.style.width = wide + 'px'; f.style.left = Math.max(16, Math.min(innerWidth - wide - 16, o.x - wide/2)) + 'px'; f.style.top = (matchMedia('(pointer: coarse)').matches ? Math.min(o.y > 130 ? o.y - 100 : o.y + 44, innerHeight*.3) : o.y > 130 ? o.y - 100 : o.y + 44) + 'px'; box.removeAttribute('role'); box.classList.add('names'); box.replaceChildren(f); i.focus();
+    f.onsubmit = async e => { e.preventDefault(); const title = name(i.value); if (!title) return i.focus(); shut(); try { told(o, { ...await collect({ do: 'make', title, keys: [o.of] }), changed: [o.of] }) } catch (e) { o.say(e.message) } } }
+  addEventListener('keydown', e => {
+    const r = R; if (!r) return; e.stopImmediatePropagation(); if (e.key === 'Escape') { e.preventDefault(); return shut() } if (r.field || !r.rows.length) return; const d = { ArrowUp: r.up ? 1 : -1, ArrowDown: r.up ? -1 : 1 }[e.key]; if (d) { e.preventDefault(); pick(r, Math.max(0, Math.min(r.rows.length - 1, r.at + d))) } else if ((e.key === 'Enter' || e.key === ' ') && r.at >= 0) { e.preventDefault(); choose(r, r.at) } }, true);
 
   // ---------- the sheet ----------
   // o: of (the key) or keys (many of them), say, done(), finger, anchor, more: [[text, does]] for what else can be done with it
   let D = null;
   function sheet(o) {
-    if (D?.box.open) return D.box.close(); hide();
+    if (D?.box.open) return D.box.close(); hide(); shut();
     if (!D) { const box = make('dialog', 'ways'); box.id = 'put'; box.setAttribute('aria-label', 'Put it in'); box.innerHTML = '<div class="top"><input placeholder="Find one, or make a new one" aria-label="Find one, or make a new one" autocomplete="off" spellcheck="false" maxlength="80"><button class="shut" aria-label="Close">×</button></div><div class="body"></div><div class="foot"></div>'; document.body.append(box); D = { box, $: s => box.querySelector(s), field: box.querySelector('input') };
       box.onclick = e => { if (e.target === box) box.close() }; D.$('.shut').onclick = () => box.close(); for (const w of ['wheel', 'touchstart', 'touchend', 'pointermove']) box.addEventListener(w, e => e.stopPropagation(), { passive: true }); D.field.oninput = () => { D.at = D.field.value.trim() ? 0 : -1; list() };
       box.addEventListener('keydown', e => { e.stopPropagation(); const all = [...D.$('.body').querySelectorAll('.pick')]; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); D.at = Math.max(0, Math.min(all.length - 1, D.at + (e.key === 'ArrowDown' ? 1 : -1))); list(); D.$('.at')?.scrollIntoView({ block: 'nearest' }) } else if (e.key === 'Enter' && e.target === D.field && all[Math.max(0, D.at)]) { e.preventDefault(); all[Math.max(0, D.at)].click() } }) }
@@ -39,5 +77,8 @@ window.Keep = (() => {
     const first = D.first?.tags ?? new Set(), shown = want ? tags.filter(t => is(t.name)).slice(0, 8) : tags.filter(t => t.in || first.has(t.name)), low = typed.toLowerCase(), sort = v => post('/api/category', v); if (shown.length || want) h('Categories'); out.push(...shown.map(t => tick('#' + t.name, t.n, t.in, turn('tag ' + t.name, t.in, keys => sort({ do: 'put', name: t.name, keys }), keys => sort({ do: 'take', name: t.name, keys })), t.name === feel))); if (typed && !tags.some(t => t.name === low)) out.push(tick(`New category: #${low}`, null, 0, () => done(sort({ do: 'put', name: low, keys }), true)));
     const y = $('.body').scrollTop; $('.body').replaceChildren(...out); $('.body').scrollTop = y }
 
-  return { saved, hide, sheet, collect, isOpen: () => !!D?.box.open };
+  // The mark beside the heart is lit when the cut is in a collection of theirs, and says in which. It beats when one more has it.
+  function mark(b, of, kept) { const n = kept?.length ?? 0, says = n ? `In ${kept.join(', ')}` : ''; if (kept && b.mark?.of === of && b.mark.n < n) Press.beat(b, true); b.mark = kept && { of, n }; b.classList.toggle('in', n > 0); b.title = `${says || 'Into a collection or a category'}, P`; b.setAttribute('aria-label', says ? `${says}. Put it somewhere else` : 'Put it in a collection or a category') }
+
+  return { soon, reach, again, mark, hide: () => { hide(); shut() }, sheet, collect, isOpen: () => !!D?.box.open || !!R || performance.now() < until };
 })();
