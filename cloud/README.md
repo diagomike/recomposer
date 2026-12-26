@@ -65,6 +65,6 @@ The app's own Flow and Edits run several YouTube players at once and draw over t
 
 ## What it costs
 
-Nothing for a small circle. Vercel's Hobby plan is free as long as the site earns nothing, and it pauses when a month's share is used up. Turso's free plan holds far more than this needs: a full folder is about 200 KB.
+Nothing for a small circle. Vercel's Hobby plan is free as long as the site earns nothing, and it pauses when a month's share is used up. Turso's free plan holds far more than this needs: a folder with 80 talks cut whole, 1,500 songs and thousands of videos that wait is under 2 MB, and no folder can pass 12 MB.
 
 If you run it for others, put your own name and a way to write to you into `site/privacy.html`.
