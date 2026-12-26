@@ -83,5 +83,34 @@ window.Steps = (() => {
     field.oninput = () => { clearTimeout(t); t = setTimeout(look, 140) }; d.onkeydown = e => { e.stopPropagation(); const n = ol.querySelectorAll('li').length, by = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (by && n) { e.preventDefault(); at = limit(at + by, 0, n - 1); mark(); ol.children[at].scrollIntoView({ block: 'nearest' }) } else if (e.key === 'Enter' && e.target === field && n) { e.preventDefault(); choose(ol.children[Math.max(0, at)].dataset.key) } };
     d.replaceChildren(make('p', 'about', SAYS[o.as](o.name)), top, words, ol); raise(d, o); if (matchMedia('(pointer: coarse)').matches) document.activeElement?.blur?.(); else field.focus(); look() }
 
-  return { strip, under, card, list, menu, find, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
+  // ---------- what can be done with one ----------
+  // It comes up where somebody holds the screen, or a line in the list. In a collection something can go in beside it, into it, or into its place, and every change
+  // can be taken back. o: run() is the collection that is open, name(key) what one is called. goes() and goOn(on) are for auto play. into(q) opens another place and
+  // renew(q) this one as it is now, lines() what there is of them. more(key, spot): what else can be done here, as rows.
+  function hands(o) {
+    const wrong = e => o.hint(e.message, 4000);
+    // What plays goes on. If it is the one that went, what stands in its place now plays.
+    async function change(v, says) { let r; try { r = await Keep.collect({ key: o.run().key, ...v }) } catch (e) { wrong(e); throw e } await (r.n ? o.renew({ run: r.key }) : o.into({})); o.lines(); if (says) o.hint(says, 7000, 'Undo', () => Keep.collect({ do: 'back', ...r.back }).then(() => { o.lines(); return o.run()?.key === r.key ? o.renew() : o.into({ run: r.key }) }, wrong)) }
+    // Several can go in one after the other. Each one comes after the last.
+    function choose(as, of, spot) { const did = []; find({ ...spot, as, of, run: o.run().key, name: o.name(of), take: async k => { await change({ do: 'take', keys: [k] }); did.splice(did.indexOf(k), 1) }, put: async k => { await change(as === 'next' ? { do: 'put', keys: [k], after: did.at(-1) ?? of } : as === 'or' ? { do: 'or', of, keys: [k] } : { do: 'swap', of, to: k }, as === 'swap' ? 'Replaced.' : ''); did.push(k) } }) }
+    const pop = (of, spot) => { const to = (text, as) => ({ text, stays: true, does: () => choose(as, of, spot) }); return menu({ ...spot, name: o.name(of), rows: [{ text: 'Auto play', on: o.goes(), does: o.goOn }, null, ...(o.run() ? [to('Add next', 'next'), to('Add as an alternative', 'or'), to('Replace', 'swap'), { text: 'Take it out', does: () => change({ do: 'take', keys: [of] }, 'Taken out.').catch(() => {}) }, null] : []), ...o.more(of, spot)] }) };
+    return { pop, change } }
+
+  // ---------- from one collection to another ----------
+  // They stand one above the other: what hit somebody, then their collections, and everything else after the last one. The order holds for as long as they stay, and
+  // each goes on where they last were in it (spots). The one beside this one is asked for beforehand, so that its first clip can stand ready too. One that was made
+  // up on the spot has another one of its kind below it. o.q() is what is open, o.place(q) brings another one, and o.bring(d) takes in what came with it.
+  const MADE = /^([a-z]+>[a-z]+)(?:~(\d+))?$/, address = l => Ways.address(l.q);
+  function ring(o) {
+    let all = []; const near = new Map(), spots = new Map(), here = () => Ways.address(o.q());
+    async function load() { const d = await get('/api/collections').catch(() => null); if (!d) return; const had = all.map(address), there = new Map(d.lines.map(l => [address(l), l])), hit = l => l.q.hit ? 0 : 1; all = [...d.lines.filter(l => !had.includes(address(l))), ...had.filter(a => there.has(a)).map(a => there.get(a))].sort((a, b) => hit(a) - hit(b)) }
+    function line(d) {
+      const q = o.q(), m = MADE.exec(q.run ?? ''); if (m) { const n = (+m[2] || 0) + d; return n < 0 ? null : { q: { ...q, run: n ? `${m[1]}~${n}` : m[1] } } }
+      const lines = [...all, { q: {} }], i = lines.findIndex(l => address(l) === here()); return i < 0 ? lines[d > 0 ? 0 : lines.length - 1] : lines[(i + d + lines.length) % lines.length] }
+    function coming(d) { const l = line(d); if (!l || address(l) === here()) return null; const at = address(l); if (!near.has(at)) { const x = { q: l.q, at, d: null }; near.set(at, x); x.got = o.place(l.q).then(d => { o.bring(d); return x.d = d }, () => { near.delete(at); return null }) } return near.get(at) }
+    // Where one comes in: at the one they were at last, or at the first.
+    const entry = x => { const order = x?.d?.order ?? [], last = spots.get(x?.at); return order.includes(last) ? last : order[0] };
+    return { load, coming, entry, spots, clear: () => near.clear() } }
+
+  return { strip, under, card, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
 })();

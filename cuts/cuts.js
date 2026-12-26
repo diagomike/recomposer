@@ -10,7 +10,7 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), db = x => 10 ** (x/20); 
 // IN: somebody is signed in, or it is the app on their computer. OWN: the picture itself may take the hand of its owner. For everybody else it is YouTube's.
 const SITE = document.documentElement.dataset, IN = SITE.site !== 'out', OWN = !SITE.site || 'wide' in SITE, HERE = new URLSearchParams(location.search), HOME = location.pathname, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, finger = () => matchMedia('(pointer: coarse)').matches;
 const BROKE = 'The connection broke off.', broke = () => { throw new Error(BROKE) }, answer = async r => { const j = await r.json().catch(() => null); if (!r.ok || !j) throw Object.assign(new Error(j?.error ?? (r.ok ? BROKE : 'That did not work. Try it once more.')), { enter: j?.enter }); return j }, get = u => fetch(u).then(answer, broke), send = (u, v, more) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v), ...more }).then(answer, broke);
-const S = { feed: [], i: 0, cur: null, hits: new Map(), q: Ways.read(location.search), goes: false, auto: { hit: true }, was: null, level: null, items: new Map(), rows: new Map(), row: null, last: new Map(), spots: new Map(), lines: [], near: new Map(), since: 0, came: 0, rounds: 0, bad: new Set(), asked: new Set(), taught: {}, told: new Set(JSON.parse(localStorage.told ?? '[]')) };
+const S = { feed: [], i: 0, cur: null, hits: new Map(), q: Ways.read(location.search), goes: false, auto: { hit: true }, was: null, level: null, items: new Map(), rows: new Map(), row: null, last: new Map(), since: 0, came: 0, rounds: 0, bad: new Set(), fell: new Map(), asked: new Set(), taught: {}, told: new Set(JSON.parse(localStorage.told ?? '[]')) };
 const P = { decks: [], deck: null, begun: false, on: false, wait: false, list: [], i: 0, t: 0 };
 
 // ---------- which one ----------
@@ -112,8 +112,9 @@ function skip(by) { const s = P.list[P.i]; if (!P.begun || !P.on || P.wait) retu
 for (let n = SAFARI ? 1 : finger() ? 3 : 4; n--;) P.decks.push(new Deck()); { const w = new Worker('/cuts/clock.js'); w.onmessage = tick }      // a worker keeps time when this tab lies behind another one
 // Its owner has the picture itself under the hand. It lets go of it as long as YouTube has something else to show or to ask there.
 const glass = OWN ? $('#picture').appendChild(el('div')) : null; if (glass) glass.id = 'glass';
-// A video YouTube will not play here: on to the next one, and it says so.
-function failed(d, code) { const { src } = d; console.warn('YouTube refused', src, code); d.mode = 'failed'; S.bad.add(src); if (d !== P.deck) return; if ((S.failed = (S.failed ?? 0) + 1) > 6) return hint('YouTube is not playing anything here right now.', 1e6); hint('YouTube will not play this one here.', 3000); if (!(lined() ? sideways(1) : S.feed.length > 1 && (show(near(S.i, 1), 1), true))) P.on = false }
+// A video YouTube will not play here: on to the next one, and it says so. Where only its player stumbled, that one begins again, twice at most.
+function failed(d, code) {
+  const { src } = d, n = S.fell.get(src) ?? 0; console.warn('YouTube refused', src, code); if (![100, 101, 150].includes(code) && n < 2) { S.fell.set(src, n + 1); d.mode = 'empty'; d.src = null; if (d === P.deck) cue(P.i); return } d.mode = 'failed'; S.bad.add(src); if (d !== P.deck) return; if ((S.failed = (S.failed ?? 0) + 1) > 6) return hint('YouTube is not playing anything here right now.', 1e6); hint('YouTube will not play this one here.', 3000); if (!(lined() ? sideways(1) : S.feed.length > 1 && (show(near(S.i, 1), 1), true))) P.on = false }
 
 // ---------- moving ----------
 function leave() { const x = now(); if (!S.since || !x) return; const secs = Math.round((performance.now() - S.since)/1000); if (secs > 4 && P.begun && IN) keep({ do: 'stay', what: id(x), secs, rounds: S.rounds }); S.since = 0 }
@@ -127,7 +128,7 @@ function glide(dx, dy, then) {
 function show(i, d = 0, level = null) { leave(); S.i = i; S.level = level; const x = S.cur = S.feed[i]; glide(0, d, () => arrive(x)) }
 function sideways(d, key) { const x = key ? found(key) : beside(d); if (!x || x.key === now().key) return false; const level = keeps(x), j = S.feed.findIndex(y => y.key === x.key); leave(); if (j >= 0 && (lined() || !E.light)) S.i = j; S.level = level; S.cur = x; glide(d, 0, () => arrive(x)); return true }
 async function arrive(x) {
-  Keep.hide(); S.cur = x; S.since = S.came = performance.now(); S.rounds = 0; S.last.set(srcOf(x), S.i); S.spots.set(at(), x.key); credit(); play(); draw(); $('#light').style.backgroundImage = `url("${pic(face(x))}")`;
+  Keep.hide(); S.cur = x; S.since = S.came = performance.now(); S.rounds = 0; S.last.set(srcOf(x), S.i); G.spots.set(at(), x.key); credit(); play(); draw(); $('#light').style.backgroundImage = `url("${pic(face(x))}")`;
   history.replaceState(null, '', `${HOME}?${[at(), 'at=' + encodeURIComponent(x.key)].filter(Boolean).join('&')}`); if (S.feed.length - S.i < 15) grow(); const r = await row(x); if (now() !== x) return; S.row = r; draw() }
 // The talk or the song it is in, with everything in it. All of that can play as soon as it is here.
 const bring = r => { E.media = { ...r.media, ...E.media }; for (const k of [...r.parts.map(p => p.key), r.next, r.prev]) if (k && !S.items.has(k)) { const x = made(k, r); if (x) S.items.set(k, x) } return r };
@@ -135,21 +136,13 @@ function row(x) { if (!S.rows.has(x.key)) S.rows.set(x.key, get(`/api/row?of=${e
 function zoom(to) { const x = now(), c = cutOf(x); if (to === 'whole') { leave(); return location.href = `/video/${srcOf(x)}?t=${Math.max(0, Math.floor(c.a - (x.v ? 6 : 0)))}` } S.level = to; play(); draw(); start() }
 
 // ---------- from one collection to another ----------
-// They stand one above the other: what hit somebody, then their collections, and everything else after the last one. The order holds for as long as they stay, and
-// each goes on where they last were in it. The one below is asked for beforehand, so that its first clip can stand ready too. One that was made up on the spot
-// has another one of its kind below it.
-const MADE = /^([a-z]+>[a-z]+)(?:~(\d+))?$/, address = l => Ways.address(l.q);
-async function lines() { if (!IN) return; const d = await get('/api/collections').catch(() => null); if (!d) return; const had = S.lines.map(address), all = new Map(d.lines.map(l => [address(l), l])), hit = l => l.q.hit ? 0 : 1; S.lines = [...d.lines.filter(l => !had.includes(address(l))), ...had.filter(a => all.has(a)).map(a => all.get(a))].sort((a, b) => hit(a) - hit(b)) }
-function line(d) {
-  const m = MADE.exec(S.q.run ?? ''); if (m) { const n = (+m[2] || 0) + d; return n < 0 ? null : { q: { ...S.q, run: n ? `${m[1]}~${n}` : m[1] } } }
-  const all = [...S.lines, { q: {} }], i = all.findIndex(l => address(l) === at()); return i < 0 ? all[d > 0 ? 0 : all.length - 1] : all[(i + d + all.length) % all.length] }
-function coming(d) { const l = line(d); if (!l || address(l) === at()) return null; const a = address(l); if (!S.near.has(a)) { const x = { q: l.q, d: null }; S.near.set(a, x); x.got = place(l.q).then(d => { E.media = { ...d.media, ...E.media }; return x.d = d }, () => { S.near.delete(a); return null }) } return S.near.get(a) }
-function below() { if (!lined()) return S.feed.length > 1 ? S.feed[near(S.i, 1)] : null; const x = coming(1), order = x?.d?.order; if (!order?.length) return null; const last = S.spots.get(address(x)); return made(order.includes(last) ? last : order[0], x.d) }
-async function cross(d) { const a = at(), x = coming(d), got = x && (x.d ?? await x.got); if (at() !== a) return; if (!got || !await into(x.q, null, d, got)) return back(); hint(E.run?.title ?? (S.q.hit ? 'What hit you' : 'Everything'), 2000) }
+const G = Steps.ring({ q: () => S.q, place, bring: d => E.media = { ...d.media, ...E.media } }), lines = () => IN && G.load();
+function below() { if (!lined()) return S.feed.length > 1 ? S.feed[near(S.i, 1)] : null; const x = G.coming(1), key = G.entry(x); return key ? made(key, x.d) : null }
+async function cross(d) { const a = at(), x = G.coming(d), got = x && (x.d ?? await x.got); if (at() !== a) return; if (!got || !await into(x.q, null, d, got)) return back(); hint(E.run?.title ?? (S.q.hit ? 'What hit you' : 'Everything'), 2000) }
 // Another part of the library takes the place of this one.
 async function into(q, key, d = 1, old) {
   const got = old ?? await place(q, from(key)).catch(e => (hint(e.message, 4000), null)); if (!got) return false; if (!got.order.length) return hint('Nothing is in there yet.', 3000), false;
-  leave(); const was = at(); S.q = q; S.first = key; S.row = null; S.last.clear(); take(got, old); const to = key ?? (at() !== was ? S.spots.get(at()) : null), i = to ? S.feed.findIndex(x => x.key === to) : 0; if (IN && at()) keep({ do: 'go', what: at() }); show(Math.max(0, i), d); return true }
+  leave(); const was = at(); S.q = q; S.first = key; S.row = null; S.last.clear(); take(got, old); const to = key ?? (at() !== was ? G.spots.get(at()) : null), i = to ? S.feed.findIndex(x => x.key === to) : 0; if (IN && at()) keep({ do: 'go', what: at() }); show(Math.max(0, i), d); return true }
 
 // ---------- what they keep ----------
 // Somebody who is not signed in keeps it in this browser until they are.
@@ -199,27 +192,18 @@ const L = Steps.list($('#list'), { from: () => $('#about'), turned: makeRoom, go
 // Another one plays in this step from now on. When it is the step that plays, it plays at once, and only then its video is asked for.
 function pick(of, to) {
   const all = E.run.steps, n = all.findIndex(s => s.key === of), a = all[n]?.all?.find(a => a.key === to), i = S.feed.findIndex(x => x.key === of), x = S.items.get(to); if (!a || !x || i < 0) return; const on = now().key === of; S.items.set(of, S.feed[i]); all[n] = { ...a, all: all[n].all }; S.feed[i] = x;
-  if (on) { leave(); S.level = null; S.cur = x; glide(1, 0, () => arrive(x)); start() } else draw(); Keep.collect({ do: 'pick', key: E.run.key, of, to }).then(r => { S.near.clear(); if (r.key !== E.run?.key) renew({ run: r.key }) }, e => { hint(e.message, 4000); renew() }) }
+  if (on) { leave(); S.level = null; S.cur = x; glide(1, 0, () => arrive(x)); start() } else draw(); Keep.collect({ do: 'pick', key: E.run.key, of, to }).then(r => { G.clear(); if (r.key !== E.run?.key) renew({ run: r.key }) }, e => { hint(e.message, 4000); renew() }) }
 
 // ---------- what can be done with one ----------
-// It comes up where somebody holds the screen, or a line in the list. In a collection something can go in beside it, into it, or into its place.
-function pop(x, y, key = now().key) {
-  const it = found(key) ?? now(), of = it.key, spot = { x, y, below: $('#picture').getBoundingClientRect().bottom }, to = (text, as) => ({ text, stays: true, does: () => choose(as, it, spot) }); tell('more');
-  return Steps.menu({ ...spot, name: titleOf(it), rows: [{ text: 'Auto play', on: S.goes, does: goOn }, null,
-    ...(IN && E.run ? [to('Add next', 'next'), to('Add as an alternative', 'or'), to('Replace', 'swap'), { text: 'Take it out', does: () => change({ do: 'take', keys: [of] }, 'Taken out.') }, null] : []),
-    ...(IN ? [{ text: E.run ? 'Put it in another collection' : 'Put it in a collection', does: () => putIn(of, spot) }] : []), { text: 'More like this', does: () => into({ like: of }) }, ...(IN ? [{ text: 'Ask Claude to change it', does: () => wish(of) }, { text: 'Share', does: () => share(it) }] : [{ text: 'Sign in to keep it', does: enter }])] }) }
-// Several can go in one after the other. Each one comes after the last.
-function choose(as, x, spot) { const did = []; Steps.find({ ...spot, as, of: x.key, run: E.run.key, name: titleOf(x), take: async k => { await change({ do: 'take', keys: [k] }); did.splice(did.indexOf(k), 1) }, put: async k => { await change(as === 'next' ? { do: 'put', keys: [k], after: did.at(-1) ?? x.key } : as === 'or' ? { do: 'or', of: x.key, keys: [k] } : { do: 'swap', of: x.key, to: k }, as === 'swap' ? 'Replaced.' : ''); did.push(k) } }) }
-// A change in the collection that is open. What plays goes on. If it is the one that went, what stands in its place now plays.
-async function change(v, says) {
-  let r; try { r = await Keep.collect({ key: E.run.key, ...v }) } catch (e) { hint(e.message, 4000); throw e } await (r.n ? renew({ run: r.key }) : into({})); lines();
-  if (says) hint(says, 7000, 'Undo', () => Keep.collect({ do: 'back', ...r.back }).then(() => (lines(), E.run?.key === r.key ? renew() : into({ run: r.key })), e => hint(e.message, 4000))) }
+const it = key => found(key) ?? now(), H = Steps.hands({ run: () => IN && E.run, name: key => titleOf(it(key)), goes: () => S.goes, goOn: on => goOn(on), into: q => into(q), renew: q => renew(q), lines, hint: (...x) => hint(...x),
+  more: (of, spot) => [...(IN ? [{ text: E.run ? 'Put it in another collection' : 'Put it in a collection', does: () => putIn(of, spot) }] : []), { text: 'More like this', does: () => into({ like: of }) }, ...(IN ? [{ text: 'Ask Claude to change it', does: () => wish(of) }, { text: 'Share', does: () => share(it(of)) }] : [{ text: 'Sign in to keep it', does: enter }])] });
+const pop = (x, y, key = now().key) => { tell('more'); return H.pop(it(key).key, { x, y, below: $('#picture').getBoundingClientRect().bottom }) };
 function putIn(of, { x, y }) { Keep.sheet({ of, anchor: Press.spot(x, y), finger: finger(), say: t => hint(t, 4000), done: kept }) }
-const kept = () => { S.near.clear(); lines(); if (E.run) renew() };
+const kept = () => { G.clear(); lines(); if (E.run) renew() };
 // The place that is open as it is now. What plays goes on, and a long feed stays as it is, in the order they are going through it: only what has changed in it
 // comes anew.
 async function renew(q = S.q) {
-  const x = now(), a = at(), old = E.light && { ...E, feed: S.feed }, d = await place(q, from(x.key)).catch(() => null); if (!d || at() !== a || now() !== x) return; S.near.clear(); S.q = q; S.was = at(); take(d); if (E.run) S.goes = E.run.goes; if (IN) answers(d.mine); let i = S.feed.findIndex(y => y.key === x.key);
+  const x = now(), a = at(), old = E.light && { ...E, feed: S.feed }, d = await place(q, from(x.key)).catch(() => null); if (!d || at() !== a || now() !== x) return; G.clear(); S.q = q; S.was = at(); take(d); if (E.run) S.goes = E.run.goes; if (IN) answers(d.mine); let i = S.feed.findIndex(y => y.key === x.key);
   if (old && E.light) { const fresh = new Map(S.feed.map(y => [y.key, y])); for (const [k, s] of Object.entries(old.songs)) E.songs[k] ??= s; E.voices.push(...old.voices.filter(v => !fresh.has(v.key))); Object.assign(E, { order: old.order, more: old.more }); S.feed = old.feed.map(y => fresh.get(y.key) ?? y); i = S.feed.findIndex(y => y.key === x.key) }
   if (i < 0 && lined() && S.feed.length) return show(clamp(S.i, 0, S.feed.length - 1)); const same = y => JSON.stringify(y.v?.cuts ?? y.s.only) === JSON.stringify(x.v?.cuts ?? x.s.only); if (i >= 0) { S.i = i; if (same(S.feed[i])) S.feed[i] = x; else S.cur = S.feed[i] } nav(); bar(); draw(); row(now()).then(r => { if (r?.of !== now().key) return; S.row = r; draw() }) }
 
@@ -248,7 +232,7 @@ Press.on($('#hit'), { pull: true, at: () => Press.middle($('#hit')), soon: () =>
 // The screen: two presses say that it hits, and it goes into the collection used last. A long one brings up what can be done. One alone does nothing, except on the
 // picture of its owner, where it stops and goes on. A line in the list can be held too.
 let resting; Press.on($('main'), { ok: t => !t.closest('#hit, #list, #hint :is(a, button), #saved'), hold: (x, y) => pop(x, y), menu: (x, y) => pop(x, y), tap: (x, y, two, t) => {
-  if (t.closest('button, a')) return false; clearTimeout(resting); if (!two) { if (t === glass) resting = setTimeout(pause, 300); return } const it = now(), had = struck(it); tell('hit'); Press.love(x, y); if (!had) love(it, true); if (IN) again(x, y, { from: false, easy: true }) } });
+  if (t.closest('button, a')) return false; clearTimeout(resting); if (!two) { if (t === glass) resting = setTimeout(pause, 345); return } const it = now(), had = struck(it); tell('hit'); Press.love(x, y); if (!had) love(it, true); if (IN) again(x, y, { from: false, easy: true }) } });
 Press.on($('#list'), { ok: t => t.closest('[data-or], [data-key]'), tap: () => false, hold: (x, y, t) => pop(x, y, heldIn(t)), menu: (x, y, t) => pop(x, y, heldIn(t)) }); const heldIn = t => { const e = t.closest('[data-or], [data-key]'); return e.dataset.or ?? e.dataset.key };
 const quiet = f => e => { e.currentTarget.blur(); f(e) }; $('#down').onclick = quiet(() => step(1)); $('#before').onclick = quiet(() => side(-1)); $('#after').onclick = quiet(() => side(1)); $('#who').onclick = $('#from').onclick = quiet(() => zoom('whole')); $('#about').onclick = quiet(() => L.turn()); for (const b of document.querySelectorAll('#lane nav button')) b.onclick = quiet(() => zoom(b.dataset.level));
 $('#graph').onclick = quiet(e => jump(under(e).key)); $('#graph').onpointermove = e => e.pointerType === 'mouse' && about(under(e)); $('#graph').onpointerleave = () => about(); for (const [b, d] of [['#before', -1], ['#after', 1]]) { $(b).onpointerenter = e => { const y = e.pointerType === 'mouse' && beside(d); if (y) about({ key: y.key, title: titleOf(y) }) }; $(b).onpointerleave = () => about() }
