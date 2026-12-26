@@ -40,8 +40,8 @@
       set.about.forEach((r, i) => say(r.map(w => w[0]).join(' '), L.pad, L.text - (set.about.length - 1 - i)*set.small*1.32, .95*top, 400, set.small));
       let i = 0; const leaves = 1 - both((t - T.end + 1.1)/.4); set.rows.forEach((r, n) => { for (const [w, px] of r) { const k = out((t - T.first - (words[song ? 0 : i][1] - first)*slow)/.16)*leaves; i++; if (k <= 0) continue; font(600, set.size); x.textAlign = 'left'; x.fillStyle = ink(k); x.fillText(w, L.pad + px, L.text - (set.rows.length - 1 - n)*set.size*1.1) } });
       // Below it: everybody who is in it, and the way back
-      if (!gone) return; const f = both((since - .7)/.6)*leaves, from = song || d.who === d.by ? `${d.by}, ${clock(d.a)}` : `${d.who} on ${d.by}, ${clock(d.a)}`, over = d.over ? `over ${d.over.title} by ${d.over.by}` : '';
-      if (shape === 'phone') { say(from, L.pad, L.foot, .72*f); say(over, L.pad, L.foot + L.step, .72*f); const y = L.foot + L.step*(over ? 2.75 : 1.75); say('Make your own', L.pad, y, f, 600, L.small*1.15); say(d.site, L.pad, y + L.step*1.05, f, 600, L.small*1.15) }
-      else { const half = (W - 2*L.pad)*.56; say(from, L.pad, L.foot, .72*f, 400, L.small, 'left', half); say(over, L.pad, L.foot + L.step, .72*f, 400, L.small, 'left', half); say('Make your own', W - L.pad, L.foot, f, 600, L.small, 'right', half*.76); say(d.site, W - L.pad, L.foot + L.step, f, 600, L.small, 'right', half*.76) }
+      if (!gone) return; const f = both((since - .7)/.6)*leaves, from = song || d.who === d.by ? `${d.by}, ${clock(d.a)}` : `${d.who} on ${d.by}, ${clock(d.a)}`;
+      if (shape === 'phone') { say(from, L.pad, L.foot, .72*f); const y = L.foot + L.step*1.75; say('Make your own', L.pad, y, f, 600, L.small*1.15); say(d.site, L.pad, y + L.step*1.05, f, 600, L.small*1.15) }
+      else { const half = (W - 2*L.pad)*.56; say(from, L.pad, L.foot, .72*f, 400, L.small, 'left', half); say('Make your own', W - L.pad, L.foot, f, 600, L.small, 'right', half*.76); say(d.site, W - L.pad, L.foot + L.step, f, 600, L.small, 'right', half*.76) }
     } } };
 }
