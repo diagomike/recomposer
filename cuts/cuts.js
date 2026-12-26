@@ -1,224 +1,282 @@
-/* The hits in YouTube's own player. One plays at a time, you see it whole, and nothing lies over it. So it works on a phone, and on a page that is open to
-   everybody. First the words, each piece at its second. Where the last one ends the song goes on, at the second it lands: it was opened beforehand, silent, and
-   stands there waiting. Safari only lets a player begin that you have touched, so there it is a single one, and the song takes as long as it takes to load.
-   What plays is a place in the library: everything, a person, a topic, a mood, what hit you, a collection. Down is a different talk or song in it. Sideways is
-   the next thing in the same one: hit after hit, or each with its build-up, whichever you are in. In a collection up and down go through it in its order. And
-   every hit can be opened: the hit, its build-up, the whole thing. */
+/* The hits in YouTube's own player. Every one is a clip of its own: a line from a talk with what leads up to it, or a song where it lands. One plays at a time, you
+   see it whole, and nothing lies over it. So it works on a phone, and on a page that is open to everybody.
+   Sideways is the next one in the same line: the next thing said in this talk, or the next step of a collection, where talks and songs come one after the other.
+   Up and down is another talk or song, or another collection. What comes next, beside it and below, is opened beforehand, silent, and stands there waiting. In
+   one talk nothing is loaded again: the next thing said is another second of the same video. Safari only lets a player begin that you have touched, so there it
+   is a single one, and what comes next takes as long as it takes to load.
+   There is hardly a button. A tap on the title lists everything in here, and whoever holds the screen has the rest under the hand. */
 const $ = s => document.querySelector(s), body = document.body, el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), db = x => 10 ** (x/20);      // score.js counts with these
-const IN = document.documentElement.dataset.site !== 'out', HERE = new URLSearchParams(location.search), HOME = location.pathname, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// IN: somebody is signed in, or it is the app on their computer. OWN: the picture itself may take the hand of its owner. For everybody else it is YouTube's.
+const SITE = document.documentElement.dataset, IN = SITE.site !== 'out', OWN = !SITE.site || 'wide' in SITE, HERE = new URLSearchParams(location.search), HOME = location.pathname, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, finger = () => matchMedia('(pointer: coarse)').matches;
 const BROKE = 'The connection broke off.', broke = () => { throw new Error(BROKE) }, answer = async r => { const j = await r.json().catch(() => null); if (!r.ok || !j) throw Object.assign(new Error(j?.error ?? (r.ok ? BROKE : 'That did not work. Try it once more.')), { enter: j?.enter }); return j }, get = u => fetch(u).then(answer, broke), send = (u, v, more) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v), ...more }).then(answer, broke);
-const S = { feed: [], i: 0, cur: null, hits: new Map(), pick: {}, q: Ways.read(location.search), goes: false, was: null, level: null, items: new Map(), rows: new Map(), row: null, last: new Map(), since: 0, rounds: 0, bad: new Set(), asked: new Set(), told: new Set(JSON.parse(localStorage.told ?? '[]')) };
-const P = { decks: [], deck: null, begun: false, on: false, wait: false, list: [], i: 0, t: 0, way: 'down' };
+const S = { feed: [], i: 0, cur: null, hits: new Map(), q: Ways.read(location.search), goes: false, auto: { hit: true }, was: null, level: null, items: new Map(), rows: new Map(), row: null, last: new Map(), spots: new Map(), lines: [], near: new Map(), since: 0, came: 0, rounds: 0, bad: new Set(), asked: new Set(), taught: {}, told: new Set(JSON.parse(localStorage.told ?? '[]')) };
+const P = { decks: [], deck: null, begun: false, on: false, wait: false, list: [], i: 0, t: 0 };
 
 // ---------- which one ----------
-const now = () => S.cur, song = x => !x.v, songOf = x => E.songs[x.on.song], landOf = x => songOf(x).lands[x.on.land ?? 0] ?? songOf(x).only[0], keyOf = x => x.v?.key ?? x.on.song, srcOf = x => x.v ? x.v.cuts.find(c => c.hit).src : songOf(x).src, id = x => `${x.v?.key ?? ''} > ${x.on.song} ${(x.on.land ?? 0) + 1}`, struck = x => S.hits.has(id(x));
-const pic = name => `/frames/${encodeURIComponent(name)}.jpg`, big = t => t[0].toUpperCase() + t.slice(1);
-const item = v => { const over = E.run?.over?.[v.key]; return { v, feel: v.feel, on: over ? v.on.find(o => o.song === over.song && (o.land ?? 0) === over.land) ?? { ...over } : v.on[S.pick[v.key] ?? 0] ?? v.on[0] } }, tune = (k, s) => ({ v: null, feel: s.feels?.[0] ?? 'joy', on: { song: k, land: 0 } });
+// key says which cut it is, v is a line from a talk and s a song at one of its places.
+const now = () => S.cur, song = x => !x.v, cutOf = x => x.v ? x.v.cuts.find(c => c.hit) : { src: x.s.src, ...x.s.only[0] }, srcOf = x => cutOf(x).src, titleOf = x => (x.v ?? x.s).title ?? '', whoOf = x => x.v ? x.v.who : x.s.by, face = x => x.v ? 'v-' + x.key : x.key + '-only', pic = name => `/frames/${encodeURIComponent(name)}.jpg`;
+// What somebody pressed the heart for. An older one names the song that lay under the words then, and it still counts for the words.
+const id = x => x.v ? `${x.key} > - 1` : ` > ${x.key} 1`, keyIn = what => what.startsWith(' > ') ? what.slice(3).replace(/ \d+$/, '') : what.split(' > ')[0], hearts = x => [...S.hits.keys()].filter(k => x.v ? k.startsWith(x.key + ' > ') : k === id(x)), struck = x => hearts(x).length > 0;
 // The place that is open, as an address says it. Somebody who is not signed in has what hit them in this browser only.
-const at = () => Ways.address(S.q), mineHere = () => [...S.hits.keys()].map(k => k.startsWith(' > ') ? k.slice(3).replace(/ \d+$/, '') : k.split(' > ')[0]).join(','), asks = q => Ways.address(!IN && q.hit ? { keys: mineHere() } : q), inOrder = () => !!(E.run || S.q.hit || S.q.loose || S.q.keys);
-const made = k => { const v = E.voices.find(v => v.key === k), s = E.songs[k]; return v?.on.length ? item(v) : s?.only?.length ? tune(k, s) : null };
-function take(d) {
-  Object.assign(E, { songs: d.songs, voices: d.voices, lanes: d.lanes, order: d.order, more: d.more, light: d.light, run: d.run, name: d.name, bar: Ways.steady(E.bar, d.bar), saved: d.saved }); Object.assign(E.media, d.media); S.items.clear(); S.rows.clear();
-  if (d.mine.length || IN) { S.hits.clear(); for (const m of d.mine) { if (m.do === 'hit') S.hits.set(m.what, [m.from, m.to]); if (m.do === 'unhit') S.hits.delete(m.what); if (m.do === 'song') S.pick[m.voice] = m.pick } } for (const m of waiting()) if (m.do === 'hit') S.hits.set(m.what, [m.from, m.to]);
-  S.feed = d.order.map(made).filter(Boolean); if (S.was !== at()) { S.was = at(); S.goes = E.run ? E.run.goes : !!S.q.hit } }
+const at = () => Ways.address(S.q), mineHere = () => [...new Set([...S.hits.keys()].map(keyIn))].join(','), asks = q => Ways.address(!IN && q.hit ? { keys: mineHere() } : q), place = (q, more = '') => get(`/api/edits?${asks(q)}${more}`), from = key => key ? '&at=' + encodeURIComponent(key) : '';
+// A line is what has an order of its own: a collection, what hit them, what somebody chose. In one of those sideways goes from step to step.
+const lined = () => !!(E.run || S.q.hit || S.q.loose || S.q.keys), sort = () => S.q.hit ? 'hit' : at() || 'all';
+const made = (k, d = E) => { const v = d.voices.find(v => v.key === k), s = d.songs[k]; return v ? { key: k, v } : s?.only?.length ? { key: k, s } : null };
+// old: it was asked for a while ago, so it knows less than the page does about what they did since.
+function take(d, old) {
+  Object.assign(E, { songs: d.songs, voices: d.voices, lanes: d.lanes, order: d.order, more: d.more, light: d.light, run: d.run, name: d.name, bar: Ways.steady(E.bar, d.bar) }); Object.assign(E.media, d.media); S.items.clear(); S.rows.clear();
+  if (!old) { if (d.mine.length || IN) { S.hits.clear(); for (const m of d.mine) { if (m.do === 'hit') S.hits.set(m.what, [m.from, m.to]); if (m.do === 'unhit') S.hits.delete(m.what) } } for (const m of waiting()) if (m.do === 'hit') S.hits.set(m.what, [m.from, m.to]) }
+  S.feed = d.order.map(k => made(k)).filter(Boolean); for (const s of d.run?.steps ?? []) for (const a of s.all ?? []) { const x = made(a.key); if (x) S.items.set(a.key, x) }
+  if (S.was !== at()) { S.was = at(); S.goes = d.run ? d.run.goes : !!S.auto[lined() ? sort() : 'all'] } }
 // The next part of a long place comes before you are at the end of this one.
-let growing = false; async function grow() { if (!E.more || growing) return; const a = at(), from = E.more; growing = true; const d = await get(`/api/edits?${asks(S.q)}&from=${from}${S.first ? '&at=' + encodeURIComponent(S.first) : ''}`).catch(() => null); growing = false; if (!d || a !== at() || E.more !== from) return; for (const [k, s] of Object.entries(d.songs)) E.songs[k] ??= s; for (const [k, m] of Object.entries(d.media)) E.media[k] ??= m; const had = new Set(E.voices.map(v => v.key)), more = d.order.filter(k => !E.order.includes(k)); E.voices.push(...d.voices.filter(v => !had.has(v.key))); E.order.push(...more); E.more = d.more; S.feed.push(...more.map(made).filter(Boolean)) }
+let growing = false; async function grow() { if (!E.more || growing) return; const a = at(), n = E.more; growing = true; const d = await place(S.q, `&from=${n}${from(S.first)}`).catch(() => null); growing = false; if (!d || a !== at() || E.more !== n) return; for (const [k, s] of Object.entries(d.songs)) E.songs[k] ??= s; for (const [k, m] of Object.entries(d.media)) E.media[k] ??= m; const had = new Set(E.voices.map(v => v.key)), more = d.order.filter(k => !E.order.includes(k)); E.voices.push(...d.voices.filter(v => !had.has(v.key))); E.order.push(...more); E.more = d.more; S.feed.push(...more.map(k => made(k)).filter(Boolean)) }
 // Down goes on to the next talk or song. In a small place that is where you last were in it, or where people go back to most. A long one brings every talk once
-// and then each of them again, and what has an order of its own is gone through in it.
+// and then each of them again.
 function near(i, d) {
-  const n = S.feed.length, step = (i, ok) => { for (let k = 1; k <= n; k++) { const j = ((i + d*k) % n + n) % n; if (ok(S.feed[j])) return j } return i }; if (inOrder()) return step(i, () => true);
+  const n = S.feed.length, step = (i, ok) => { for (let k = 1; k <= n; k++) { const j = ((i + d*k) % n + n) % n; if (ok(S.feed[j])) return j } return i };
   const here = srcOf(S.feed[i]), j = step(i, x => srcOf(x) !== here), there = srcOf(S.feed[j]); if (there === here) return step(i, () => true); if (!E.lanes || E.light) return j; const top = S.feed.findIndex(x => x.v?.top && srcOf(x) === there); return S.last.get(there) ?? (top < 0 ? S.feed.findIndex(x => srcOf(x) === there) : top) }
+// Sideways from this one. It goes round at the ends, and out of a talk that is over into the next one of its kind.
+const found = key => key && (S.feed.find(x => x.key === key) ?? S.items.get(key));
+function beside(d) { if (lined()) { const n = S.feed.length; return n > 1 ? S.feed[(S.i + d + n) % n] : null } const r = S.row; if (!r || r.of !== now().key) return null; const i = r.parts.findIndex(p => p.key === r.of); return found(r.parts[i + d]?.key ?? (d > 0 ? r.next : r.prev) ?? r.parts.at(d > 0 ? 0 : -1)?.key) }
 
-// ---------- one cut as what one player can do ----------
-const lineOf = x => { if (!x.line || x.line.on !== x.on) { x.line = score(x.v, x.on); x.line.on = x.on } return x.line };
-const tight = l => l.v ? [Math.max(0, l.hit - 1.4), Math.min(l.len, l.land + 11)] : [0, Math.min(l.len, 15)];
-// How much of it repeats, on the clock of the line: what hit you, or what you opened, or all of it. Of a song that is always the cut as it was made.
-const depth = () => S.level ?? (song(now()) || struck(now()) ? 'hit' : 'lead'), range = (x, how) => { const l = lineOf(x), had = S.hits.get(id(x)); return song(x) || how === 'lead' ? [0, l.len] : had ?? (how === 'hit' ? tight(l) : [0, l.len]) };
-function parts(x, how = S.level) {
-  const l = lineOf(x), [from, to] = range(x, how), out = [], land = landOf(x);
-  if (song(x)) { const back = how === 'lead' ? Math.min(14, land.a) : 0; return [{ kind: 'song', src: songOf(x).src, a: land.a + (back ? -back : from), b: back ? land.b : land.a + to, at: back ? -back : from }] }
-  for (const s of l.spans) { if (s.kind !== 'voice') continue; let cut = Math.max(0, from - s.at); if (cut > .3 && from < l.hit) cut = Math.max(cut, l.hit - .06 - s.at); const a = s.a + cut, b = s.a + Math.min(s.to, to) - s.at; if (b - a > .3) out.push({ kind: 'voice', src: s.src, a, b, at: s.at + cut }) }      // never in the middle of a word: on the line itself
-  if (to > l.land + .4) { const skip = Math.max(0, from - l.land); out.push({ kind: 'song', src: songOf(x).src, a: land.a + skip, b: land.a + to - l.land, at: l.land + skip }) } return out }
+// ---------- one clip as what one player can do ----------
+// A line from a talk is a few pieces of one video, and one of them is its hit. at: where a piece begins on the clock of the clip, which knows no gaps.
+const lineOf = x => x.line ??= (() => { let at = 0; const all = (x.v?.cuts ?? [{ ...cutOf(x), hit: true }]).map(c => { const p = { kind: x.v ? 'voice' : 'song', src: c.src, a: c.a, b: c.b, hit: !!c.hit, at }; at += c.b - c.a; return p }); return { all, hit: all.find(p => p.hit).at, len: at } })();
+// How much of it plays: the hit alone, or with everything that leads up to it. A song and what hit somebody are the hit, until they open it.
+const depth = (x = now(), level = S.level) => level ?? (song(x) || struck(x) ? 'hit' : 'lead'), INTO = 14;
+function parts(x, how) {
+  const { all } = lineOf(x), out = []; if (song(x)) { const back = how === 'lead' ? Math.min(INTO, all[0].a) : 0; return [{ ...all[0], a: all[0].a - back, at: -back }] }
+  for (const p of how === 'hit' ? all.filter(p => p.hit) : all) { const l = out.at(-1); if (l && l.src === p.src && Math.abs(l.b - p.a) < .06) l.b = p.b; else out.push({ ...p }) } return out }
+// Sideways in a talk you stay in what you are in: hit after hit, or each with its build-up. In a line every step comes as it is, until somebody chose.
+const keeps = x => lined() ? S.level : depth() === 'lead' ? 'lead' : song(x) ? null : 'hit';
 
 // ---------- the players ----------
-const LEAD_IN = .5, BEFORE = .08, BREATH_ = .28, loudness = s => s.kind === 'voice' ? set(s.src, -20) : set(s.src, -15), ua = navigator.userAgent, SAFARI = /iP(hone|od|ad)/.test(ua) || (/Safari\//.test(ua) && !/Chrom|Android|Firefox|Edg/.test(ua));
+// Words stand a little lower than music: that is how loud they seem next to each other. YouTube says how loud every video is.
+const LEAD_IN = .5, BEFORE = .08, loudness = s => set(s.src, s.kind === 'voice' ? -18 : -16), ua = navigator.userAgent, SAFARI = /iP(hone|od|ad)/.test(ua) || (/Safari\//.test(ua) && !/Chrom|Android|Firefox|Edg/.test(ua));
 const API = new Promise(ok => { window.onYouTubeIframeAPIReady = ok; const s = el('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s) });
 class Deck {
   constructor() {
     this.src = null; this.mode = 'empty'; this.at = 0; this.vol = -1; this.box = el('div', 'deck'); const at = el('div'); this.box.append(at); $('#picture').append(this.box);
     this.ready = API.then(() => new Promise(ok => { this.yt = new YT.Player(at, { width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, origin: location.origin }, events: { onReady: () => { this.open_ = true; ok() }, onStateChange: e => this.changed(e.data), onError: e => failed(this, e.data), onAutoplayBlocked: () => this === P.deck && blocked() } }) })) }
   changed(s) { if (s === 1 && this.mode === 'opening') { if (Math.abs(this.time() - this.at) > 3) return void setTimeout(() => this.state() === 1 && this.changed(1), 200); this.mode = 'waiting'; this.yt.pauseVideo(); this.yt.seekTo(this.at, true) } if (this === P.deck) turned(s) }
-  time() { return this.open_ ? this.yt.getCurrentTime?.() ?? 0 : 0 } state() { return this.open_ ? this.yt.getPlayerState?.() ?? -1 : -1 }
+  time() { return this.open_ ? this.yt.getCurrentTime?.() ?? 0 : 0 } state() { return this.open_ ? this.yt.getPlayerState?.() ?? -1 : -1 } loaded() { return (this.yt?.getVideoLoadedFraction?.() ?? 0)*(this.yt?.getDuration?.() ?? 0) }
   volume(g) { const v = Math.round(clamp(g, 0, 1)*100); if (v === this.vol || !this.open_) return; if (!v) this.yt.mute(); else if (this.vol <= 0) this.yt.unMute(); this.vol = v; this.yt.setVolume(v) }
-  // Opened beforehand: silent, and standing still at its second until it is its turn.
-  async open(src, at) { if (this.src === src && Math.abs(this.at - at) < .05) return; const here = this.src === src && this.mode === 'waiting'; this.src = src; this.at = at; if (here) return this.yt.seekTo(at, true); this.mode = 'opening'; this.asked = performance.now(); await this.ready; if (this.src !== src || this.mode !== 'opening') return; this.volume(0); this.yt.loadVideoById({ videoId: src, startSeconds: at }) }
+  // Opened beforehand: silent, and standing still at its second until it is its turn. One that has this video already only goes to another second of it.
+  async open(src, at) { const here = this.src === src && this.mode === 'waiting'; this.src = src; this.at = at; this.left = 0; this.asked = performance.now(); if (here) return this.yt.seekTo(at, true); this.mode = 'opening'; await this.ready; if (this.src !== src || this.mode !== 'opening') return; this.volume(0); this.yt.loadVideoById({ videoId: src, startSeconds: at }) }
   // It goes on unheard for as long as its picture takes to go.
-  rest() { if (this.mode !== 'on') return; this.volume(0); clearTimeout(this.off); this.off = setTimeout(() => { if (this === P.deck || this.mode !== 'on') return; this.mode = 'waiting'; this.at = this.time(); this.yt?.pauseVideo?.() }, 400) }
+  rest() { if (this.mode !== 'on') return; this.left = performance.now(); this.volume(0); clearTimeout(this.off); this.off = setTimeout(() => { if (this === P.deck || this.mode !== 'on') return; this.mode = 'waiting'; this.at = this.time(); this.yt?.pauseVideo?.() }, 400) }
+  // It makes way for what somebody wants to see now.
+  makeWay() { if (this.mode !== 'opening') return; this.mode = 'empty'; this.src = null; this.yt?.stopVideo?.() }
 }
-const holds = (d, s) => d.src === s.src && d.mode !== 'failed';
+// holds: it has this video. serves: it stands at this very second, or is on its way there. close: the one that is on has loaded it already.
+const begins = (s, jump) => Math.max(0, s.a - (s.kind === 'song' ? 0 : jump ? LEAD_IN : BEFORE)), close = s => s.src === P.deck.src && s.a > P.deck.time() - 4 && s.a + 2 < P.deck.loaded(), holds = (d, s) => d.src === s.src && ['on', 'waiting', 'opening'].includes(d.mode), serves = (d, s) => d.src === s.src && ['waiting', 'opening'].includes(d.mode) && Math.abs(d.at - begins(s)) < .6;
 function cue(i, melt) {
-  P.turn?.();
-  const s = P.list[i], old = P.deck, d = old && (P.decks.length < 2 || holds(old, s)) ? old : P.decks.find(d => holds(d, s)) ?? P.decks.find(d => d.mode === 'empty') ?? P.decks.filter(d => d !== old).sort((a, b) => (a.want ?? 9) < (b.want ?? 9) ? 1 : -1)[0]; Object.assign(P, { i, on: true, wait: true, asked: performance.now(), slow: false, deck: d });
-  // A new piece of the same video starts a moment early and unheard, which is also the breath between the two.
-  s.from = Math.max(0, s.a - (s.kind !== 'voice' ? 0 : i && d === old ? LEAD_IN : BEFORE));
-  // Within one cut the next picture comes when it moves. Until then the last one goes on, unheard, and then one melts into the other.
+  P.turn?.(); const s = P.list[i], old = P.deck, others = P.decks.filter(d => d !== old);
+  // It stands ready in another player. If not, the one that is on jumps, when it has this video. Only what no player has is loaded.
+  const d = !P.begun && old ? old : others.find(d => serves(d, s)) ?? (old && holds(old, s) ? old : others.filter(d => holds(d, s)).sort((a, b) => Math.abs(a.at - s.a) - Math.abs(b.at - s.a))[0] ?? others.find(d => d.mode === 'empty') ?? others.toSorted((a, b) => (b.want ?? 9) - (a.want ?? 9) || (a.left ?? 0) - (b.left ?? 0))[0] ?? old);
+  Object.assign(P, { i, on: true, wait: true, asked: performance.now(), slow: false, deck: d }); if (!i) P.home = d;
+  // A new piece in the same player starts a moment early and unheard, which is also the breath between the two.
+  s.from = begins(s, i && d === old); if (!melt && (d.mode !== 'waiting' || !serves(d, s))) for (const x of others) if (x !== d) x.makeWay();
+  // Within one clip the next picture comes when it moves. Until then the last one goes on, unheard, and then one melts into the other.
   if (d !== old) { P.turn = () => { clearTimeout(P.late); P.turn = null; for (const x of P.decks) x.box.classList.toggle('on', x === d); old?.rest() }; old?.volume(0); if (old && melt && P.begun) P.late = setTimeout(P.turn, 700); else P.turn() }
-  const same = holds(d, s) && ['on', 'waiting', 'opening'].includes(d.mode), had = d.mode; d.mode = P.begun ? 'on' : 'cued';
-  if (!d.open_) { d.src = s.src; d.ready.then(() => P.deck === d && P.list[P.i] === s && cue(i)); return } d.volume(s.kind === 'voice' && i ? 0 : loudness(s));
+  const same = holds(d, s), had = d.mode; d.mode = P.begun ? 'on' : 'cued'; if (!d.open_) { d.src = s.src; d.ready.then(() => P.deck === d && P.list[P.i] === s && cue(i)); return } d.volume(s.kind === 'voice' && i ? 0 : loudness(s));
   if (!P.begun) { d.src = s.src; return d.yt.cueVideoById({ videoId: s.src, startSeconds: s.from }) }
-  if (same && had !== 'opening') { if (Math.abs(d.time() - s.from) > .12) d.yt.seekTo(s.from, true); d.yt.playVideo() } else if (!same || Math.abs(d.at - s.from) > .5) { d.src = s.src; d.yt.loadVideoById({ videoId: s.src, startSeconds: s.from }) } }
-function play() { const x = now(); P.list = parts(x); P.line = lineOf(x); P.t = P.list[0].at; phase('before'); cue(0); bar() }
-const phase = p => { if (body.dataset.phase !== p) body.dataset.phase = p };
-// What comes next, nearest first: the song of these words, or the words again, and then the next one. As many as there are players for.
+  if (same && had !== 'opening') { if (Math.abs(d.time() - s.from) > .12) d.yt.seekTo(s.from, true); d.yt.playVideo() } else if (!same || Math.abs(d.at - s.from) > .6) { d.src = s.src; d.yt.loadVideoById({ videoId: s.src, startSeconds: s.from }) } }
+const part = () => phase(P.list[P.i].kind === 'song' ? 'song' : P.t < lineOf(now()).hit - .1 ? 'before' : 'line'), phase = p => { if (body.dataset.phase !== p) body.dataset.phase = p };
+function play() { P.list = parts(now(), depth()); P.i = 0; P.t = P.list[0].at; part(); cue(0); bar() }
+// What comes next stands ready, one after the other and only while this one runs: the next piece of it when that is far off, the clip beside it, the one below,
+// and its own beginning when another player has that. As many of them as there are players for. The one somebody has just left is kept the longest.
 function ahead() {
-  if (P.decks.length < 2 || P.wait || P.decks.some(d => d.mode === 'opening' && performance.now() - d.asked < 12000)) return; const s = P.list[P.i], x = now(), lead = (y, how) => y && y !== x ? parts(y, how) : [], side = P.way === 'side' && !S.goes, next = lead(side ? beside(1) : S.feed[near(S.i, 1)], side ? S.level ?? 'hit' : S.goes ? S.level : null), want = [P.list.slice(P.i + 1).find(p => p.src !== s.src), ...(P.i ? [P.list[0]] : []), ...next].filter(p => p && p.src !== s.src).filter((p, i, all) => all.findIndex(q => q.src === p.src) === i).slice(0, P.decks.length - 1);
-  for (const d of P.decks) d.want = d === P.deck ? -1 : want.findIndex(p => p.src === d.src); for (const d of P.decks) if (d.want < 0 && d !== P.deck) d.want = 9;
-  for (const [i, p] of want.entries()) { const from = Math.max(0, p.a - (p.kind === 'voice' ? BEFORE : 0)), d = P.decks.find(d => holds(d, p)); if (d) { if (d.mode === 'waiting' && Math.abs(d.at - from) > .05) d.open(p.src, from); continue } const free = P.decks.find(d => d.want === 9 && d.mode !== 'on'); if (free) { free.want = i; free.open(p.src, from) } return } }
+  if (P.decks.length < 2 || P.wait || P.decks.some(d => d !== P.deck && (d.mode === 'opening' || d.state() === 3) && performance.now() - d.asked < 12000)) return;
+  const first = (x, level) => x && x !== now() ? parts(x, depth(x, level))[0] : null, side = beside(1), free = P.decks.filter(d => d !== P.deck && d.mode !== 'on'), left = [];
+  const want = [P.list[P.i + 1], first(side, side && keeps(side)), first(below(), null), P.deck !== P.home && !S.goes ? P.list[0] : null].filter(s => s && !S.bad.has(s.src) && !close(s)).filter((s, i, all) => all.findIndex(q => q.src === s.src && Math.abs(q.a - s.a) < .5) === i).slice(0, P.decks.length - 1);
+  for (const d of free) d.want = 9; for (const [i, s] of want.entries()) { const d = free.find(d => d.want === 9 && serves(d, s)); if (d) d.want = i; else left.push([i, s]) }
+  for (const [i, s] of left) { const none = free.filter(d => d.want === 9).sort((a, b) => (a.left ?? 0) - (b.left ?? 0)), d = none.find(d => d.mode === 'waiting' && d.src === s.src) ?? none.find(d => d.mode === 'empty') ?? none[0]; if (d) { d.want = i; d.open(s.src, begins(s)) } return } }
 function tick() {
-  const d = P.deck; if (!d?.open_ || !P.on || !P.begun) return; const s = P.list[P.i], st = d.state(), t = d.time(), l = P.line, last = P.i === P.list.length - 1, ms = performance.now();
-  if (P.wait) {
-    if (ms - P.asked > 9000 && !P.slow) { P.slow = true; hint('YouTube is taking its time.', 6000) } if (st !== 1 || t < s.from - 1.5 || t > s.b) return; P.wait = false; P.turn?.(); P.gap = ms - P.asked; S.failed = 0 }
-  if (st !== 1) return; if (t < s.a - 2.5 || t > s.b + 2.5) return void d.yt.seekTo(s.a, true); P.t = s.at + t - s.a;
-  // The voice comes in at its first word. The song fades where it is left.
-  d.volume(t < s.a - BEFORE - .02 && s.kind === 'voice' ? 0 : loudness(s)*(last && s.kind === 'song' ? clamp((s.b - t)/(song(now()) ? .5 : 1.4), 0, 1) ** 1.4 : 1));
-  phase(s.kind === 'voice' ? P.t < l.hit - .1 ? 'before' : 'line' : P.t < 0 ? 'before' : P.t < l.land + 1.6 && !song(now()) ? 'lands' : 'after'); $('#bar i').style.transform = `scaleX(${clamp((P.t - P.zero)/(l.len - P.zero), 0, 1)})`;
-  if (!song(now()) && P.t > l.land + 2.5) { if (!S.told.has('hit') && !struck(now())) hint('Press the heart when it hits you. Then only that repeats.', 7000); else if (!S.told.has('next') && P.t > l.land + 13) hint(finger() ? 'Swipe up for the next one.' : 'The arrow down brings the next one.', 6000) }
-  if (ms - (P.looked ?? 0) > 400) { P.looked = ms; ahead() }
-  if (t < s.b - .04) return; if (last) return round(); if (P.list[P.i + 1].kind !== 'song') return cue(P.i + 1, 1);
-  // No sound for a third of a second, and then everything.
-  phase('breath'); d.volume(0); P.on = false; const x = now(), i = P.i + 1; setTimeout(() => { if (now() === x && !P.on) cue(i, 1) }, P.decks.length > 1 ? BREATH_*1000 : 0) }
-// Where one goes on to the next by itself it comes in what you are in: only the hits, or each with its build-up.
-function round() { S.rounds++; if (S.goes) { const j = near(S.i, 1); if (S.feed[j] !== now()) return show(j, 0, S.level) } P.list = parts(now()); if (P.list.length > 1) phase('before'); cue(0, 1) }
-function turned(s) { if (s === 1 && !P.begun) { P.begun = true; P.asked = performance.now(); P.deck.mode = 'on' } if (s === 1) { if ($('#hint').classList.contains('door')) hint(''); S.since ||= performance.now() } body.classList.toggle('paused', s === 2 && P.on) }
+  const d = P.deck, ms = performance.now(); glass?.classList.toggle('on', P.begun && d?.mode === 'on' && (!P.wait || ms - P.asked < 4000)); if (!d?.open_ || !P.on || !P.begun) return; const s = P.list[P.i], st = d.state(), t = d.time(), last = P.i === P.list.length - 1;
+  if (P.wait) { if (ms - P.asked > 9000 && !P.slow) { P.slow = true; hint('YouTube is taking its time.', 6000) } if (st !== 1 || t < s.from - 1.5 || t > s.b) return; P.wait = false; P.turn?.(); P.gap = ms - P.asked; S.failed = 0 }
+  if (st !== 1) return; if (t < s.a - 2.5 || t > s.b + 2.5) return void d.yt.seekTo(s.a, true); P.t = s.at + t - s.a; part();
+  // A voice comes in at its first word, and a song fades where it is left.
+  d.volume(t < s.a - BEFORE - .02 && s.kind === 'voice' ? 0 : loudness(s)*(last && s.kind === 'song' ? clamp((s.b - t)/.5, 0, 1) ** 1.4 : 1)); $('#bar i').style.transform = `scaleX(${clamp((P.t - P.from)/(P.to - P.from), 0, 1)})`;
+  if (ms - (P.looked ?? 0) > 400) { P.looked = ms; ahead(); if (ms - S.came > 9000) lesson() } if (t < s.b - .04) return; last ? round() : cue(P.i + 1, 1) }
+// Each one comes round again until somebody goes on, or it goes on by itself: sideways through the collection, or through everything in this talk and then to
+// the next one.
+function round() { S.rounds++; if (S.goes && onward()) return; P.list = parts(now(), depth()); cue(0, 1); bar() }
+function onward() { const r = S.row; if (lined()) return sideways(1); if (r?.of === now().key && r.parts.at(-1).key !== r.of) return sideways(1); const j = near(S.i, 1); if (S.feed[j] === now()) return false; show(j, 1, S.level); return true }
+function turned(s) { if (s === 1 && !P.begun) { P.begun = true; P.asked = S.came = performance.now(); P.deck.mode = 'on' } if (s === 1) { if ($('#hint').classList.contains('door')) hint(''); S.since ||= performance.now() } }
 function blocked() { P.begun = false; hint('Press play in the picture once. After that it goes by itself.', 1e6); $('#hint').classList.add('door') }
-function start() { if (P.begun || !P.deck?.open_) return; P.begun = true; P.deck.mode = 'on'; P.asked = performance.now(); P.deck.volume(loudness(P.list[P.i])); P.deck.yt.playVideo() }
-const pause = () => { if (!P.begun) return start(); P.deck.state() === 1 ? P.deck.yt.pauseVideo() : P.deck.yt.playVideo() }, finger = () => matchMedia('(pointer: coarse)').matches;
+function start() { if (P.begun || !P.deck?.open_) return; P.begun = true; P.deck.mode = 'on'; P.asked = S.came = performance.now(); P.deck.volume(loudness(P.list[P.i])); P.deck.yt.playVideo() }
+const pause = () => { if (!P.begun) return start(); P.deck.state() === 1 ? P.deck.yt.pauseVideo() : P.deck.yt.playVideo() };
 function skip(by) { const s = P.list[P.i]; if (!P.begun || !P.on || P.wait) return; const t = P.deck.time() + by; if (t < s.a && P.i) return cue(P.i - 1); if (t > s.b - .5 && P.i < P.list.length - 1) return cue(P.i + 1); P.deck.yt.seekTo(clamp(t, s.a, s.b - 1), true) }
-for (let n = SAFARI ? 1 : 3; n--;) P.decks.push(new Deck()); { const w = new Worker('/cuts/clock.js'); w.onmessage = tick }      // a worker keeps time when this tab lies behind another one
-// A video YouTube will not play here: another song after the same words, or on to the next one, and it says so.
-function failed(d, code) {
-  const { src } = d, x = now(); console.warn('YouTube refused', src, code); d.mode = 'failed'; S.bad.add(src); if (d !== P.deck && !P.list.some(s => s.src === src)) return; if ((S.failed = (S.failed ?? 0) + 1) > 6) return hint('YouTube is not playing anything here right now.', 1e6);
-  if (!song(x) && src === songOf(x).src) { const other = x.v.on.filter(o => !S.bad.has(E.songs[o.song]?.src)); if (other.length) { x.on = other[0]; credit(); if (d === P.deck) return play(); P.list = parts(x); P.line = lineOf(x); return bar() } } if (d !== P.deck) return; hint('YouTube will not play this one here.', 3000); if (S.feed.length > 1) show(near(S.i, 1), 1) }
+for (let n = SAFARI ? 1 : finger() ? 3 : 4; n--;) P.decks.push(new Deck()); { const w = new Worker('/cuts/clock.js'); w.onmessage = tick }      // a worker keeps time when this tab lies behind another one
+// Its owner has the picture itself under the hand. It lets go of it as long as YouTube has something else to show or to ask there.
+const glass = OWN ? $('#picture').appendChild(el('div')) : null; if (glass) glass.id = 'glass';
+// A video YouTube will not play here: on to the next one, and it says so.
+function failed(d, code) { const { src } = d; console.warn('YouTube refused', src, code); d.mode = 'failed'; S.bad.add(src); if (d !== P.deck) return; if ((S.failed = (S.failed ?? 0) + 1) > 6) return hint('YouTube is not playing anything here right now.', 1e6); hint('YouTube will not play this one here.', 3000); if (!(lined() ? sideways(1) : S.feed.length > 1 && (show(near(S.i, 1), 1), true))) P.on = false }
 
 // ---------- moving ----------
 function leave() { const x = now(); if (!S.since || !x) return; const secs = Math.round((performance.now() - S.since)/1000); if (secs > 4 && P.begun && IN) keep({ do: 'stay', what: id(x), secs, rounds: S.rounds }); S.since = 0 }
-// The picture and what stands under it leave together and come back as the next one.
-function glide(x, y, then) { if (calm || !(x || y)) return then(); const both = [$('#frame'), $('#credit')], far = k => `translate(${x*k}%, ${y*k}%)`; P.on = false; P.deck?.volume(0); for (const e of both) e.animate([{ transform: 'none', opacity: 1 }, { transform: far(-7), opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }); setTimeout(() => { then(); for (const e of both) { e.getAnimations().forEach(a => a.cancel()); e.animate([{ transform: far(7), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.16, .8, .24, 1)' }) } }, 150) }
-function show(i, d = 0, level = null) { leave(); S.i = i; S.level = level && (song(S.feed[i]) && level === 'hit' ? null : level); P.way = 'down'; const x = S.feed[i]; S.cur = x; glide(0, d, () => arrive(x)) }
-function sideways(d, key) { const x = key ? found(key) : beside(d); if (!x || keyOf(x) === keyOf(now())) return; tell('side'); leave(); const j = S.feed.indexOf(x), deep = depth() === 'lead'; if (j >= 0 && !E.light && !inOrder()) S.i = j; S.level = deep ? 'lead' : song(x) ? null : 'hit'; P.way = 'side'; S.cur = x; glide(d, 0, () => arrive(x)) }
-const found = key => key && (S.feed.find(x => keyOf(x) === key) ?? S.items.get(key)), beside = d => { const r = S.row; if (!r || r.of !== keyOf(now())) return null; const at = r.parts.findIndex(p => p.key === r.of); return found(r.parts[at + d]?.key ?? (d > 0 ? r.next : r.prev) ?? r.parts.at(d > 0 ? 0 : -1)?.key) };
+// The picture and what stands under it go along with the hand, leave together and come back as the next one.
+const stage = [$('#frame'), $('#credit')], SOFT = 'cubic-bezier(.16, .8, .24, 1)', moved = (x, y) => `translate(${x}px, ${y}px)`; let off = [0, 0];
+function drag(x, y) { off = [x, y]; for (const e of stage) e.style.transform = x || y ? moved(x, y) : '' }
+function back() { const [x, y] = off; drag(0, 0); if ((x || y) && !calm) for (const e of stage) e.animate([{ transform: moved(x, y) }, { transform: 'none' }], { duration: 260, easing: SOFT }) }
+function glide(dx, dy, then) {
+  const [x, y] = off, FAR = 56; drag(0, 0); if (calm || !(dx || dy)) return then(); P.on = false; P.deck?.volume(0); for (const e of stage) e.animate([{ transform: moved(x, y), opacity: 1 }, { transform: moved(x - dx*FAR, y - dy*FAR), opacity: 0 }], { duration: 140, easing: 'ease-in', fill: 'forwards' });
+  setTimeout(() => { then(); for (const e of stage) { e.getAnimations().forEach(a => a.cancel()); e.animate([{ transform: moved(dx*FAR, dy*FAR), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: SOFT }) } }, 140) }
+function show(i, d = 0, level = null) { leave(); S.i = i; S.level = level; const x = S.cur = S.feed[i]; glide(0, d, () => arrive(x)) }
+function sideways(d, key) { const x = key ? found(key) : beside(d); if (!x || x.key === now().key) return false; const level = keeps(x), j = S.feed.findIndex(y => y.key === x.key); leave(); if (j >= 0 && (lined() || !E.light)) S.i = j; S.level = level; S.cur = x; glide(d, 0, () => arrive(x)); return true }
 async function arrive(x) {
-  Keep.hide(); S.cur = x; S.since = performance.now(); S.rounds = 0; S.last.set(srcOf(x), S.i); credit(); play(); draw(); $('#light').style.backgroundImage = `url("${pic(song(x) ? x.on.song + '-only' : `${x.on.song}-${(x.on.land ?? 0) + 1}`)}")`;
-  history.replaceState(null, '', `${HOME}?${[at(), 'at=' + encodeURIComponent(keyOf(x))].filter(Boolean).join('&')}`); if (S.feed.length - S.i < 15) grow(); const r = await row(x); if (now() !== x) return; S.row = r; draw() }
-function row(x) { const key = keyOf(x); if (!S.rows.has(key)) S.rows.set(key, get(`/api/row?of=${encodeURIComponent(key)}&${asks(S.q)}`).then(r => { if (!r.of) return null; for (const [k, s] of Object.entries(r.songs)) { E.songs[k] ??= s; if (s.only.length && !S.items.has(k)) S.items.set(k, tune(k, s)) } for (const [k, m] of Object.entries(r.media)) E.media[k] ??= m; for (const v of r.voices) if (v.on.length && !S.items.has(v.key)) S.items.set(v.key, item(v)); return r }).catch(() => null)); return S.rows.get(key) }
-function zoom(to) { const x = now(), c = x.v?.cuts.find(c => c.hit); if (to === 'whole') { leave(); return location.href = `/video/${srcOf(x)}?t=${Math.max(0, Math.floor(c ? c.a - 6 : landOf(x).a))}` } S.level = to; play(); draw(); start() }
-// Another song after the same words. While they are still said, only what comes after them changes.
-function another(d) { const x = now(); if (song(x) || x.v.on.length < 2) return; const n = x.v.on.length, at = (x.v.on.indexOf(x.on) + d + n) % n, was = P.list[P.i]; x.on = x.v.on[at]; S.pick[x.v.key] = at; keep({ do: 'song', voice: x.v.key, pick: at }); credit(); $('#light').style.backgroundImage = `url("${pic(`${x.on.song}-${(x.on.land ?? 0) + 1}`)}")`;
-  if (!P.begun) return play(); P.list = parts(x); P.line = lineOf(x); const last = P.list.length - 1; if (was.kind === 'song') { phase('breath'); cue(last, 1) } else P.i = Math.min(P.i, last); bar() }
+  Keep.hide(); S.cur = x; S.since = S.came = performance.now(); S.rounds = 0; S.last.set(srcOf(x), S.i); S.spots.set(at(), x.key); credit(); play(); draw(); $('#light').style.backgroundImage = `url("${pic(face(x))}")`;
+  history.replaceState(null, '', `${HOME}?${[at(), 'at=' + encodeURIComponent(x.key)].filter(Boolean).join('&')}`); if (S.feed.length - S.i < 15) grow(); const r = await row(x); if (now() !== x) return; S.row = r; draw() }
+// The talk or the song it is in, with everything in it. All of that can play as soon as it is here.
+const bring = r => { E.media = { ...r.media, ...E.media }; for (const k of [...r.parts.map(p => p.key), r.next, r.prev]) if (k && !S.items.has(k)) { const x = made(k, r); if (x) S.items.set(k, x) } return r };
+function row(x) { if (!S.rows.has(x.key)) S.rows.set(x.key, get(`/api/row?of=${encodeURIComponent(x.key)}&${asks(S.q)}`).then(r => r.of ? bring(r) : null).catch(() => null)); return S.rows.get(x.key) }
+function zoom(to) { const x = now(), c = cutOf(x); if (to === 'whole') { leave(); return location.href = `/video/${srcOf(x)}?t=${Math.max(0, Math.floor(c.a - (x.v ? 6 : 0)))}` } S.level = to; play(); draw(); start() }
 
-// ---------- what you keep ----------
+// ---------- from one collection to another ----------
+// They stand one above the other: what hit somebody, then their collections, and everything else after the last one. The order holds for as long as they stay, and
+// each goes on where they last were in it. The one below is asked for beforehand, so that its first clip can stand ready too. One that was made up on the spot
+// has another one of its kind below it.
+const MADE = /^([a-z]+>[a-z]+)(?:~(\d+))?$/, address = l => Ways.address(l.q);
+async function lines() { if (!IN) return; const d = await get('/api/collections').catch(() => null); if (!d) return; const had = S.lines.map(address), all = new Map(d.lines.map(l => [address(l), l])), hit = l => l.q.hit ? 0 : 1; S.lines = [...d.lines.filter(l => !had.includes(address(l))), ...had.filter(a => all.has(a)).map(a => all.get(a))].sort((a, b) => hit(a) - hit(b)) }
+function line(d) {
+  const m = MADE.exec(S.q.run ?? ''); if (m) { const n = (+m[2] || 0) + d; return n < 0 ? null : { q: { ...S.q, run: n ? `${m[1]}~${n}` : m[1] } } }
+  const all = [...S.lines, { q: {} }], i = all.findIndex(l => address(l) === at()); return i < 0 ? all[d > 0 ? 0 : all.length - 1] : all[(i + d + all.length) % all.length] }
+function coming(d) { const l = line(d); if (!l || address(l) === at()) return null; const a = address(l); if (!S.near.has(a)) { const x = { q: l.q, d: null }; S.near.set(a, x); x.got = place(l.q).then(d => { E.media = { ...d.media, ...E.media }; return x.d = d }, () => { S.near.delete(a); return null }) } return S.near.get(a) }
+function below() { if (!lined()) return S.feed.length > 1 ? S.feed[near(S.i, 1)] : null; const x = coming(1), order = x?.d?.order; if (!order?.length) return null; const last = S.spots.get(address(x)); return made(order.includes(last) ? last : order[0], x.d) }
+async function cross(d) { const a = at(), x = coming(d), got = x && (x.d ?? await x.got); if (at() !== a) return; if (!got || !await into(x.q, null, d, got)) return back(); hint(E.run?.title ?? (S.q.hit ? 'What hit you' : 'Everything'), 2000) }
+// Another part of the library takes the place of this one.
+async function into(q, key, d = 1, old) {
+  const got = old ?? await place(q, from(key)).catch(e => (hint(e.message, 4000), null)); if (!got) return false; if (!got.order.length) return hint('Nothing is in there yet.', 3000), false;
+  leave(); const was = at(); S.q = q; S.first = key; S.row = null; S.last.clear(); take(got, old); const to = key ?? (at() !== was ? S.spots.get(at()) : null), i = to ? S.feed.findIndex(x => x.key === to) : 0; if (IN && at()) keep({ do: 'go', what: at() }); show(Math.max(0, i), d); return true }
+
+// ---------- what they keep ----------
 // Somebody who is not signed in keeps it in this browser until they are.
-const waiting = () => JSON.parse(localStorage.waiting ?? '[]'), keep = v => IN ? send('/api/mine', v, { keepalive: true }).catch(e => { if (e.enter) hint('You are signed out.', 9000, 'Sign in', enter); else hint(e.message, 4000) }) : v.do === 'song' || v.do === 'stay' ? null : (localStorage.waiting = JSON.stringify([...waiting().filter(m => m.what !== v.what), ...(v.do === 'hit' ? [v] : [])].slice(-40)), v.do === 'hit' && hint('Kept in this browser.', 12000, 'Sign in to have it everywhere', enter));
+const waiting = () => JSON.parse(localStorage.waiting ?? '[]'), keep = v => IN ? send('/api/mine', v, { keepalive: true }).catch(e => { if (e.enter) hint('You are signed out.', 9000, 'Sign in', enter); else hint(e.message, 4000) }) : v.do === 'stay' ? null : (localStorage.waiting = JSON.stringify([...waiting().filter(m => m.what !== v.what), ...(v.do === 'hit' ? [v] : [])].slice(-40)), v.do === 'hit' && hint('Kept in this browser.', 12000, 'Sign in to have it everywhere', enter));
 const enter = () => location.href = '/enter?to=' + encodeURIComponent('/' + location.search);
-function hit() {
-  const x = now(), k = id(x), l = lineOf(x), t = P.t, had = S.hits.has(k); tell('hit'); if (!IN) hint('');
-  if (had) { S.hits.delete(k); keep({ do: 'unhit', what: k }) } else { let [from, to] = tight(l); if (l.v && t < l.hit - 1) from = Math.max(0, (l.spans.findLast(s => s.kind === 'voice' && s.at <= t + .3)?.at ?? l.hit) - .4); to = Math.min(l.len, Math.max(to, t + 4)); if (song(x)) [from, to] = [0, l.len]; S.hits.set(k, [from, to]); S.level = null; keep({ do: 'hit', what: k, from: +from.toFixed(2), to: +to.toFixed(2), when: +t.toFixed(2) }) }
-  // The round that is on ends where the new one does. The next one starts there.
-  const end = P.list.at(-1), next = parts(x).at(-1); if (end?.src === next.src && end.kind === next.kind) end.b = Math.max(next.b, P.i === P.list.length - 1 && !P.wait ? P.deck.time() : 0); E.saved = S.hits.size; bar(); nav(); draw(); Press.beat($('#hit'), !had); if (had) return Keep.hide(); teach() }
+// From the next round on only what hit them comes round again.
+function love(x, on, was) { if (!on) { for (const what of hearts(x)) { S.hits.delete(what); keep({ do: 'unhit', what }) } } else { const { hit, all } = lineOf(x), p = all.find(p => p.hit), [a, b] = was ?? [+hit.toFixed(2), +(hit + p.b - p.a).toFixed(2)]; S.hits.set(id(x), [a, b]); S.level = null; keep({ do: 'hit', what: id(x), from: a, to: b, when: +P.t.toFixed(2) }) } bar(); nav(); draw(); Press.beat($('#hit'), on); if (!on) Keep.hide() }
+function hit() { const x = now(), on = !struck(x); tell('hit'); if (!IN) hint(''); love(x, on); if (on) teach() }
 // That there is more than one press is said until somebody has done it, three times at most.
-function teach() { const x = now(); if (!IN || S.told.has('keep') || (S.taught = (S.taught ?? 0) + 1) > 3) return; setTimeout(() => now() === x && !over() && !S.told.has('keep') && hint('Press the heart twice and it goes into a collection. Hold it to choose which.', 6000), 1500) }
+function teach() { const x = now(); if (!IN || S.told.has('keep') || (S.taught.keep = (S.taught.keep ?? 0) + 1) > 3) return; setTimeout(() => now() === x && !over() && !S.told.has('keep') && hint('Press the heart twice and it goes into a collection. Hold it to choose which.', 6000), 1500) }
 
 // ---------- on screen ----------
 let hintT; function hint(text, ms = 5000, act, does) { const h = $('#hint'); clearTimeout(hintT); h.classList.toggle('on', !!text); h.classList.remove('door', 'late'); if (!text) return; h.replaceChildren(text); if (act) { const b = el('button', '', act); b.onclick = () => { h.classList.remove('on'); does() }; h.append(b) } hintT = setTimeout(() => h.classList.remove('on'), ms) }
-const tell = k => { if (S.told.has(k)) return; S.told.add(k); localStorage.told = JSON.stringify([...S.told]); $('#hint').classList.remove('on') };
-function credit() { const x = now(), s = songOf(x); $('#who').textContent = x.v?.who ?? s.title; $('#who').title = song(x) ? 'The whole song' : 'The whole talk, from here'; $('#know').textContent = x.v?.need ?? ''; $('#song').textContent = x.v ? `${s.title}, ${s.by}` : s.by; $('#song').title = s.credit?.replaceAll(' | ', '\n') ?? 'The whole song'; for (const b of ['#prev-song', '#next-song']) $(b).hidden = !(x.v?.on.length > 1); nav(); document.title = `${x.v?.who ?? s.title}, Recomposer` }
-function bar() { const x = now(), l = lineOf(x), had = struck(x) && (song(x) ? [0, l.len] : S.hits.get(id(x))), first = P.list[0]?.at ?? 0; P.zero = song(x) ? Math.min(0, first) : first > 1 && P.list.length > 1 && depth() === 'lead' ? first : 0; const at = t => clamp((t - P.zero)/(l.len - P.zero), 0, 1)*100 + '%', b = $('#bar b'); $('#bar u').hidden = !(l.land || P.zero < 0); $('#bar u').style.left = at(l.land); b.hidden = !had; if (had) { b.style.left = at(had[0]); b.style.width = `calc(${at(had[1])} - ${at(had[0])})` } $('#hit').setAttribute('aria-pressed', !!had) }
-// Above stands where you can go: everything, the few places you use most, what hit you, and behind the dots all the others. What has an order of its own says
-// where you are in it, and whether it goes on by itself.
+const tell = k => { if (S.told.has(k)) return; S.told.add(k); localStorage.told = JSON.stringify([...S.told]); if (S.lesson === k) $('#hint').classList.remove('on') };
+// What there is besides pressing play is said one thing at a time, once for each clip and twice at most, until somebody has done it.
+const LESSONS = {
+  hit: () => !struck(now()) && 'Press the heart when it hits you. Then only that repeats.',
+  next: () => !lined() && (finger() ? 'Swipe up for the next one.' : 'The arrow down brings the next one.'),
+  side: () => beside(1) && (finger() ? 'Swipe sideways' : 'The arrow right') + (lined() ? finger() ? ' for the next step.' : ' brings the next step.' : `${finger() ? ' for' : ' brings'} the next thing in this ${song(now()) ? 'song' : 'talk'}.`),
+  more: () => finger() ? `Hold the screen${OWN ? '' : ' below the picture'} for auto play and more.` : `Hold the mouse down ${OWN ? 'on' : 'beside'} the picture for auto play and more.`,
+  list: () => !$('#about').disabled && `${finger() ? 'Tap' : 'Click'} the title to see everything in here.` };
+function lesson() { const x = now(); if (S.lessonAt === x || over() || $('#hint').classList.contains('on')) return; S.lessonAt = x; for (const [k, says] of Object.entries(LESSONS)) { const text = !S.told.has(k) && (S.taught[k] ?? 0) < 2 && says(); if (text) { S.lesson = k; S.taught[k] = (S.taught[k] ?? 0) + 1; return hint(text, 7000) } } }
+// Who it is and where it is from. Whoever gives their music away for free is named as they ask to be.
+function credit() { const x = now(), free = x.s?.credit?.split(' | ').slice(0, 2).join('. '); $('#who').textContent = whoOf(x); $('#who').title = song(x) ? 'The whole song' : 'The whole talk, from here'; $('#from').textContent = x.v?.from ?? ''; $('#from').hidden = song(x); $('#know').textContent = x.v?.need ?? free ?? ''; $('#know').classList.toggle('free', !!free); $('#know').title = x.s?.credit?.replaceAll(' | ', '\n') ?? ''; nav(); document.title = `${titleOf(x)}, ${whoOf(x)}` }
+// Under the picture is what plays from its first second to its last. The tick is where the hit begins, and rose is what hit them.
+function bar() { const x = now(), l = lineOf(x), p = l.all.find(p => p.hit), end = P.list.at(-1), had = struck(x); P.from = P.list[0].at; P.to = end.at + end.b - end.a; const at = t => clamp((t - P.from)/(P.to - P.from), 0, 1)*100; $('#bar u').hidden = l.hit <= P.from; $('#bar u').style.left = at(l.hit) + '%'; $('#bar b').hidden = !had; $('#bar b').style.left = at(l.hit) + '%'; $('#bar b').style.width = at(l.hit + p.b - p.a) - at(l.hit) + '%'; $('#hit').setAttribute('aria-pressed', had) }
+// Above stands where you can go: everything, the few places you use most, what hit you, and behind the dots all the others. A line says where you are in it.
 const dots = el('button', '', '…'); dots.id = 'dots'; dots.title = 'Where to, T'; dots.setAttribute('aria-label', 'Where to'); dots.onclick = () => { dots.blur(); where() };
-function nav() { Ways.strip($('#feels'), { q: S.q, name: E.name, bar: E.bar ?? [], saved: S.hits.size, run: E.run, dots, go: q => into(q), open: where }); $('#turn').hidden = !(inOrder() || S.goes); $('#turn span').textContent = `${S.i + 1} of ${E.more ? 'many' : S.feed.length}`; $('#goes').setAttribute('aria-pressed', S.goes) }
+function nav() { Ways.strip($('#feels'), { q: S.q, name: E.name, bar: E.bar ?? [], saved: S.hits.size, run: E.run, dots, go: q => into(q), open: where }); const line = lined(); $('#turn').hidden = !(line || S.goes); $('#turn').textContent = [line && `${S.i + 1} of ${E.more ? 'many' : S.feed.length}`, S.goes && 'auto play'].filter(Boolean).join(', ').replace(/^a/, 'A'); $('#down').textContent = line ? 'Next collection' : 'Next one' }
 function where() { Ways.sheet({ q: S.q, go: async (q, same) => { if (!same) return into(q); E.bar = Ways.steady(E.bar, await get('/api/bar').catch(() => null)); nav() }, anchor: dots, finger: finger(), plain: !IN, library: IN && (a => { leave(); location.href = '/library' + (a ? '?' + a : '') }) }) }
-async function goOn() { S.goes = !S.goes; nav(); hint(S.goes ? 'One goes on to the next by itself.' : 'Each one comes round again until you go on.', 2600); if (E.run?.mine) { E.run.goes = S.goes; send('/api/collect', { do: 'goes', key: E.run.key, on: S.goes }).catch(e => hint(e.message, 3000)) } }
+// Of a collection it is kept, and anywhere else it holds until they leave.
+function goOn(on = !S.goes) { S.goes = on; tell('more'); if (E.run) E.run.goes = on; else S.auto[lined() ? sort() : 'all'] = on; nav(); L.draw(); hint(on ? 'One goes on to the next by itself.' : 'Each one comes round again until you go on.', 2600); if (E.run?.mine && IN) send('/api/collect', { do: 'goes', key: E.run.key, on }).catch(e => hint(e.message, 3000)) }
+// The steps of a line, with names and pictures. A collection brings them along, and anything else that has an order is made of what plays in it.
+const steps = () => E.run?.steps ?? S.feed.map(x => x.card ??= { key: x.key, title: titleOf(x), who: whoOf(x), pic: face(x), long: lineOf(x).len, kind: song(x) ? 'song' : 'talk', from: x.v?.from ?? '' });
 function draw() {
-  marks(); const r = S.row, x = now(), mine = r && r.parts.some(p => p.key === r.of) && keyOf(x) === r.of, l = depth(); for (const b of document.querySelectorAll('#lane nav button')) b.classList.toggle('on', b.dataset.level === l); $('#lane [data-level=whole]').textContent = song(x) ? 'Whole song' : 'Whole talk'; about(); $('#lane > div').style.visibility = mine ? '' : 'hidden'; if (!mine) return;
-  const alone = r.parts.length < 2 && !r.next; $('#before').style.visibility = $('#after').style.visibility = alone ? 'hidden' : '';
-  $('#graph').innerHTML = Row.strip(r, Row.hit(S.hits)); if (r.parts.length > 1 && S.told.has('next') && !S.told.has('side')) setTimeout(() => now() === x && !S.told.has('side') && hint(finger() ? `Swipe sideways for the next hit ${song(x) ? 'of this song' : 'from ' + (r.who || 'here')}.` : `Shift and the arrow right bring the next hit ${song(x) ? 'of this song' : 'from ' + (r.who || 'here')}.`, 7000), 9000) }
+  const r = S.row, x = now(), line = lined(), some = line ? S.feed.length > 1 : r?.of === x.key, l = depth(); for (const b of document.querySelectorAll('#lane nav button')) b.classList.toggle('on', b.dataset.level === l); $('#lane [data-level=whole]').textContent = song(x) ? 'Whole song' : 'Whole talk'; about(); L.draw(); $('#lane > div').style.visibility = some ? '' : 'hidden'; if (!some) return;
+  const alone = !line && r.parts.length < 2 && !r.next; $('#before').style.visibility = $('#after').style.visibility = alone ? 'hidden' : ''; $('#graph').innerHTML = line ? Steps.strip(steps(), x.key, Row.hit(S.hits)) : Row.strip(r, Row.hit(S.hits)) }
+// The title of the one that plays stands over the strip, or of the one you point at. Whoever presses it sees everything in here.
+function about(p) { const x = now(), b = $('#about'); b.textContent = p?.title ?? titleOf(x); b.disabled = !lined() && !(S.row?.of === x.key && S.row.parts.length > 1); b.classList.toggle('other', !!p && p.key !== x.key); for (const r of document.querySelectorAll('#graph [data-key]')) r.classList.toggle('over', r.dataset.key === p?.key) }
+const under = e => { const b = $('#graph').getBoundingClientRect(), t = clamp((e.clientX - b.x)/b.width, 0, 1), r = S.row; return lined() ? Steps.under(steps(), t) : r.parts.reduce((m, p) => Math.abs(p.a - t*r.dur) < Math.abs(m.a - t*r.dur) ? p : m) };
+const jump = key => { const all = lined() ? steps() : S.row.parts, i = k => all.findIndex(p => p.key === k); if (key !== now().key) sideways(i(key) < i(now().key) ? -1 : 1, key); start() };
 
-// What it is about stands over the graph: the one that plays, or the one you point at.
-function about(p) { const x = now(); $('#about').textContent = song(x) ? '' : (p ?? x.v).title ?? ''; $('#about').disabled = !(S.row?.parts.length > 1); $('#about').classList.toggle('other', !!p && p.key !== keyOf(x)); for (const r of document.querySelectorAll('#graph [data-key]')) r.classList.toggle('over', r.dataset.key === p?.key) }
-const under = e => { const r = S.row, b = $('#graph').getBoundingClientRect(), t = (e.clientX - b.x)/b.width*r.dur; return r.parts.reduce((m, p) => Math.abs(p.a - t) < Math.abs(m.a - t) ? p : m) };
+// ---------- everything in here ----------
+// The list stands in the room that is free: under the picture on a phone, and in a wide window beside it, where the picture gives way.
+function makeRoom(on) { const f = $('#frame'), a = f.getBoundingClientRect(); $('main').classList.toggle('listing', on); $('#about').setAttribute('aria-expanded', on); if (on) tell('list'); const b = f.getBoundingClientRect(); if (calm || Math.abs(a.width - b.width) < 2) return; f.animate([{ transform: `${moved(a.x + a.width/2 - b.x - b.width/2, a.y + a.height/2 - b.y - b.height/2)} scale(${a.width/b.width})` }, { transform: 'none' }], { duration: 300, easing: SOFT }) }
+const L = Steps.list($('#list'), { from: () => $('#about'), turned: makeRoom, go: jump, pick, what: () => { const x = now(), line = lined(), lit = Row.hit(S.hits); return { name: line ? E.run?.title ?? (S.q.hit ? 'What hit you' : E.name) : S.row?.title ?? '', key: x.key, struck: key => lit({ key }), ...(line ? { steps: steps() } : { row: S.row?.of === x.key ? S.row : null }) } } });
+// Another one plays in this step from now on. When it is the step that plays, it plays at once, and only then its video is asked for.
+function pick(of, to) {
+  const all = E.run.steps, n = all.findIndex(s => s.key === of), a = all[n]?.all?.find(a => a.key === to), i = S.feed.findIndex(x => x.key === of), x = S.items.get(to); if (!a || !x || i < 0) return; const on = now().key === of; S.items.set(of, S.feed[i]); all[n] = { ...a, all: all[n].all }; S.feed[i] = x;
+  if (on) { leave(); S.level = null; S.cur = x; glide(1, 0, () => arrive(x)); start() } else draw(); Keep.collect({ do: 'pick', key: E.run.key, of, to }).then(r => { S.near.clear(); if (r.key !== E.run?.key) renew({ run: r.key }) }, e => { hint(e.message, 4000); renew() }) }
 
-// ---------- where it belongs, and everything in one talk ----------
-// Another part of the library takes the place of this one.
-async function into(q, key) { const d = await get(`/api/edits?${asks(q)}${key ? '&at=' + encodeURIComponent(key) : ''}`).catch(e => (hint(e.message, 4000), null)); if (!d) return false; if (!d.order.length) return hint('Nothing is in there yet.', 3000), false; leave(); S.q = q; S.first = key; S.row = null; S.last.clear(); take(d); S.i = 0; const i = key ? S.feed.findIndex(x => keyOf(x) === key) : 0; if (IN && at()) keep({ do: 'go', what: at() }); show(Math.max(0, i), 1); return true }
-function putIn(near = $('#putin')) { if (!IN) return enter(); Keep.sheet({ of: keyOf(now()), anchor: near, finger: finger(), say: t => hint(t, 4000), done: kept, more: [['More like this', alike], ['Ask Claude to change it', wish], ['Share it', share]] }) }
-// In which collections this one is: the mark beside the heart is lit then, and says which.
-const kept = () => { S.rows.clear(); row(now()).then(r => { if (r?.of !== keyOf(now())) return; S.row = r; draw() }) };
-const marks = () => { const r = S.row; Keep.mark($('#putin'), r?.of, r && r.of === keyOf(now()) ? r.kept ?? [] : undefined) };
-// What goes with this one, from everywhere in the library
-const alike = () => into({ like: keyOf(now()) });
-const sheet = $('#sheet'), field = $('#sheet input'), T = { at: -1, seen: [] };
-function openSheet(kind, says, near) {
-  T.kind = kind; T.at = -1; sheet.className = kind; field.value = ''; field.placeholder = says; field.setAttribute('aria-label', says); sheet.setAttribute('aria-label', says); list(); const b = near.getBoundingClientRect(); sheet.style.setProperty('--x', clamp(b.x + b.width/2 - 250, 12, innerWidth - 512) + 'px'); sheet.style.setProperty('--b', innerHeight - b.y + 8 + 'px'); field.disabled = finger(); sheet.showModal(); field.disabled = false; $('#sheet ul .on')?.scrollIntoView({ block: 'center' }); if (!finger()) field.focus() }
-function list() {
-  if (T.kind === 'index') { T.seen = Row.within(S.row, field.value); T.at = Math.min(T.at, T.seen.length - 1); return $('#sheet ul').replaceChildren(...Row.lines(S.row, field.value, T.at, picked, Row.hit(S.hits))) }
-  const own = field.value.trim(); T.seen = own ? [own] : WISH[song(now()) ? 'song' : 'talk']; $('#sheet ul').replaceChildren(...T.seen.map((t, i) => { const li = el('li', i === T.at ? 'at' : ''), b = el('button', 'to', t); if (own) b.append(el('small', '', 'Ask')); b.onclick = () => wished(t); li.append(b); return li })) }
-// Everything in the talk you are in, by what it is about. What you choose plays in the level you are in.
-function index() { if (!sheet.open && now().v && S.row?.parts.length > 1) openSheet('index', 'Find something in here', $('#lane')) }
-const jump = p => { const r = S.row; if (p.key !== r.of) sideways(r.parts.indexOf(p) < r.parts.findIndex(q => q.key === r.of) ? -1 : 1, p.key) }, picked = p => { sheet.close(); jump(p); start() };
-// What Claude should change about the cut you are in. A tap on what is said most often, or your own words. It is kept until Claude has done it, and
-// the answer shows up here.
-const WISH = { talk: ['It begins too late', 'It ends too soon', 'Make it shorter', 'Find more like this'], song: ['It opens up too early', 'It opens up too late', 'Take another part of it', 'Find more like this'] };
-function wish() { if (sheet.open) return; T.key = keyOf(now()); openSheet('wish', 'What should be different?', $('#putin')) }
+// ---------- what can be done with one ----------
+// It comes up where somebody holds the screen, or a line in the list. In a collection something can go in beside it, into it, or into its place.
+function pop(x, y, key = now().key) {
+  const it = found(key) ?? now(), of = it.key, spot = { x, y, below: $('#picture').getBoundingClientRect().bottom }, to = (text, as) => ({ text, stays: true, does: () => choose(as, it, spot) }); tell('more');
+  return Steps.menu({ ...spot, name: titleOf(it), rows: [{ text: 'Auto play', on: S.goes, does: goOn }, null,
+    ...(IN && E.run ? [to('Add next', 'next'), to('Add as an alternative', 'or'), to('Replace', 'swap'), { text: 'Take it out', does: () => change({ do: 'take', keys: [of] }, 'Taken out.') }, null] : []),
+    ...(IN ? [{ text: E.run ? 'Put it in another collection' : 'Put it in a collection', does: () => putIn(of, spot) }] : []), { text: 'More like this', does: () => into({ like: of }) }, ...(IN ? [{ text: 'Ask Claude to change it', does: () => wish(of) }, { text: 'Share', does: () => share(it) }] : [{ text: 'Sign in to keep it', does: enter }])] }) }
+// Several can go in one after the other. Each one comes after the last.
+function choose(as, x, spot) { const did = []; Steps.find({ ...spot, as, of: x.key, run: E.run.key, name: titleOf(x), take: async k => { await change({ do: 'take', keys: [k] }); did.splice(did.indexOf(k), 1) }, put: async k => { await change(as === 'next' ? { do: 'put', keys: [k], after: did.at(-1) ?? x.key } : as === 'or' ? { do: 'or', of: x.key, keys: [k] } : { do: 'swap', of: x.key, to: k }, as === 'swap' ? 'Replaced.' : ''); did.push(k) } }) }
+// A change in the collection that is open. What plays goes on. If it is the one that went, what stands in its place now plays.
+async function change(v, says) {
+  let r; try { r = await Keep.collect({ key: E.run.key, ...v }) } catch (e) { hint(e.message, 4000); throw e } await (r.n ? renew({ run: r.key }) : into({})); lines();
+  if (says) hint(says, 7000, 'Undo', () => Keep.collect({ do: 'back', ...r.back }).then(() => (lines(), E.run?.key === r.key ? renew() : into({ run: r.key })), e => hint(e.message, 4000))) }
+function putIn(of, { x, y }) { Keep.sheet({ of, anchor: Press.spot(x, y), finger: finger(), say: t => hint(t, 4000), done: kept }) }
+const kept = () => { S.near.clear(); lines(); if (E.run) renew() };
+// The place that is open as it is now. What plays goes on, and a long feed stays as it is, in the order they are going through it: only what has changed in it
+// comes anew.
+async function renew(q = S.q) {
+  const x = now(), a = at(), old = E.light && { ...E, feed: S.feed }, d = await place(q, from(x.key)).catch(() => null); if (!d || at() !== a || now() !== x) return; S.near.clear(); S.q = q; S.was = at(); take(d); if (E.run) S.goes = E.run.goes; if (IN) answers(d.mine); let i = S.feed.findIndex(y => y.key === x.key);
+  if (old && E.light) { const fresh = new Map(S.feed.map(y => [y.key, y])); for (const [k, s] of Object.entries(old.songs)) E.songs[k] ??= s; E.voices.push(...old.voices.filter(v => !fresh.has(v.key))); Object.assign(E, { order: old.order, more: old.more }); S.feed = old.feed.map(y => fresh.get(y.key) ?? y); i = S.feed.findIndex(y => y.key === x.key) }
+  if (i < 0 && lined() && S.feed.length) return show(clamp(S.i, 0, S.feed.length - 1)); const same = y => JSON.stringify(y.v?.cuts ?? y.s.only) === JSON.stringify(x.v?.cuts ?? x.s.only); if (i >= 0) { S.i = i; if (same(S.feed[i])) S.feed[i] = x; else S.cur = S.feed[i] } nav(); bar(); draw(); row(now()).then(r => { if (r?.of !== now().key) return; S.row = r; draw() }) }
+
+// ---------- what Claude should do ----------
+// What it should change about a cut. A tap on what is said most often, or their own words. It is kept until Claude has done it, and the answer shows up here.
+const sheet = $('#sheet'), field = $('#sheet input'), T = { at: -1, seen: [] }, WISH = { talk: ['It begins too late', 'It ends too soon', 'Make it shorter', 'Find more like this'], song: ['It opens up too early', 'It opens up too late', 'Take another part of it', 'Find more like this'] };
+function wish(key = now().key) {
+  if (sheet.open) return; T.key = key; T.at = -1; T.song = song(found(key) ?? now()); const says = 'What should be different?', b = $('#lane').getBoundingClientRect(); field.value = ''; field.placeholder = says; field.setAttribute('aria-label', says); sheet.setAttribute('aria-label', says); list(); sheet.style.setProperty('--x', clamp(b.x + b.width/2 - 250, 12, innerWidth - 512) + 'px'); sheet.style.setProperty('--b', innerHeight - b.y + 8 + 'px'); field.disabled = finger(); sheet.showModal(); field.disabled = false; if (!finger()) field.focus() }
+function list() { const own = field.value.trim(); T.seen = own ? [own] : WISH[T.song ? 'song' : 'talk']; $('#sheet ul').replaceChildren(...T.seen.map((t, i) => { const li = el('li', i === T.at ? 'at' : ''), b = el('button', 'to', t); if (own) b.append(el('small', '', 'Ask')); b.onclick = () => wished(t); li.append(b); return li })) }
 async function wished(text) { if (!text.trim()) return; sheet.close(); try { const r = await send('/api/ask', { text, key: T.key }); S.asked.add(r.id); S.quick = Date.now() + 900000; const way = () => { leave(); location.href = '/account#claude' }; r.claude ? hint('Kept for Claude. You hear about it here.', 9000, 'Open Claude now', () => window.open(r.link, '_blank', 'noopener')) : r.claude === 0 ? hint('Kept for Claude on your computer.', 9000, 'Do it from here', way) : hint('Kept. Claude does it once it is connected.', 9000, 'Connect Claude', way) } catch (e) { e.enter ? hint('Sign in to ask Claude.', 9000, 'Sign in', enter) : hint(e.message, 4000) } }
 // What is still open, and what Claude has said since. An answer to something from this page is said right here, the others wait in the library.
 function answers(mine) {
   const open = new Map(), said = new Map(); for (const m of mine) if (m.do === 'ask') open.set(m.id, m); else if (m.do === 'asked') { if (open.delete(m.id) && m.said) said.set(m.id, m) } else if (m.do === 'read') said.delete(m.id);
   S.open = [...open.values()].some(m => Date.now() - Date.parse(m.at + 'Z') < 900000); const told = [...said.values()].findLast(m => S.asked.has(m.id)); if (told) { S.asked.delete(told.id); said.delete(told.id); keep({ do: 'read', id: told.id }); const k = told.keys?.[0]; hint(told.said, 15000, k ? 'Play it' : '', k && (() => location.href = '/?' + new URLSearchParams({ keys: told.keys.join(','), at: k }))) }
   const l = $('#ways a[href="/library"]'); if (l) { l.replaceChildren('Library'); if (said.size) { const n = el('b', '', said.size); n.setAttribute('aria-label', `${said.size === 1 ? 'One answer' : said.size + ' answers'} from Claude`); l.append(n) } } }
-const share = () => { const x = now(), c = x.v?.cuts.find(c => c.hit); if (sheet.open) sheet.close(); leave(); location.href = `/video/${srcOf(x)}?t=${Math.floor(c ? c.a : landOf(x).a)}&share=${encodeURIComponent(keyOf(x))}` };
 field.oninput = () => { T.at = field.value.trim() ? 0 : -1; list() }; sheet.onclick = e => { if (e.target === sheet) sheet.close() };
-field.onkeydown = e => { const k = e.key; if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); T.at = clamp(T.at + (k === 'ArrowDown' ? 1 : -1), 0, T.seen.length - 1); list(); $('#sheet .at')?.scrollIntoView({ block: 'nearest' }) } else if (k === 'Enter') { e.preventDefault(); const x = T.kind === 'index' ? T.seen[Math.max(0, T.at)] : field.value.trim() || T.seen[T.at]; if (x) T.kind === 'index' ? picked(x) : wished(x) } };
-// Something lies over the page, so that keys and swipes are not meant for the player.
-const over = () => sheet.open || Ways.isOpen() || Keep.isOpen();
+field.onkeydown = e => { const k = e.key; if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); T.at = clamp(T.at + (k === 'ArrowDown' ? 1 : -1), 0, T.seen.length - 1); list() } else if (k === 'Enter') { e.preventDefault(); wished(field.value.trim() || T.seen[T.at] || '') } };
+const share = (x = now()) => { leave(); location.href = `/video/${srcOf(x)}?t=${Math.floor(cutOf(x).a)}&share=${encodeURIComponent(x.key)}` };
 
-// ---------- what you press ----------
-// The heart: one press says that it hits, two put it in the collection used last as well, and a long one brings all of them up. The mark beside it opens the
-// sheet with everything. Only these two do that: the picture is YouTube's, and what somebody presses there belongs to its player.
-const hand = (x, y) => { if (!IN) return void hint('It goes into a collection once you are signed in.', 9000, 'Sign in', enter); const it = now(); tell('keep'); return { of: keyOf(it), x, y, from: true, box: $('main'), pic: pic(song(it) ? it.on.song + '-only' : 'v-' + it.v.key), say: t => hint(t, 4000), still: () => now() === it, done: kept, more: () => putIn($('#hit')) } };
-const again = (...m) => { const h = hand(...m); if (h) Keep.again(h) }, held = b => ({ pull: true, at: () => Press.middle(b), soon: () => IN && Keep.soon(keyOf(now())), hold: (x, y) => { const h = hand(x, y); return h && Keep.reach(h) }, menu: () => IN && putIn(b) }); let was = null;
-Press.on($('#hit'), { ...held($('#hit')), tap: (x, y, two) => { const k = id(now()); if (!two) { was = S.hits.get(k); return hit() } if (!S.hits.has(k) && was) { S.hits.set(k, was); keep({ do: 'hit', what: k, from: +was[0].toFixed(2), to: +was[1].toFixed(2) }); E.saved = S.hits.size; bar(); nav(); draw(); Press.beat($('#hit'), true) } again(...Press.middle($('#hit'))) } });
-Press.on($('#putin'), { ...held($('#putin')), tap: () => putIn() }); $('#putin').hidden = !IN;
-// A line in the list of a talk can be held as well.
-Keep.holds($('#sheet ul'), { at: t => IN && t.closest?.('[data-key]'), pic: e => Row.face(S.row, e.dataset.key), say: t => hint(t, 4000), done: (e, k) => k === keyOf(now()) && kept() });
-const quiet = f => e => { e.currentTarget.blur(); f(e) }; $('#goes').onclick = quiet(goOn); $('#down').onclick = quiet(() => { step(1) }); $('#before').onclick = quiet(() => sideways(-1)); $('#after').onclick = quiet(() => sideways(1)); $('#prev-song').onclick = quiet(() => another(-1)); $('#next-song').onclick = quiet(() => another(1)); $('#who').onclick = quiet(() => zoom('whole')); $('#song').onclick = quiet(() => { leave(); location.href = `/video/${songOf(now()).src}` }); for (const b of document.querySelectorAll('#lane nav button')) b.onclick = quiet(() => zoom(b.dataset.level));
-$('#graph').onpointermove = e => e.pointerType === 'mouse' && S.row && about(under(e)); $('#graph').onpointerleave = () => about(); for (const [b, d] of [['#before', -1], ['#after', 1]]) { $(b).onpointerenter = e => { const y = e.pointerType === 'mouse' && beside(d); if (y) about({ key: keyOf(y), title: y.v?.title }) }; $(b).onpointerleave = () => about() }
-$('#graph').onclick = quiet(e => jump(under(e))); $('#about').onclick = quiet(index);
-let busy = 0; function step(d) { if (performance.now() - busy < 420) return; busy = performance.now(); tell('next'); show(near(S.i, d), d); start() } const side = d => { if (performance.now() - busy < 420) return; busy = performance.now(); sideways(d); start() };
-let sum = 0, rest; addEventListener('wheel', e => { if (over()) return; const across = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey, by = across ? e.deltaX || e.deltaY : e.deltaY; clearTimeout(rest); rest = setTimeout(() => sum = 0, 160); sum += by; if (Math.abs(sum) > 50 && Math.abs(sum) < 1e5) { across ? side(Math.sign(sum)) : step(Math.sign(sum)); sum = 1e6*Math.sign(sum) } }, { passive: true });
-let x0, y0, t0; addEventListener('touchstart', e => { [x0, y0, t0] = e.touches.length > 1 || e.target.closest('#feels, dialog, #ways, #saved, #reach') ? [null] : [e.touches[0].clientX, e.touches[0].clientY, performance.now()] }, { passive: true }); addEventListener('touchend', e => { if (x0 == null || over()) return; const dx = x0 - e.changedTouches[0].clientX, dy = y0 - e.changedTouches[0].clientY; if (performance.now() - t0 > 900) return; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)*1.3) side(Math.sign(dx)); else if (Math.abs(dy) > 48) step(Math.sign(dy)) }, { passive: true });
-const KEYS = [['Next, back', '↓ ↑'], ['Next one in here', 'Shift → ←'], ['Everything in here', 'G'], ['Hit, build-up, whole', '1 2 3'], ['This hits', 'The heart, Enter'], ...(IN ? [['Into the collection used last', 'The heart twice, Shift P'], ['Choose a collection', 'Hold the heart, P']] : []), ['Another song after it', '→ ←'], ['Back or on 5 seconds', 'J L'], ['Pause', 'Space'], ['Where to', 'T'], ['More like this', 'M'], ['Goes on by itself', 'A'], ...(IN ? [['Ask Claude to change it', 'C'], ['Share this one', 'S'], ['Library, search', '/']] : [])]; $('#help').append(...KEYS.map(([what, key]) => { const p = el('p', '', what); p.append(el('kbd', '', key)); return p })); $('#help').onclick = () => $('#help').hidden = true;
+// ---------- the hand ----------
+// Something lies over the page, so that keys and swipes are not meant for the player.
+const over = () => sheet.open || Ways.isOpen() || Keep.isOpen() || Steps.isOpen();
+// The heart: one press says that it hits, two put it in the collection used last as well, and a long one brings all of them up.
+const hand = (x, y, more) => { if (!IN) return void hint('It goes into a collection once you are signed in.', 9000, 'Sign in', enter); const it = now(); tell('keep'); return { of: it.key, x, y, from: true, box: $('main'), pic: pic(face(it)), say: t => hint(t, 4000), still: () => now() === it, done: kept, more: () => putIn(it.key, { x, y }), ...more } }, again = (x, y, more) => { const h = hand(x, y, more); if (h) Keep.again(h) }; let was = null;
+Press.on($('#hit'), { pull: true, at: () => Press.middle($('#hit')), soon: () => IN && Keep.soon(now().key), hold: (x, y) => { const h = hand(x, y); return h && Keep.reach(h) }, menu: (x, y) => IN && putIn(now().key, { x, y }), tap: (x, y, two) => { const it = now(); if (!two) { was = S.hits.get(hearts(it)[0]); return hit() } if (!struck(it) && was) love(it, true, was); again(...Press.middle($('#hit'))) } });
+// The screen: two presses say that it hits, and it goes into the collection used last. A long one brings up what can be done. One alone does nothing, except on the
+// picture of its owner, where it stops and goes on. A line in the list can be held too.
+let resting; Press.on($('main'), { ok: t => !t.closest('#hit, #list, #hint :is(a, button), #saved'), hold: (x, y) => pop(x, y), menu: (x, y) => pop(x, y), tap: (x, y, two, t) => {
+  if (t.closest('button, a')) return false; clearTimeout(resting); if (!two) { if (t === glass) resting = setTimeout(pause, 300); return } const it = now(), had = struck(it); tell('hit'); Press.love(x, y); if (!had) love(it, true); if (IN) again(x, y, { from: false, easy: true }) } });
+Press.on($('#list'), { ok: t => t.closest('[data-or], [data-key]'), tap: () => false, hold: (x, y, t) => pop(x, y, heldIn(t)), menu: (x, y, t) => pop(x, y, heldIn(t)) }); const heldIn = t => { const e = t.closest('[data-or], [data-key]'); return e.dataset.or ?? e.dataset.key };
+const quiet = f => e => { e.currentTarget.blur(); f(e) }; $('#down').onclick = quiet(() => step(1)); $('#before').onclick = quiet(() => side(-1)); $('#after').onclick = quiet(() => side(1)); $('#who').onclick = $('#from').onclick = quiet(() => zoom('whole')); $('#about').onclick = quiet(() => L.turn()); for (const b of document.querySelectorAll('#lane nav button')) b.onclick = quiet(() => zoom(b.dataset.level));
+$('#graph').onclick = quiet(e => jump(under(e).key)); $('#graph').onpointermove = e => e.pointerType === 'mouse' && about(under(e)); $('#graph').onpointerleave = () => about(); for (const [b, d] of [['#before', -1], ['#after', 1]]) { $(b).onpointerenter = e => { const y = e.pointerType === 'mouse' && beside(d); if (y) about({ key: y.key, title: titleOf(y) }) }; $(b).onpointerleave = () => about() }
+// Up and down, and to the side. One move at a time.
+let busy = 0; const free = () => performance.now() - busy > 420 && (busy = performance.now(), true);
+function step(d) { if (!free()) return back(); if (lined()) return cross(d).then(start); tell('next'); show(near(S.i, d), d); start() } function side(d) { if (!free()) return back(); tell('side'); if (!sideways(d)) back(); start() }
+let sum = 0, rest; addEventListener('wheel', e => { if (over()) return; const across = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey, by = across ? e.deltaX || e.deltaY : e.deltaY; if (!across && e.target.closest?.('#list')) return; clearTimeout(rest); rest = setTimeout(() => sum = 0, 160); sum += by; if (Math.abs(sum) > 50 && Math.abs(sum) < 1e5) { across ? side(Math.sign(sum)) : step(Math.sign(sum)); sum = 1e6*Math.sign(sum) } }, { passive: true });
+// The picture goes along with a finger, half as far, and hardly at all where there is nothing to go to.
+let F = null; addEventListener('touchstart', e => { const t = e.touches[0]; F = e.touches.length > 1 || over() || e.target.closest('#feels, dialog, #ways, #saved, #reach') ? null : { x: t.clientX, y: t.clientY, t: performance.now(), list: !!e.target.closest('#list'), way: '' } }, { passive: true });
+addEventListener('touchmove', e => { if (!F || over()) return; const dx = e.touches[0].clientX - F.x, dy = e.touches[0].clientY - F.y; if (!F.way) { if (Math.hypot(dx, dy) < 12) return; F.way = Math.abs(dx) > Math.abs(dy)*1.2 ? 'x' : 'y'; if (F.list && F.way === 'y') return void (F = null) } F.way === 'x' ? drag(dx*(beside(dx < 0 ? 1 : -1) ? .5 : .12), 0) : drag(0, dy*.5) }, { passive: true });
+addEventListener('touchend', e => { const f = F; F = null; if (!f?.way) return; if (over()) return back(); const dx = f.x - e.changedTouches[0].clientX, dy = f.y - e.changedTouches[0].clientY, by = f.way === 'x' ? dx : dy; if (performance.now() - f.t > 1200 || Math.abs(by) < 48) return back(); f.way === 'x' ? side(Math.sign(dx)) : step(Math.sign(dy)) }, { passive: true }); addEventListener('touchcancel', () => { F = null; back() });
+const KEYS = [['Next one in here', '→ ←'], ['Next talk, song or collection', '↓ ↑'], ['Everything in here', 'The title, G'], ['Hit, build-up, whole', '1 2 3'], ['This hits', 'The heart, Enter'], ...(IN ? [['Into the collection used last', 'Click twice, Shift P'], ['Choose a collection', 'Hold the heart']] : []), ['What can be done with it', 'Hold the screen, P'], ['Auto play', 'A'], ['Back or on 5 seconds', 'J L'], ['Pause', 'Space'], ['Where to', 'T'], ['More like this', 'M'], ...(IN ? [['Ask Claude to change it', 'C'], ['Share this one', 'S'], ['Library, search', '/']] : [])]; $('#help').append(...KEYS.map(([what, key]) => { const p = el('p', '', what); p.append(el('kbd', '', key)); return p })); $('#help').onclick = () => $('#help').hidden = true;
 addEventListener('keydown', e => {
-  if (over() || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length > 1 ? e.key : e.key.toLowerCase(), does = f => { e.preventDefault(); f() }; if (!$('#help').hidden) return does(() => $('#help').hidden = true); if ((k === ' ' || k === 'Enter') && e.target.closest?.('button, a')) return;
-  const act = ({ ArrowDown: () => step(1), PageDown: () => step(1), ArrowUp: () => step(-1), PageUp: () => step(-1), ArrowRight: () => e.shiftKey ? side(1) : another(1), ArrowLeft: () => e.shiftKey ? side(-1) : another(-1), ' ': pause, k: pause, Enter: hit, h: hit, 1: () => zoom('hit'), 2: () => zoom('lead'), 3: () => zoom('whole'), j: () => skip(-5), l: () => skip(5), t: where, '#': where, g: index, m: alike, a: goOn, p: () => IN && (e.shiftKey ? again(...Press.middle($('#hit'))) : putIn()), c: () => IN && wish(), s: () => IN && share(), '/': () => IN && (leave(), location.href = '/library' + (at() ? '?' + at() : '')), '?': () => $('#help').hidden = false })[k]; if (act) does(act) });
+  if (over() || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length > 1 ? e.key : e.key.toLowerCase(), does = f => { e.preventDefault(); f() }, r = $('#lane').getBoundingClientRect(); if (!$('#help').hidden) return does(() => $('#help').hidden = true); if ((k === ' ' || k === 'Enter') && e.target.closest?.('button, a')) return; if (k === 'Escape' && L.isOpen()) return does(L.close);
+  const act = ({ ArrowDown: () => step(1), PageDown: () => step(1), ArrowUp: () => step(-1), PageUp: () => step(-1), ArrowRight: () => side(1), ArrowLeft: () => side(-1), ' ': pause, k: pause, Enter: hit, h: hit, 1: () => zoom('hit'), 2: () => zoom('lead'), 3: () => zoom('whole'), j: () => skip(-5), l: () => skip(5), t: where, '#': where, g: () => $('#about').disabled || L.turn(), m: () => into({ like: now().key }), a: () => goOn(), p: () => e.shiftKey ? IN && again(...Press.middle($('#hit'))) : pop(r.x + r.width/2, r.y), c: () => IN && wish(), s: () => IN && share(), '/': () => IN && (leave(), location.href = '/library' + (at() ? '?' + at() : '')), '?': () => $('#help').hidden = false })[k]; if (act) does(act) });
 // After a click into YouTube's player the keys belong to it. They come back here, unless somebody went in there with the Tab key.
 let tabbed = false; addEventListener('keydown', e => tabbed = e.key === 'Tab', true); addEventListener('blur', () => setTimeout(() => { if (document.activeElement?.tagName === 'IFRAME' && !tabbed) window.focus() }, 250));
 
 // ---------- start ----------
 // Flow opens on the cut you are in, and the library on the place that plays.
-const link = (text, to) => { const a = el('a', '', text); a.href = to; if (to === '/flow') a.onpointerdown = a.onkeydown = () => a.href = to + location.search; if (to === '/library') a.onpointerdown = a.onkeydown = () => a.href = to + (at() ? '?' + at() : ''); return a }; $('#ways').append(...(IN ? [...('wide' in document.documentElement.dataset && matchMedia('(min-width: 1000px)').matches ? [link('Flow', '/flow'), link('Edits', '/edits')] : []), link('Library', '/library'), document.documentElement.dataset.claude === 'no' ? link('Connect Claude', '/account#claude') : link('Account', '/account')] : [link('Sign in', '/enter?to=/'), link('About', '/')]));
-// It begins with the one the address names, or goes on where you were half an hour ago.
-const first = d => { const last = d.mine.findLast(m => m.do === 'stay'), key = HERE.get('at') ?? (last && Date.now() - Date.parse(last.at + 'Z') < 1.8e6 ? last.what : null), i = S.feed.findIndex(x => keyOf(x) === key || id(x) === key || (song(x) && x.on.song.startsWith(key + '~'))); show(Math.max(0, i)); if (i < 0 && HERE.get('at')) elsewhere(HERE.get('at')) };
-// Opened on a hit that is not in this part of the library: its row brings it.
-async function elsewhere(key) { const r = await get('/api/row?of=' + encodeURIComponent(key)).catch(() => null); if (!r?.of) return; S.cur = { v: null, on: { song: '', land: 0 } }; for (const [k, s] of Object.entries(r.songs)) { E.songs[k] ??= s; if (s.only.length) S.items.set(k, tune(k, s)) } Object.assign(E.media, { ...r.media, ...E.media }); for (const v of r.voices) if (v.on.length) S.items.set(v.key, item(v)); const x = found(r.of); if (x) arrive(x) }
+const link = (text, to) => { const a = el('a', '', text); a.href = to; if (to === '/flow') a.onpointerdown = a.onkeydown = () => a.href = to + location.search; if (to === '/library') a.onpointerdown = a.onkeydown = () => a.href = to + (at() ? '?' + at() : ''); return a }; $('#ways').append(...(IN ? [...('wide' in SITE && matchMedia('(min-width: 1000px)').matches ? [link('Flow', '/flow'), link('Edits', '/edits')] : []), link('Library', '/library'), SITE.claude === 'no' ? link('Connect Claude', '/account#claude') : link('Account', '/account')] : [link('Sign in', '/enter?to=/'), link('About', '/')]));
+// It begins with the one the address names, or goes on where you were half an hour ago. One that is not in this part of the library comes with its row.
+const first = d => { const last = d.mine.findLast(m => m.do === 'stay'), named = HERE.get('at'), key = named ?? (last && Date.now() - Date.parse(last.at + 'Z') < 1.8e6 ? keyIn(last.what) : null), i = key ? S.feed.findIndex(x => x.key === key || (song(x) && x.key.startsWith(key + '~'))) : 0; show(Math.max(0, i)); if (i < 0 && named) elsewhere(named) };
+async function elsewhere(key) { const r = await get('/api/row?of=' + encodeURIComponent(key)).catch(() => null); if (!r?.of) return; const x = found(bring(r).of); if (x) { S.cur = x; arrive(x) } }
 (async () => {
   if (IN) for (const m of waiting()) await send('/api/mine', m).then(() => localStorage.removeItem('waiting')).catch(() => {});
-  S.first = HERE.get('at') ?? undefined; const d = await get(`/api/edits?${asks(S.q)}${S.first ? '&at=' + encodeURIComponent(S.first) : ''}`); take(d); if (!S.feed.length) return location.replace(at() ? HOME : '/library');
-  first(d); if (IN) answers(d.mine); hint('Headphones on, then press play.', 1e6); $('#hint').classList.add('door');
+  S.first = HERE.get('at') ?? undefined; const d = await place(S.q, from(S.first)); take(d); if (!S.feed.length) return location.replace(at() ? HOME : '/library');
+  first(d); if (IN) answers(d.mine); lines(); hint('Headphones on, then press play.', 1e6); $('#hint').classList.add('door');
   // Something was kept on another device, or by Claude: it is here a moment later, and what you are in goes on.
-  let v = (await get('/api/version').catch(() => ({}))).v; const look = async () => { if (document.hidden || !IN) return; const n = (await get('/api/version').catch(() => ({ v }))).v; if (n === v) return; v = n; const x = now(), was = keyOf(x), old = E.light && { ...E, feed: S.feed }, d = await get(`/api/edits?${asks(S.q)}&at=${encodeURIComponent(was)}`).catch(() => null); if (!d || now() !== x) return; answers(d.mine); take(d); let i = S.feed.findIndex(y => keyOf(y) === was);
-    // A long feed stays as it is, in the order you are going through it. Only what has changed in it comes anew.
-    if (old && E.light) { const fresh = new Map(S.feed.map(y => [keyOf(y), y])); for (const [k, s] of Object.entries(old.songs)) E.songs[k] ??= s; E.voices.push(...old.voices.filter(v => !fresh.has(v.key))); Object.assign(E, { order: old.order, more: old.more }); S.feed = old.feed.map(y => fresh.get(keyOf(y)) ?? y); i = S.feed.findIndex(y => keyOf(y) === was) }
-    if (i >= 0) { S.i = i; const y = S.feed[i]; if (JSON.stringify([y.v?.cuts, y.on]) === JSON.stringify([x.v?.cuts, x.on])) S.feed[i] = x; else S.cur = y } nav(); bar(); row(now()).then(r => { S.row = r; draw() }) };
+  let v = (await get('/api/version').catch(() => ({}))).v; const look = async () => { if (document.hidden || !IN) return; const n = (await get('/api/version').catch(() => ({ v }))).v; if (n === v) return; v = n; if (over()) return void (v = null); lines(); renew() };
   let last = Date.now(); setInterval(() => { if (Date.now() - last > (Date.now() < (S.quick ?? 0) || S.open ? 11000 : 59000)) { last = Date.now(); look() } }, 4000); addEventListener('visibilitychange', () => { if (document.hidden) leave(); else { S.since ||= performance.now(); look() } }); addEventListener('pagehide', leave) })().catch(e => hint(e.message, 1e6, 'Load it again', () => location.reload()));

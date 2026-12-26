@@ -19,9 +19,10 @@ window.Keep = (() => {
   const wait = ms => { clearTimeout(L.t); L.t = setTimeout(hide, ms) }, hide = () => { if (!L) return; clearTimeout(L.t); L.classList.remove('on') };
 
   // ---------- two presses ----------
-  // Into the one that was used last. On the picture its name comes up where the hand is and goes again.
+  // Into the one that was used last. On the picture its name comes up where the hand is and goes again. easy: they only said that it hits them, so nothing is
+  // asked when there is no collection yet, and nothing is said when it is in there already.
   async function again(o) {
-    hide(); try { const r = await collect({ do: 'again', keys: [o.of] }); if (r.none) return naming(stand(o)); if (!o.from) { const c = make('div', 'into', r.title); c.style.top = Math.min(o.y, innerHeight - 110) + 'px'; document.body.append(c); const w = c.offsetWidth/2 + 14; c.style.left = Math.max(w, Math.min(innerWidth - w, o.x)) + 'px'; setTimeout(() => c.remove(), 1500) } told(o, r) } catch (e) { o.say(e.message) } }
+    hide(); try { const r = await collect({ do: 'again', keys: [o.of] }); if (o.easy && !r.changed?.length) return; if (r.none) return naming(stand(o)); if (!o.from) { const c = make('div', 'into', r.title); c.style.top = Math.min(o.y, innerHeight - 110) + 'px'; document.body.append(c); const w = c.offsetWidth/2 + 14; c.style.left = Math.max(w, Math.min(innerWidth - w, o.x)) + 'px'; setTimeout(() => c.remove(), 1500) } told(o, r) } catch (e) { o.say(e.message) } }
 
   // ---------- a long press ----------
   // Their collections stand up from where the hand is, the one used last nearest. Go to one and let go, and it is in there. Whoever lets go at once has them in

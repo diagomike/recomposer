@@ -15,7 +15,7 @@ window.Press = (() => {
       P = { el, o, at, ring, on: e.target, id: e.pointerId, from: [e.clientX, e.clientY], now: [e.clientX, e.clientY], timer: setTimeout(open, LONG) }; o.soon?.(e.target) });
     el.addEventListener('click', e => {
       if (performance.now() < mute) return stop(e); if (!ok(e)) return; const t = performance.now(), two = !!e.detail && last?.el === el && t - last.t < TWICE && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 40;
-      if (o.tap(e.clientX, e.clientY, two) === false) return void (last = null); stop(e); if (e.detail) el.blur?.(); last = two ? null : { el, t, x: e.clientX, y: e.clientY } }, true);
+      if (o.tap(e.clientX, e.clientY, two, e.target) === false) return void (last = null); stop(e); if (e.detail) el.blur?.(); last = two ? null : { el, t, x: e.clientX, y: e.clientY } }, true);
     // The other button of a mouse has everything that can be done with this one. A finger that rests brings no menu of the browser over it.
     el.addEventListener('contextmenu', e => { if (!ok(e)) return; e.preventDefault(); if (e.pointerType !== 'touch' && !H && performance.now() > mute) o.menu?.(e.clientX, e.clientY, e.target) });
     // While something is up, the page stays where it is under the finger.
