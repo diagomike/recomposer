@@ -2,7 +2,7 @@
 
 This is their own folder: their songs, their cuts, what hit them, their categories. What you save here shows up on their phone and on every computer of theirs within a minute.
 
-A line from a talk comes in over a song they love and lands as the song opens up. You choose what hits. Recomposer does the timing and the playing.
+A line from a talk they love, then a song that feels like it, then the next line. You choose what hits. Recomposer does the timing and the playing.
 
 {{What a hit is}}
 

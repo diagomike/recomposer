@@ -83,8 +83,5 @@ window.Keep = (() => {
     const first = D.first?.tags ?? new Set(), shown = want ? tags.filter(t => is(t.name)).slice(0, 8) : tags.filter(t => t.in || first.has(t.name)), low = typed.toLowerCase(), sort = v => post('/api/category', v); if (shown.length || want) h('Categories'); out.push(...shown.map(t => tick('#' + t.name, t.n, t.in, turn('tag ' + t.name, t.in, keys => sort({ do: 'put', name: t.name, keys }), keys => sort({ do: 'take', name: t.name, keys })), t.name === feel))); if (typed && !tags.some(t => t.name === low)) out.push(tick(`New category: #${low}`, null, 0, () => done(sort({ do: 'put', name: low, keys }), true)));
     const y = $('.body').scrollTop; $('.body').replaceChildren(...out); $('.body').scrollTop = y }
 
-  // The mark beside the heart is lit when the cut is in a collection of theirs, and says in which. It beats when one more has it.
-  function mark(b, of, kept) { const n = kept?.length ?? 0, says = n ? `In ${kept.join(', ')}` : ''; if (kept && b.mark?.of === of && b.mark.n < n) Press.beat(b, true); b.mark = kept && { of, n }; b.classList.toggle('in', n > 0); b.title = `${says || 'Into a collection or a category'}, P`; b.setAttribute('aria-label', says ? `${says}. Put it somewhere else` : 'Put it in a collection or a category') }
-
-  return { soon, reach, again, holds, mark, hide: () => { hide(); shut() }, sheet, collect, isOpen: () => !!D?.box.open || !!R || performance.now() < until };
+  return { soon, reach, again, holds, hide: () => { hide(); shut() }, sheet, collect, isOpen: () => !!D?.box.open || !!R || performance.now() < until };
 })();

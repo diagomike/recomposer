@@ -3,6 +3,6 @@
   "description": "Recomposer, and the sets people made with it.",
   "owner": { "name": "diagomike", "url": "https://github.com/diagomike" },
   "plugins": [
-    { "name": "recomposer", "source": "./", "description": "The hits of the songs and talks you love, cut out and laid over each other. Claude finds them, you play them." }
+    { "name": "recomposer", "source": "./", "description": "The hits of the songs and talks you love, cut out and played one after the other. Claude finds them, you play them." }
   ]
 }

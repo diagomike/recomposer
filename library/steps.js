@@ -1,4 +1,4 @@
-/* What stands in a line, for both players and for the page of a collection: its steps in their order, or everything that is cut from one talk. It is there as a
+/* What stands in a line, for both players and for the page of a collection in the library: its steps in their order, or everything that is cut from one talk. It is there as a
    strip and as a list in the room the picture leaves free, and what can be done with one of them comes up when somebody holds it. All of it is names and
    pictures. A video is opened when its turn comes, or when somebody chooses it. */
 window.Steps = (() => {
@@ -17,18 +17,25 @@ window.Steps = (() => {
   // The picture is as large as YouTube asks for where a press on it plays a video: 120 by 70 at least.
   function card(s, says = s.kind === 'talk' && s.from && s.from !== s.title ? `${s.who}, ${s.from}` : s.who) { const b = make('button', 'to'), i = new Image(), t = make('span'); Object.assign(i, { loading: 'lazy', alt: '', draggable: false, src: art(s.pic) }); t.append(make('b', '', s.title), make('small', '', says)); b.append(i, t); return b }
 
+  // ---------- what else can play in a step ----------
+  // How many there are to choose from stands beside it. A press on that opens them below it: a ring at each, and one dot that goes to the one somebody picks.
+  // shown: the steps that are open, each known by the first one in it.
+  const name = s => s.all?.[0].key, place = s => s.all.findIndex(a => a.key === s.key);
+  function others(s) { const ul = tell(make('ul', 'or'), { role: 'radiogroup', 'aria-label': 'What can play here' }); ul.style.setProperty('--at', place(s)); ul.append(...s.all.map(a => { const li = make('li'), b = tell(card(a), { role: 'radio', 'aria-checked': a.key === s.key }); li.dataset.or = a.key; li.append(b); return li })); return ul }
+  function choices(li, s, shown) { if (!s.all) return li; const open = shown.has(name(s)); li.append(tell(make('button', 'n', num(s.all.length)), { 'aria-expanded': open, 'aria-label': `${s.all.length} to choose from` })); if (open) li.append(others(s)); return li }
+  function dot(li, s) { const ul = li.querySelector('.or'); if (!ul) return; ul.style.setProperty('--at', place(s)); s.all.forEach((a, i) => ul.children[i]?.firstChild.setAttribute('aria-checked', a.key === s.key)) }
+  function unfold(li, s, shown) { const k = name(s), had = shown.delete(k); if (!had) shown.add(k); li.querySelector('.n').setAttribute('aria-expanded', !had); const ul = li.querySelector('.or') ?? li.appendChild(others(s)), full = ul.offsetHeight, a = calm.matches ? null : ul.animate([{ height: 0, opacity: 0 }, { height: full + 'px', opacity: 1 }], { duration: 200, easing: OUT, direction: had ? 'reverse' : 'normal' }); if (had) setTimeout(() => ul.remove(), a ? 190 : 0); else ul.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' }) }
+
   // ---------- the list ----------
   // It lies over nothing. What plays goes on beside it, and it stays until somebody closes it. o.what(): { name (of the line), steps or row, key (of the one that
   // plays), struck }. o.go(key) plays one, o.pick(of, to) moves the dot, o.from() is where the title stands that opens it, o.turned(open) makes room for it.
   const LONG = 12;
   function list(box, o) { let way;
-    const head = make('button', 'head'), find = make('input'), ol = make('ol'), shown = new Set(); let open = false, was = null, on = null; tell(find, { type: 'search', placeholder: 'Find something in here', 'aria-label': 'Find something in here', autocomplete: 'off', spellcheck: 'false', maxlength: 80 }); head.append(make('b')); box.append(head, find, ol); const name = s => s.all?.[0].key;
-    // What else can play in a step: all of them below it, a ring at each, and one dot that goes to the one somebody picks.
-    function others(s) { const ul = tell(make('ul', 'or'), { role: 'radiogroup', 'aria-label': 'What can play here' }); ul.style.setProperty('--at', s.all.findIndex(a => a.key === s.key)); ul.append(...s.all.map(a => { const li = make('li'), b = tell(card(a), { role: 'radio', 'aria-checked': a.key === s.key }); li.dataset.or = a.key; li.append(b); return li })); return ul }
-    function step(s) { const li = make('li'); li.dataset.key = s.key; li.append(card(s)); if (s.all) { li.append(tell(make('button', 'n', num(s.all.length)), { 'aria-expanded': shown.has(name(s)), 'aria-label': `${s.all.length} to choose from` })); if (shown.has(name(s))) li.append(others(s)) } return li }
+    const head = make('button', 'head'), find = make('input'), ol = make('ol'), shown = new Set(); let open = false, was = null, on = null; tell(find, { type: 'search', placeholder: 'Find something in here', 'aria-label': 'Find something in here', autocomplete: 'off', spellcheck: 'false', maxlength: 80 }); head.append(make('b')); box.append(head, find, ol);
+    function step(s) { const li = make('li'); li.dataset.key = s.key; li.append(card(s)); return choices(li, s, shown) }
     const cut = (p, folk) => { const li = make('li', 'cut'), b = make('button', 'to'), t = make('span'); li.dataset.key = p.key; t.append(make('b', '', p.title)); if (folk) t.append(make('small', '', p.who)); b.append(make('time', '', clock(p.from ?? p.a)), t); li.append(b); return li };
     // The one that plays in a step has changed: its name goes up, and the dot glides over.
-    function paint(li, s) { if (li.dataset.key === s.key) return; li.dataset.key = s.key; li.firstChild.replaceWith(card(s)); const ul = li.querySelector('.or'); if (!ul) return; ul.style.setProperty('--at', s.all.findIndex(a => a.key === s.key)); s.all.forEach((a, i) => ul.children[i]?.firstChild.setAttribute('aria-checked', a.key === s.key)) }
+    function paint(li, s) { if (li.dataset.key === s.key) return; li.dataset.key = s.key; li.firstChild.replaceWith(card(s)); dot(li, s) }
     function draw() {
       if (!open) return; const w = o.what(), { steps, row } = w, words = find.value.trim(), all = steps ?? (row ? Row.within(row, words) : []), sign = JSON.stringify([!!steps, words, all.map(s => s.all?.map(a => a.key) ?? (s.all === undefined && steps ? s.key : [s.key, s.title]))]); head.firstChild.textContent = w.name; find.hidden = !row || row.parts.length <= LONG;
       if (sign !== was) { was = sign; const folk = row && new Set(row.parts.map(p => p.who)).size > 1, top = ol.scrollTop; ol.replaceChildren(...all.map(s => steps ? step(s) : cut(s, folk))); ol.scrollTop = top; if (!all.length) ol.append(make('p', '', words ? 'Nothing in here goes by that.' : 'Nothing is in here yet.')) } else if (steps) all.forEach((s, i) => paint(ol.children[i], s));
@@ -44,8 +51,7 @@ window.Steps = (() => {
       if (box.contains(document.activeElement)) document.activeElement.blur(); const a = slide(true); setTimeout(() => { a?.cancel(); if (!open) { box.hidden = true; o.turned(false) } }, a ? 170 : 0) }
     head.onclick = () => turn(false); find.oninput = draw; find.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); find.value ? (find.value = '', draw()) : turn(false) } else if (e.key === 'Enter') ol.querySelector('.to')?.click() };
     ol.onclick = e => {
-      const li = e.target.closest('ol > li'), b = e.target.closest('button'); if (!li || !b) return; const s = o.what().steps?.find(s => s.key === li.dataset.key), or = e.target.closest('[data-or]'); if (or) return or.dataset.or !== s.key && o.pick(s.key, or.dataset.or); if (!b.classList.contains('n')) return o.go(li.dataset.key);
-      const k = name(s), had = shown.delete(k); if (!had) shown.add(k); b.setAttribute('aria-expanded', !had); was = null; const ul = li.querySelector('.or') ?? li.appendChild(others(s)), full = ul.offsetHeight, a = calm.matches ? null : ul.animate([{ height: 0, opacity: 0 }, { height: full + 'px', opacity: 1 }], { duration: 200, easing: OUT, direction: had ? 'reverse' : 'normal' }); if (had) setTimeout(() => ul.remove(), a ? 190 : 0); else ul.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' }) };
+      const li = e.target.closest('ol > li'), b = e.target.closest('button'); if (!li || !b) return; const s = o.what().steps?.find(s => s.key === li.dataset.key), or = e.target.closest('[data-or]'); if (or) return or.dataset.or !== s.key && o.pick(s.key, or.dataset.or); if (!b.classList.contains('n')) return o.go(li.dataset.key); was = null; unfold(li, s, shown) };
     // Whoever pulls it down when it stands at its top puts it away.
     let y0 = null; box.addEventListener('touchstart', e => y0 = e.touches.length === 1 && ol.scrollTop < 2 ? e.touches[0].clientY : null, { passive: true }); box.addEventListener('touchend', e => { if (y0 != null && narrow.matches && e.changedTouches[0].clientY - y0 > 60 && ol.scrollTop < 2) turn(false); y0 = null }, { passive: true });
     return { draw, open: () => turn(true), close: () => turn(false), turn: () => turn(!open), isOpen: () => open, step: key => o.what().steps?.find(s => s.key === key || s.all?.some(a => a.key === key)) } }
@@ -55,7 +61,7 @@ window.Steps = (() => {
   // hand is, and below: where the picture ends.
   let D = null;
   function sheet(kind, { below = 0 }, wide) {
-    if (!D) { D = tell(make('dialog', 'ways'), { id: 'more' }); document.body.append(D); D.onclick = e => { if (e.target === D) D.close() }; for (const w of ['wheel', 'touchstart', 'touchend', 'pointermove']) D.addEventListener(w, e => e.stopPropagation(), { passive: true }); D.addEventListener('close', () => { until = performance.now() + 200; D.replaceChildren() }) }
+    if (!D) { D = tell(make('dialog', 'ways'), { id: 'hand' }); document.body.append(D); D.onclick = e => { if (e.target === D) D.close() }; for (const w of ['wheel', 'touchstart', 'touchend', 'pointermove']) D.addEventListener(w, e => e.stopPropagation(), { passive: true }); D.addEventListener('close', () => { until = performance.now() + 200; D.replaceChildren() }) }
     D.className = `ways ${kind}`; D.style.setProperty('--wide', wide + 'px'); D.style.setProperty('--below', Math.min(below, innerHeight - 300) + 'px'); return D }
   let until = 0;
   // Below the hand or above it when it fits there, and otherwise beside it.
@@ -66,7 +72,7 @@ window.Steps = (() => {
     const d = sheet('do', o, 290), rows = make('div', 'rows'); d.onkeydown = e => { e.stopPropagation(); const all = [...rows.querySelectorAll('button')], i = all.indexOf(document.activeElement), by = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (by) { e.preventDefault(); all[(i + by + all.length) % all.length].focus() } }; tell(rows, { role: 'menu', 'aria-label': o.name || 'What to do' });
     rows.append(...o.rows.map(r => { if (!r) return make('hr'); const b = tell(make('button', '', r.text), { role: r.on == null ? 'menuitem' : 'menuitemcheckbox' }); if (r.on != null) { b.append(make('i')); b.setAttribute('aria-checked', r.on) } b.onclick = () => { if (r.on != null) { b.setAttribute('aria-checked', !r.on); setTimeout(() => d.close(), calm.matches ? 0 : 240) } else if (!r.stays) d.close(); r.does(!r.on) }; return b }));
     d.replaceChildren(...(o.name ? [make('p', 'about', o.name)] : []), rows); raise(d, o); document.activeElement?.blur?.(); let at = null, went = false;
-    return { move(x, y) { if (Math.hypot(x - o.x, y - o.y) > 26) went = true; const b = went ? document.elementFromPoint(x, y)?.closest?.('#more .rows button') : null; if (b === at) return; at?.classList.remove('at'); at = b; if (b) { b.classList.add('at'); navigator.vibrate?.(5) } }, drop() { at?.classList.remove('at'); at?.click(); at = null }, stay() { at?.classList.remove('at') } } }
+    return { move(x, y) { if (Math.hypot(x - o.x, y - o.y) > 26) went = true; const b = went ? document.elementFromPoint(x, y)?.closest?.('#hand .rows button') : null; if (b === at) return; at?.classList.remove('at'); at = b; if (b) { b.classList.add('at'); navigator.vibrate?.(5) } }, drop() { at?.classList.remove('at'); at?.click(); at = null }, stay() { at?.classList.remove('at') } } }
 
   // ---------- another one ----------
   // as: next (after this step), or (could play here too), swap (in the place of it). run, of: which step. put(key) and take(key) do it. What suits it comes from
@@ -85,7 +91,7 @@ window.Steps = (() => {
 
   // ---------- what can be done with one ----------
   // It comes up where somebody holds the screen, or a line in the list. In a collection something can go in beside it, into it, or into its place, and every change
-  // can be taken back. o: run() is the collection that is open, name(key) what one is called. goes() and goOn(on) are for auto play. into(q) opens another place and
+  // can be taken back. o: run() is the collection that is open, name(key) what one is called. goes() and goOn(on) are for auto play, where there is one. into(q) opens another place and
   // renew(q) this one as it is now, lines() what there is of them. more(key, spot): what else can be done here, as rows.
   function hands(o) {
     const wrong = e => o.hint(e.message, 4000);
@@ -93,7 +99,7 @@ window.Steps = (() => {
     async function change(v, says) { let r; try { r = await Keep.collect({ key: o.run().key, ...v }) } catch (e) { wrong(e); throw e } await (r.n ? o.renew({ run: r.key }) : o.into({})); o.lines(); if (says) o.hint(says, 7000, 'Undo', () => Keep.collect({ do: 'back', ...r.back }).then(() => { o.lines(); return o.run()?.key === r.key ? o.renew() : o.into({ run: r.key }) }, wrong)) }
     // Several can go in one after the other. Each one comes after the last.
     function choose(as, of, spot) { const did = []; find({ ...spot, as, of, run: o.run().key, name: o.name(of), take: async k => { await change({ do: 'take', keys: [k] }); did.splice(did.indexOf(k), 1) }, put: async k => { await change(as === 'next' ? { do: 'put', keys: [k], after: did.at(-1) ?? of } : as === 'or' ? { do: 'or', of, keys: [k] } : { do: 'swap', of, to: k }, as === 'swap' ? 'Replaced.' : ''); did.push(k) } }) }
-    const pop = (of, spot) => { const to = (text, as) => ({ text, stays: true, does: () => choose(as, of, spot) }); return menu({ ...spot, name: o.name(of), rows: [{ text: 'Auto play', on: o.goes(), does: o.goOn }, null, ...(o.run() ? [to('Add next', 'next'), to('Add as an alternative', 'or'), to('Replace', 'swap'), { text: 'Take it out', does: () => change({ do: 'take', keys: [of] }, 'Taken out.').catch(() => {}) }, null] : []), ...o.more(of, spot)] }) };
+    const pop = (of, spot) => { const to = (text, as) => ({ text, stays: true, does: () => choose(as, of, spot) }); return menu({ ...spot, name: o.name(of), rows: [...(o.goes() == null ? [] : [{ text: 'Auto play', on: o.goes(), does: o.goOn }, null]), ...(o.run() ? [to('Add next', 'next'), to('Add as an alternative', 'or'), to('Replace', 'swap'), { text: 'Take it out', does: () => change({ do: 'take', keys: [of] }, 'Taken out.').catch(() => {}) }, null] : []), ...o.more(of, spot)] }) };
     return { pop, change } }
 
   // ---------- from one collection to another ----------
@@ -112,5 +118,5 @@ window.Steps = (() => {
     const entry = x => { const order = x?.d?.order ?? [], last = spots.get(x?.at); return order.includes(last) ? last : order[0] };
     return { load, coming, entry, spots, clear: () => near.clear() } }
 
-  return { strip, under, card, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
+  return { strip, under, card, choices, unfold, dot, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
 })();

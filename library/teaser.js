@@ -1,5 +1,5 @@
 /* A cut as a short film without its picture or its sound: the replay graph runs back to the second, the line stands there word by word, and the light runs
-   out from it over the whole talk. Who said it, where, and over which song is in the picture, and so is the way back here. */
+   out from it over the whole talk. Who said it and where is in the picture, and so is the way back here. */
 {
   const INK = '#f6f4f1', GROUND = '#0b0a0a', ink = a => `rgba(246,244,241,${a})`, rose = a => `rgba(255,95,126,${a})`, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), out = x => 1 - (1 - clamp(x))**3, both = x => (x = clamp(x)) < .5 ? 4*x**3 : 1 - (-2*x + 2)**3/2, mix = (a, b, k) => a + (b - a)*k;
   const FONT = '"Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif', clock = t => { const s = Math.floor(t), h = Math.floor(s/3600), r = `${String(Math.floor(s/60) % 60).padStart(h ? 2 : 1, '0')}:${String(s % 60).padStart(2, '0')}`; return h ? `${h}:${r}` : r }, long = s => s >= 5700 ? `${Math.round(s/3600)} hours` : s >= 90 ? `${Math.round(s/60)} minutes` : `${Math.round(s)} seconds`, big = t => t && t[0].toUpperCase() + t.slice(1);

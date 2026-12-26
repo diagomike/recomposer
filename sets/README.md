@@ -17,7 +17,6 @@ tags discipline
 need A morning in Navy SEAL training, wet and covered in sand.
 . yaQZFhrW0fU 430.1-441.7
 * yaQZFhrW0fU 441.7-447.9
-on nights 2
 ```
 
 ## A song
@@ -28,8 +27,8 @@ on nights 2
 | `feel` | One to three feelings, the main one first: alive, love, loss, fight, calm, beyond, joy |
 | `tags` | Other categories it belongs in, as many as you like: `rain, night drive` |
 | `land` from-to second | The part that opens up, in seconds. The last number is where the version without the singer stands at that moment. |
-| `bed` video | A version without the singer, to lie under a voice |
-| `only` from-to | A part to play by itself, never under a voice |
+| `bed` video | A version without the singer. An edit in which somebody speaks plays that one until the song opens up |
+| `only` from-to | A part to play by itself, never in an edit |
 | `beat` | How many beats a minute. In an edit the cuts go to it after the landing |
 | `credit` | Who has to be named when it plays. For music that is free to use as long as its maker is named |
 | `film` name second | Take the picture from another song, from that second on |
@@ -46,10 +45,11 @@ on nights 2
 | `need` | What somebody has to know to feel it, in one short sentence |
 | `.` video from-to | A piece that builds up to it |
 | `*` video from-to | The words where it lands. There is exactly one, under a minute, best under 15 seconds. |
-| `on` name number | The song it plays over, and which of its landings. Leave it out and Recomposer picks some that feel the same. |
 | `see`, `show`, `crop` | Finer things about the picture. Few sets need them. |
 
 Pieces play in the order they are written. All together they stay under six minutes.
+
+An older set can have rows `on nights 2` here: a song that lay under the words. Now every clip plays alone, so yours became collections, the words first and then the song. The rows still say what an edit made from the hit opens up with.
 
 ## An edit
 
@@ -85,7 +85,7 @@ Instead of a video there may be the `@name` of a file on your computer. Such an 
 
 ## A collection
 
-Cuts somebody keeps together, to go back and forth in them. They play in the order of the rows, and after the last one the first comes again.
+Talks and songs in one line, to go sideways through them. They play in the order of the rows, each alone, and after the last one the first comes again.
 
 ```
 collection beforeexam
@@ -94,14 +94,17 @@ tags studying
 goes on
 step sugarcookie
 step nights~2
-step kermit on nights 1
+or believer~1
+or panda~1 plays
+step kermit
 ```
 
 | Row | Means |
 |---|---|
 | `collection` name | The name is short and yours to choose. `title` is what people read |
-| `step` name | A cut. A song needs the number of its place: `nights~2`. Behind it may stand the song a line comes over in this collection |
-| `goes on` | The next cut comes by itself. Without the row every cut repeats until somebody goes on |
+| `step` name | A cut. A song needs the number of its place: `nights~2` |
+| `or` name | Another one that can play in this step. `plays` stands behind the one that does. Without it the step plays its own |
+| `goes on` | Auto play: the next step comes by itself. Without the row each one repeats until somebody goes on |
 
 ## Headings and what waits
 

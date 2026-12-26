@@ -60,6 +60,6 @@ They can have the whole history as a file: takeout.google.com, only YouTube, onl
 - **A talk they finished more than once**: read it whole, the line they come back for is in there.
 - **Begun and left early**: they wanted it and it was too long. That is what hits are for. Cut these before you look for anything new.
 - **Short films and interviews with strangers watched to the end**: somebody who is moved by people, not by advice.
-- **The same speaker on many channels**: find the original talk. Compilations often have music under the voice, which spoils the song that is laid over it.
+- **The same speaker on many channels**: find the original talk. Compilations often have music under the voice, and that takes the words away.
 
 Then say in two sentences what you understood, and go on. Do not hand them a portrait of themselves.

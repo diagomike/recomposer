@@ -1,7 +1,7 @@
 {
   "name": "recomposer",
   "version": "0.2.0",
-  "description": "The hits of the songs and talks you love, cut out and laid over each other. For you and Claude.",
+  "description": "The hits of the songs and talks you love, cut out and played one after the other. For you and Claude.",
   "type": "module",
   "bin": {
     "recomposer": "recomposer.mjs"

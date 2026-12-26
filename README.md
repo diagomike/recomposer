@@ -2,7 +2,7 @@
 
 Your favourite songs and talks, down to the seconds that hit.
 
-A line from a talk you love comes in over a song you love, and lands as the song opens up. Claude finds those seconds on YouTube. You put your headphones on.
+A line from a talk you love, then a song that feels like it, then the next line. Claude finds those seconds on YouTube. You put your headphones on.
 
 ## Get it
 
@@ -31,30 +31,37 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 
 | | |
 |---|---|
-| Space | pause |
-| ↓ ↑ | a different one, and back |
-| Shift + → ← | the next hit in the same song or talk, and back |
-| G | everything in the talk you are in, by what it is about |
-| → ← | another song under the same words |
+| → ← | the next thing said in the same talk, or the next step of a collection, and back |
+| ↓ ↑, or scroll | another talk or song, or the next collection, and back |
+| The title, or G | everything in here as a list |
 | 1 2 3 | the hit, its build-up, the whole thing |
+| Click, or Space | pause, and on |
+| Click twice | this hits. The heart is lit, and it goes into the collection you used last |
+| Enter | only the heart |
+| Hold the picture, or P | what can be done with it: auto play, what comes next, another collection, share |
+| Hold the heart | your collections come up under your hand: go to one and let go |
+| A | auto play |
 | J L | back five seconds, on five seconds |
-| Click the picture, or Enter | this hits, and the heart is lit |
-| Click twice, or Shift + P | into the collection you used last as well |
-| Hold, or P | your collections come up under your hand: go to one and let go |
-| , . | the song lands a little earlier, a little later |
+| , . | a song begins a little earlier, a little later |
 | T | where to: moods, topics, people, what you keep |
 | M | more like this |
-| A | goes on to the next by itself, or repeats until you go on |
 | S | share this one |
 | E | an edit out of this hit |
+| W | the wall |
 | / | the library |
 | ? | all keys |
 
+Every clip plays alone, in its own time, and what comes next is loaded before you get there.
+
 Above stand the few places you use most. Behind the three dots are all of them: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere.
 
-**Keeping.** One click says that it hits you, and the heart lights up. A second one right after it puts the cut in the collection you used last. Hold instead, and your collections come up under your hand: go to one and let go. A mouse and a finger do the same, also on the wall, in the list of a talk and in the library. A collection plays in your order and begins again at its end. The mark beside the heart, or the right button of the mouse, has everything else, like categories (#before a game). A cut can be in as many as you like. What you play together again and again is offered to you as a collection. "From one mood to another" makes a way on the spot, from loss to alive.
+**Collections** go sideways, like the things said in one talk. Talks and songs from anywhere stand in one line, in your order, and after the last one the first comes again. Down is the next collection, and each goes on where you left it. With auto play, which you find when you hold the picture, one step goes on to the next by itself.
 
-**Share it**, under the mark beside the heart, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
+The title opens the list of the steps, beside the picture or below it. A step can have others to choose from: the small number opens them, and the dot is on the one that plays. Hold a step to put another one after it, beside it as a choice or in its place, or to take it out. What suits it is suggested from its categories, or you type what you look for. Until you choose one, you see its picture and its name, and nothing is loaded.
+
+**Keeping.** Two clicks say that it hits you: the heart lights up, and the cut goes into the collection you used last. Hold the heart instead, and all of them come up under your hand: go to one and let go. A mouse and a finger do the same. The last row there leads to the categories (#before a game), and a cut can be in as many as you like. What you play together again and again is offered to you as a collection. "From one mood to another" makes a way on the spot, from loss to alive.
+
+**Share**, where you hold the picture, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
 
 The library shows a few of each kind first, and more when you go into it. Every way in says how much is behind it, so thousands of cuts stay easy to go through.
 
@@ -79,13 +86,13 @@ Everything Claude does in your library you can do yourself. Both go through the 
 
 The website plays your hits as well, on whatever you have in your hand. Sign in there with Google, then press Connect in the library of the app, or tell Claude: "Connect my Recomposer to my account." From then on your set, your marks and your categories are the same in both places, and the app still works when you are offline.
 
-You can ask for things there too. "It begins too late", under the mark beside the heart, waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
+You can ask for things there too. Hold the screen, press "Ask Claude to change it" and write "It begins too late". It waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
 
 Claude can also come into your account by itself, in any chat and on your phone: [Add Recomposer to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Recomposer&connectorUrl=https%3A%2F%2Frecomposer.vercel.app%2Fmcp). Claude opens with everything filled in. Press Add, then Connect, and sign in with Google. From then on it changes a cut or does what you asked for wherever you are, without the app. To find new hits it needs YouTube in your browser, or the app on your computer.
 
 ## Edits
 
-The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow is led by a voice, an edit by a picture. They have their own page, Edits, beside Flow and Library.
+The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow goes from one clip to the next, an edit is one short video of its own. They have their own page, Edits, beside Flow and Library.
 
 Paste a link to a clip there, say at which second the song opens up, and press Make it. Every piece of an edit can be cut, moved, taken out or joined with one from another clip. Or tell Claude what you want: "Make edits like this one, about people who come back." Claude looks at the pictures, finds the second where it turns, chooses the song and writes the line. In Flow, E makes an edit out of the hit you are in.
 
@@ -106,9 +113,9 @@ Two things only: YouTube's replay graph, which has 100 points and says where peo
 
 Measured against 25 songs whose landings were set by sound, 14 were within two seconds and the middle one was off by 1.3. The rest you move by ear with , and .
 
-## Music for every line
+## Music that is free to use
 
-A line comes in over your songs first. Where none of them fits, or none can be had without its singer, music steps in that its makers give away, most of it from the [Audio Library](https://www.youtube.com/channel/UCht8qITGkBvXKsR1Byln-wA). The app names who made it, a cut you share carries the whole credit, and #free music plays only that.
+Some of the songs come from people who give them away, most of them from the [Audio Library](https://www.youtube.com/channel/UCht8qITGkBvXKsR1Byln-wA). #free music plays them. An edit in which somebody speaks takes one of them when none of your songs can be had without its singer. The app names who made it, and a cut you share carries the whole credit.
 
 ## What stays with you
 
@@ -118,7 +125,7 @@ Nothing else leaves, unless you connect an account. Then your set, your marks an
 
 ## Limits, said plainly
 
-- It plays through YouTube's own player and downloads neither songs nor talks. The Flow view lays two players over each other and draws over them. YouTube's rules for its player ask for one that is not covered or changed, so treat this as something for yourself, and do not put the Flow view on a public website. The website plays with a page of its own instead, with one player in view and nothing over it.
+- It plays through YouTube's own player and downloads neither songs nor talks. The Flow view fills the window with the picture and writes over it. YouTube's rules for its player ask for one that is not covered or changed, so treat this as something for yourself, and do not put the Flow view on a public website. The website plays with a page of its own instead, with one player in view and nothing over it.
 - YouTube does not offer the replay graph and the words officially. Recomposer reads them as a browser does. That can stop working any day, and YouTube may ask for a break when you look at a lot at once. Until it gives the words of a talk out again you mark that talk by ear, and Claude's cuts wait in line. Both move to the exact words by themselves once those are here.
 - A video whose owner does not allow playing outside YouTube cannot be in a set.
 - Automatic captions mishear. Listen before you share a hit.

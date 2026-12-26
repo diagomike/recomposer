@@ -1,7 +1,7 @@
 {
   "name": "recomposer",
   "version": "0.2.0",
-  "description": "The hits of the songs and talks you love, cut out and laid over each other. Claude finds them, you play them.",
+  "description": "The hits of the songs and talks you love, cut out and played one after the other. Claude finds them, you play them.",
   "author": { "name": "diagomike", "url": "https://github.com/diagomike" },
   "homepage": "https://recomposer.vercel.app/",
   "repository": "https://github.com/diagomike/recomposer",

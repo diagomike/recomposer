@@ -5,7 +5,7 @@ description: Finds the seconds that hit in the songs, podcasts, speeches and fil
 
 # Recomposer
 
-A line from a talk comes in over a song they love and lands as the song opens up. You choose what hits. Recomposer does the cutting, the timing and the playing, on their own computer.
+A line from a talk they love, then a song that feels like it, then the next line. You choose what hits. Recomposer does the cutting, the timing and the playing, on their own computer.
 
 ## What a hit is
 
@@ -64,9 +64,11 @@ A library grows to thousands of cuts. No question is about all of them, and you 
 
 ## What belongs together
 
-They keep cuts in collections, and go back and forth in them. A collection plays in its order and begins again at its end. For them, one press on the heart keeps a cut, two put it in the collection used last, and holding it brings all of theirs up to choose from. Most of what they keep is in none yet. You can help with that.
+They keep cuts in collections. A collection is one line that goes sideways: every step is a clip that plays alone, talks and songs from anywhere, and after the last one the first comes again. Down is their next collection. Two quick presses on the screen light the heart and put the cut into the collection used last, holding the heart brings all of theirs up, and holding the screen has the rest. Most of what they keep is in none yet. You can help with that.
 
-- `collections` makes one or changes one, out of talks and songs, from anywhere in the library. Seven to thirty cuts are good. The first one has to pull somebody in, the last one is where they should end up, and nobody speaks twice in a row.
+- `collections` makes one or changes one, out of talks and songs, from anywhere in the library. Seven to thirty steps are good. The first one has to pull somebody in, the last one is where they should end up, and nobody speaks twice in a row.
+- A song is a step like the others. Put it right after the words it answers: the line, then the place in a song that feels like it. Not after every line. Two or three can come one after the other before the music does.
+- A step can hold others that could play in its place: the same thought from somebody else, another song for the same moment. `instead` puts them there, and `plays` says which one it is from now on. Two to four are a choice, more are a search. Do it when they want to choose, not on your own account. What they picked stays.
 - What they play together again and again belongs together, whatever it is about. `library` says which cuts those are. Offer them as a collection, with a name in their words.
 - A way from one feeling to another needs no collection. `open` with the collection "loss>alive" makes one up on the spot. "loss>calm>alive" goes over a third.
 - One thought told by five people, one person on one subject, everything for a certain hour: these are collections. A single quality that many cuts share is a category.
@@ -83,12 +85,12 @@ You need no links: `look` and `save_songs` find a video by its title with the ar
 
 ## Categories
 
-Every cut has one of the seven feelings, because that decides which songs go under it. In the app they lie on a field from dark to bright and from still to wild. On top of that a cut can be in as many categories as fit: #reasoning, #before a game, #my father. They make their own in the app and put them in order on its page Categories, and so can you.
+Every cut has one of the seven feelings, because that decides which songs come in between. In the app they lie on a field from dark to bright and from still to wild. On top of that a cut can be in as many categories as fit: #reasoning, #before a game, #my father. They make their own in the app and put them in order on its page Categories, and so can you.
 
 - `library` lists the ones that are there, each under a heading like How they argue or Hard times. Use those before you make a new one. A new one finds its heading by itself, from the cuts in it, and `categories` with `under` puts it somewhere else.
 - Only the few they use most stand in view in the app. All the others are one press away, so a small and exact category does no harm, and three that mean the same do.
 - New cuts take them as `tags` in `save_hits` and `save_songs`. For cuts that are saved, `categories` puts them in or takes them out.
-- One or two for a cut, in plain words that somebody would look for. A category with one cut in it helps nobody.
+- One or two for a cut, in plain words that somebody would look for. A category with one cut in it helps nobody. No cut goes without: when they look for another one for a step, what shares its categories is offered first.
 - When they ask you to fill one: look at what they put in themselves and what it has in common, add what is in the library already, then find more.
 - `categories` also gives one another name (`rename`: with a name that is there already, two become one) and takes one away (`away`). `heading` does the same with a heading. The cuts stay in the library each time. Do this with what you made, or when they ask for it. The names they gave are theirs.
 - `open` with `feel` plays a category, just like a feeling.
@@ -123,7 +125,7 @@ A wish that begins with "Make an edit" comes from that page.
 
 ## Music that is free to use
 
-Where none of their songs fits under a line, music steps in that its makers give away, most of it from the Audio Library on YouTube. It comes with the app and has its own category, #free music. The app names who made it, and a cut they share carries the whole credit.
+Some music comes from people who give it away, most of it from the Audio Library on YouTube. It comes with the app and has its own category, #free music. An edit in which somebody speaks takes one of these when none of their songs can be had without its singer. The app names who made it, and a cut they share carries the whole credit.
 
 They can have more of it: "Find me something calm from the Audio Library", or "I want to post this one, which music may I use?" Open the video's page and read its description. It says the licence and the words to thank with. Give `save_songs` exactly those words as `credit`, and the second where the piece opens up when it has no replay graph. A piece without a stated licence is not free, whatever its title says.
 
@@ -134,7 +136,7 @@ They can have more of it: "Find me something calm from the Audio Library", or "I
 - **"Find more like this"**: what is it about this one? The person, the kind of moment, the turn it takes. Find that again, in the same talk first.
 - **"Something for when I cannot sleep"**: look into that part of the library first (mood still, or what fits), add what is missing, make a collection of it with a name, `open` it.
 - **"What hits in this one?", "Cut every concept in here"**: `look`, `read` to the end, `save_hits` with all of its concepts, `open` with its link.
-- **"It lands too late"**, about a song: `save_songs` again with its key and the second they name. In the app they can also press , and . while it plays.
+- **"It begins too early", "It lands too late"**, about a song: `save_songs` again with its key and the second they name. In the app they can also press , and . while it plays.
 - **A link with `?cut=` in it**: somebody sent them a cut. It names the video and the seconds, so `save_hits` takes it without `pieces`. `look` tells you who is speaking and what about. Then `open` it.
 - **"Post this one"**: read `guide`, part sharing, first. `share` gives you the words that name everybody, the link and the video.
 

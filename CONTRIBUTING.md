@@ -23,6 +23,7 @@ If a song lands too early or too late, change its `land` row and say in the pull
 - `player/` is the first build, kept exactly as it was. What is new goes around it, in `flow/`.
 - By hand first. Whatever changes a library stands once in the table `DO` in `lib/do.mjs`: cuts, songs, categories, headings, collections, edits, what waits. A page reaches an entry as `POST /api/<name>`, and Claude's tools call the same function. Something new goes there first, then onto a page, then into a tool. `test/hands.test.mjs` fails when Claude can do something that nobody can do by hand.
 - One press, two, or a long one: `library/press.js` does that for a mouse and a finger alike. A list of cuts gets it with `Keep.holds` in `library/keep.js`, a picture with `Keep.again` and `Keep.reach`. Rose and the heart mean one thing everywhere: this hits.
+- What goes sideways stands once in `library/steps.js`, for both players and for the page of a collection: the strip, the list with its choices, what comes up when somebody holds one, and the ring of collections. No buttons for any of it. Something new becomes a row under the hand, and only if there is no gesture that says it already.
 - `npm test` needs no network, Node 22.13 or newer, and less than a minute. With ffmpeg on the computer it also makes a small video and measures it. `test/*.live.mjs` ask YouTube, so run them one at a time and not often.
 - `test/reel.test.mjs` plays edits against a made-up YouTube, on a quick, a usual and a slow line, in a few seconds. Try changes to `edits/reel.js` there first: it shows every shot that comes late, and YouTube is not asked for anything.
 - Everything a person sees is written in plain words. Every error says what happened and what to do.
@@ -32,7 +33,7 @@ If a song lands too early or too late, change its `land` row and say in the pull
 |---|---|
 | `lib/` | reading YouTube, finding hits, sets, the app's server, Claude's tools |
 | `player/`, `flow/` | the player, and the moves added around it |
-| `library/` | the library, the page with the words, and the window for sharing |
+| `library/` | the library, the page with the words, the window for sharing, and what both players share |
 | `edits/` | the page with the edits, and `lay.mjs`, which says where everything stands in one. The page and the file maker both use it |
 | `skills/`, `.claude-plugin/`, `.mcp.json`, `manifest.json` | what Claude loads |
 | `sets/` | the sets that come with it |

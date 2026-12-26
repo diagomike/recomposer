@@ -4,7 +4,7 @@
 
 ## What goes out
 
-- **The video.** The replay graph runs back to the second and the line stands there word by word, with who said it, over which song, and the address of Recomposer. There is no picture and no sound of anybody else in it. The app makes it: open the page that `share` names, choose Phone for TikTok and Shorts or Desktop for YouTube, and press Save the video.
+- **The video.** The replay graph runs back to the second and the line stands there word by word, with who said it and where, and the address of Recomposer. There is no picture and no sound of anybody else in it. The app makes it: open the page that `share` names, choose Phone for TikTok and Shorts or Desktop for YouTube, and press Save the video.
 - **The words.** Everybody who is in it, with a link to the second. They go with every post, whole. Leave out no name and no link.
 - **Never a piece of the real thing.** Do not cut picture or sound out of a video or a song into a file, unless it is theirs or its owner said yes. Naming somebody is not the same as being allowed. The real picture and sound go out one way: YouTube's own Remix, in the YouTube app on their phone. The owner decides there, and YouTube names the source with a link. `share` says from which second to which.
 

@@ -4,7 +4,7 @@ An edit is a short upright video. A clip runs on black, one line of text stands 
 
 The line is the thought, the clip is the proof, the song is the feeling. When one of the three is missing, it is only a clip with music.
 
-Flow is led by a voice, an edit by a picture. Take an edit when what moves somebody can be seen.
+In Flow every clip stands alone, words or music. An edit lays the two together, led by a picture. Take one when what moves somebody can be seen.
 
 ## Three kinds
 
