@@ -14,8 +14,11 @@ window.Steps = (() => {
   const under = (steps, x) => { const far = p => Math.max(p.at - x*100, x*100 - p.at - p.w, 0); return lay(steps).reduce((m, p) => far(p) < far(m) ? p : m).s };
 
   // ---------- one of them, to look at ----------
+  // Below its title stands who it is. A talk says which one it is as well, and a song that hits in several places where this one begins.
+  const says = s => ({ at: s.many ? clock(s.a) : '', who: s.kind === 'talk' && s.from && s.from !== s.title ? `${s.who}, ${s.from}` : s.who });
+  function below(s, tag = 'small') { const { at, who } = says(s), e = make(tag, 'below', who); if (at) e.prepend(make('time', '', at + ' ')); return e }
   // The picture is as large as YouTube asks for where a press on it plays a video: 120 by 70 at least.
-  function card(s, says = s.kind === 'talk' && s.from && s.from !== s.title ? `${s.who}, ${s.from}` : s.who) { const b = make('button', 'to'), i = new Image(), t = make('span'); Object.assign(i, { loading: 'lazy', alt: '', draggable: false, src: art(s.pic) }); t.append(make('b', '', s.title), make('small', '', says)); b.append(i, t); return b }
+  function card(s) { const b = make('button', 'to'), i = new Image(), t = make('span'); Object.assign(i, { loading: 'lazy', alt: '', draggable: false, src: art(s.pic) }); t.append(make('b', '', s.title), below(s)); b.append(i, t); return b }
 
   // ---------- what else can play in a step ----------
   // How many there are to choose from stands beside it. A press on that opens them below it: a ring at each, and one dot that goes to the one somebody picks.
@@ -118,5 +121,5 @@ window.Steps = (() => {
     const entry = x => { const order = x?.d?.order ?? [], last = spots.get(x?.at); return order.includes(last) ? last : order[0] };
     return { load, coming, entry, spots, clear: () => near.clear() } }
 
-  return { strip, under, card, choices, unfold, dot, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
+  return { strip, under, says, below, card, choices, unfold, dot, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
 })();

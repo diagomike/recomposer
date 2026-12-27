@@ -161,7 +161,7 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
   // ---------- everything in here ----------
   // The list stands at the side, and the picture goes over a little.
   const box = el('section'); box.id = 'steps'; box.hidden = true; box.setAttribute('aria-label', 'Everything in here'); body.append(box);
-  const L = Steps.list(box, { from: () => line, turned: on => { body.classList.toggle('listing', on); line.setAttribute('aria-expanded', on); if (on) tell('list') }, go: jump, pick, what: () => { const x = now(), in_ = lined(), lit = Row.hit(S.hits); return { name: in_ ? E.run?.title ?? (Here.q.hit ? 'What hit you' : E.name) : Lane.row?.title ?? '', key: keyOf(x), struck: key => lit({ key }), ...(in_ ? { steps: steps() } : { row: Lane.row }) } } });
+  const L = Steps.list(box, { from: () => line, turned: on => { body.classList.toggle('listing', on); line.setAttribute('aria-expanded', on); nav(); if (on) tell('list') }, go: jump, pick, what: () => { const x = now(), in_ = lined(), lit = Row.hit(S.hits); return { name: in_ ? E.run?.title ?? (Here.q.hit ? 'What hit you' : E.name) : Lane.row?.title ?? '', key: keyOf(x), struck: key => lit({ key }), ...(in_ ? { steps: steps() } : { row: Lane.row }) } } });
   // Another one plays in this step from now on. When it is the step that plays, it plays at once, and only then its video is asked for.
   function pick(of, to) {
     const all = E.run.steps, n = all.findIndex(s => s.key === of), a = all[n]?.all?.find(a => a.key === to), i = S.feed.findIndex(x => keyOf(x) === of), x = Lane.items.get(to); if (!a || !x || i < 0) return; const on = i === S.i; if (on) leave(); Lane.items.set(of, S.feed[i]); all[n] = { ...a, all: all[n].all }; S.feed[i] = x;
