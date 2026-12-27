@@ -76,7 +76,9 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
   // Up and down between collections, and each goes on where you last were in it
   const G = Steps.ring({ q: () => Here.q, place: q => place(q).then(d => d ? plain(d) : Promise.reject()), bring: d => { for (const [k, m] of Object.entries(d.media)) E.media[k] ??= m } }), lines = () => G.load();
   async function cross(d) { const a = at(), x = G.coming(d), got = x && (x.d ?? await x.got); if (at() === a && got && await into(x.q, null, d, got)) hint(E.run?.title ?? (Here.q.hit ? 'What hit you' : 'Everything'), 2000) }
-  step = d => { if (S.busy) return; S.busy = true; setTimeout(() => S.busy = false, 460); if (lined()) return cross(d); tell('next'); show(near(S.i, d), d) };
+  // They lie above the first one of everything, so up from there leads into them and down out again.
+  const above = () => !at() && near(S.i, -1) >= S.i && G.coming(-1);
+  step = d => { if (S.busy) return; S.busy = true; setTimeout(() => S.busy = false, 460); if (lined()) return cross(d); if (d < 0 && above()) return tell('above'), cross(d); tell('next'); show(near(S.i, d), d) };
   another = d => sideways(d);
   // The hit, with its build-up, or the whole thing
   function zoom(to) { const x = now(); if (S.mode !== 'flow') return; tell('level'); if (to === 'whole' || x.take) { const c = x.take ? landOf(x) : cutOf(x); return whole(x.take ? songOf(x).src : c.src, c.a - (x.v ? 6 : 0)) } Lane.level = to; x.line = lineAt(x); body.dataset.phase = 'before'; still(face(x)); M.play(x.line, 0, x.line.len, 0); bar(); draw() }
@@ -189,7 +191,8 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
     next: () => !lined() && 'Scroll for the next one.',
     side: () => beside(1) && `The arrow right brings the next ${lined() ? 'step' : `thing in this ${song(now()) ? 'song' : 'talk'}`}.`,
     more: () => 'Hold the mouse down on the picture for auto play and more.',
-    list: () => !line.disabled && 'Click the title to see everything in here.' };
+    list: () => !line.disabled && 'Click the title to see everything in here.',
+    above: () => { const x = above(); return x && `Scroll up from here for ${x.q.hit ? 'what hit you' : 'your collections'}.` } };
   function lesson() { const x = now(); if (S.lessonAt === x || over() || $('#hint').classList.contains('on')) return; S.lessonAt = x; for (const [k, says] of Object.entries(LESSONS)) { const text = !S.told.has(k) && (taught[k] ?? 0) < 2 && says(); if (text) { taught[k] = (taught[k] ?? 0) + 1; return hint(text, 7000) } } }
   // That the heart has more than one press is said until somebody has done it, three times at most.
   const teach = () => { const x = now(); if (S.told.has('keep') || (taught.keep = (taught.keep ?? 0) + 1) > 3) return; setTimeout(() => now() === x && S.mode === 'flow' && !over() && !S.told.has('keep') && hint('Press the heart twice and it goes into a collection. Hold it to choose which.', 6000), 1500) };

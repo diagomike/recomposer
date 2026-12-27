@@ -138,6 +138,8 @@ function zoom(to) { const x = now(), c = cutOf(x); if (to === 'whole') { leave()
 // ---------- from one collection to another ----------
 const G = Steps.ring({ q: () => S.q, place, bring: d => E.media = { ...d.media, ...E.media } }), lines = () => IN && G.load();
 function below() { if (!lined()) return S.feed.length > 1 ? S.feed[near(S.i, 1)] : null; const x = G.coming(1), key = G.entry(x); return key ? made(key, x.d) : null }
+// They lie above the first one of everything, so up from there leads into them and down out again.
+const above = () => !at() && near(S.i, -1) >= S.i && G.coming(-1);
 async function cross(d) { const a = at(), x = G.coming(d), got = x && (x.d ?? await x.got); if (at() !== a) return; if (!got || !await into(x.q, null, d, got)) return back(); hint(E.run?.title ?? (S.q.hit ? 'What hit you' : 'Everything'), 2000) }
 // Another part of the library takes the place of this one.
 async function into(q, key, d = 1, old) {
@@ -163,7 +165,8 @@ const LESSONS = {
   next: () => !lined() && (finger() ? 'Swipe up for the next one.' : 'The arrow down brings the next one.'),
   side: () => beside(1) && (finger() ? 'Swipe sideways' : 'The arrow right') + (lined() ? finger() ? ' for the next step.' : ' brings the next step.' : `${finger() ? ' for' : ' brings'} the next thing in this ${song(now()) ? 'song' : 'talk'}.`),
   more: () => finger() ? `Hold the screen${OWN ? '' : ' below the picture'} for auto play and more.` : `Hold the mouse down ${OWN ? 'on' : 'beside'} the picture for auto play and more.`,
-  list: () => !$('#about').disabled && `${finger() ? 'Tap' : 'Click'} the title to see everything in here.` };
+  list: () => !$('#about').disabled && `${finger() ? 'Tap' : 'Click'} the title to see everything in here.`,
+  above: () => { const x = above(); return x && `${finger() ? 'Swipe down from here for' : 'The arrow up leads to'} ${x.q.hit ? 'what hit you' : 'your collections'}.` } };
 function lesson() { const x = now(); if (S.lessonAt === x || over() || $('#hint').classList.contains('on')) return; S.lessonAt = x; for (const [k, says] of Object.entries(LESSONS)) { const text = !S.told.has(k) && (S.taught[k] ?? 0) < 2 && says(); if (text) { S.lesson = k; S.taught[k] = (S.taught[k] ?? 0) + 1; return hint(text, 7000) } } }
 // Who it is and where it is from. Whoever gives their music away for free is named as they ask to be.
 function credit() { const x = now(), free = x.s?.credit?.split(' | ').slice(0, 2).join('. '); $('#who').textContent = whoOf(x); $('#who').title = song(x) ? 'The whole song' : 'The whole talk, from here'; $('#from').textContent = x.v?.from ?? ''; $('#from').hidden = song(x); $('#know').textContent = x.v?.need ?? free ?? ''; $('#know').classList.toggle('free', !!free); $('#know').title = x.s?.credit?.replaceAll(' | ', '\n') ?? ''; nav(); document.title = `${titleOf(x)}, ${whoOf(x)}` }
@@ -238,7 +241,7 @@ const quiet = f => e => { e.currentTarget.blur(); f(e) }; $('#down').onclick = q
 $('#graph').onclick = quiet(e => jump(under(e).key)); $('#graph').onpointermove = e => e.pointerType === 'mouse' && about(under(e)); $('#graph').onpointerleave = () => about(); for (const [b, d] of [['#before', -1], ['#after', 1]]) { $(b).onpointerenter = e => { const y = e.pointerType === 'mouse' && beside(d); if (y) about({ key: y.key, title: titleOf(y) }) }; $(b).onpointerleave = () => about() }
 // Up and down, and to the side. One move at a time.
 let busy = 0; const free = () => performance.now() - busy > 420 && (busy = performance.now(), true);
-function step(d) { if (!free()) return back(); if (lined()) return cross(d).then(start); tell('next'); show(near(S.i, d), d); start() } function side(d) { if (!free()) return back(); tell('side'); if (!sideways(d)) back(); start() }
+function step(d) { if (!free()) return back(); if (lined() || (d < 0 && above())) { if (!lined()) tell('above'); return cross(d).then(start) } tell('next'); show(near(S.i, d), d); start() } function side(d) { if (!free()) return back(); tell('side'); if (!sideways(d)) back(); start() }
 let sum = 0, rest; addEventListener('wheel', e => { if (over()) return; const across = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey, by = across ? e.deltaX || e.deltaY : e.deltaY; if (!across && e.target.closest?.('#steps')) return; clearTimeout(rest); rest = setTimeout(() => sum = 0, 160); sum += by; if (Math.abs(sum) > 50 && Math.abs(sum) < 1e5) { across ? side(Math.sign(sum)) : step(Math.sign(sum)); sum = 1e6*Math.sign(sum) } }, { passive: true });
 // The picture goes along with a finger, half as far, and hardly at all where there is nothing to go to.
 let F = null; addEventListener('touchstart', e => { const t = e.touches[0]; F = e.touches.length > 1 || over() || e.target.closest('#feels, dialog, #ways, #saved, #reach') ? null : { x: t.clientX, y: t.clientY, t: performance.now(), list: !!e.target.closest('#steps'), way: '' } }, { passive: true });

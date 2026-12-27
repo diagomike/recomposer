@@ -55,7 +55,7 @@ Every clip plays alone, in its own time, and what comes next is loaded before yo
 
 Above stand the few places you use most. Behind the three dots are all of them: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere.
 
-**Collections** go sideways, like the things said in one talk. Talks and songs from anywhere stand in one line, in your order, and after the last one the first comes again. Down is the next collection, and each goes on where you left it. With auto play, which you find when you hold the picture, one step goes on to the next by itself.
+**Collections** go sideways, like the things said in one talk. Talks and songs from anywhere stand in one line, in your order, and after the last one the first comes again. Down is the next collection, and each goes on where you left it. They lie above everything else: up from the very first cut leads into them, and down from the last one back out. With auto play, which you find when you hold the picture, one step goes on to the next by itself.
 
 The title opens the list of the steps, beside the picture or below it. A step can have others to choose from: the small number opens them, and the dot is on the one that plays. Hold a step to put another one after it, beside it as a choice or in its place, or to take it out. What suits it is suggested from its categories, or you type what you look for. Until you choose one, you see its picture and its name, and nothing is loaded.
 
