@@ -44,3 +44,5 @@ body:has(#saved.on) #hint { opacity: 0 }
 @media (prefers-reduced-motion: reduce) { #still, #sheet { animation: none !important } [data-phase=breath] #decks { transform: none } #screen { transition: none !important } }
 /* The wall can hold hundreds of cuts. Only those in view, and a little further, are drawn and get their pictures. */
 #wall .tile { content-visibility: auto }
+/* The heart stands beside who it is, and is there when somebody reaches for it. */
+#modes [data-mode] { display: none } #name { display: flex; align-items: center; gap: 6px } #name #who { min-width: 0 } #hit.like { transition: scale .3s var(--spring), opacity .3s } body:not(.awake) #hit.like { opacity: 0 }

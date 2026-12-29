@@ -23,6 +23,8 @@
     if (stays) { this.live = this.live.filter(i => i.deck !== stays); this.dying = this.dying.filter(x => x.deck !== stays); stays.rest(); if (this.top === stays) { this.top = null; this.on.shot(null, null) } }
     play.call(this, line, from, to, cover); if (!line.keys) for (const x of this.dying) x.music = false;
     const i = this.live.find(i => i.s.kind !== 'see'); this.t = this.zero = i ? -early(i.s.kind, i.a, i.start) : 0; this.first = this.zero ? i : null; this.back = this.again = 0; this.since = this.over = null;
+    // To another second of the same video the picture stays, nearly still, until the new one is clear.
+    const { top } = this; this.hold = null; if (!stays && top && top.src === src && !line.keys) { this.hold = top; this.cover = this.asked + 7000; setTimeout(() => this.hold === top && top.speed(SLOW), 320) }
     if (stays && i) { Object.assign(i, { deck: stays, state: 'park' }); stays.for = i; stays.primed = 0; stays.park(i.s.src, i.a - this.lead(i), i.s.kind); stays.sought = performance.now() } stand(this); this.likely = null; this.staff() };      // every piece gets its player at once: one that was still opening this very video goes on with that
   // One that has the video open comes first, the nearest of them, and only then one that is still opening it.
   its.pick = function (src, at) { const free = this.free().filter(d => d.src === src && d.mode === 'parked'); return free.find(d => d.holds(src, at)) ?? free.filter(d => d.primed !== 'kept').sort((a, b) => Math.abs(a.at - at) - Math.abs(b.at - at))[0] ?? pick.call(this, src, at) };
@@ -90,6 +92,7 @@
   function stand(m) { const w = m.twin, r = m.rounds[0], x = w && r && opens(r.line, r.from), i = x && m.live.find(i => i.s === x.s); if (w) Object.assign(w, { i: i && w.d.mode === 'twin' && w.src === i.s.src && Math.abs(w.a - i.a) < .05 ? i : null, since: performance.now() }) }
   its.look = function (r, place, now) {
     const { top } = this, w = this.twin, i = w?.i;
+    if (this.hold) { const want = r.line.shot(place, r.n, r.from), x = this.live.find(x => x.s === want && x.r === r); if (now >= this.cover || (x?.state === 'on' && x.deck.clean(now)) || (i && want === i.s && i.state === 'on' && w.d.clean(now) && Math.abs(i.a + this.t - i.start - w.d.time()) < .2)) { this.hold = null; this.cover = 0 } }
     if (i) { const { d } = w, on = top === d, off = i.a + this.t - i.start - d.time(), want = r.line.shot(place, r.n, r.from), x = want === i.s ? i : this.live.find(x => x.s === want && x.r === r);
       if (!this.live.includes(i) || (x?.state === 'on' && x.deck.clean(now)) || Math.abs(off) > (on ? 1.5 : 9) || (!on && now - w.since > 12000)) w.i = null;
       else { d.speed(Math.abs(off) < (d.rate === 1 ? .1 : .04) ? 1 : off > 0 ? (off > .3 ? 2 : 1.25) : off < -.3 ? SLOW : .75); if (on) return;

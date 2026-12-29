@@ -19,7 +19,7 @@ else if (what === 'serve') {
   console.log(bad.join('\n') || `${all.map(s => `${s.title}: ${Object.keys(s.songs).length} songs, ${s.voices.length} hits from talks${s.edits.length ? `, ${s.edits.length} ${s.edits.length === 1 ? 'edit' : 'edits'}` : ''}`).join('\n')}\nEverything can play.`); process.exitCode = bad.length ? 1 : 0;
 } else {
   const { call, TOOLS } = await import('./lib/tools.mjs'), tool = TOOLS.find(t => t.name === what.replace(/-/g, '_'));
-  if (!tool) { console.log(`Recomposer ${VERSION}\n\n  serve      start the app (also when you give no word)\n  check      see whether the sets can play\n  mcp        talk to Claude over standard input and output\n${TOOLS.map(t => `  ${t.name.padEnd(10)} ${t.description.split('. ')[0]}`).join('\n')}\n\nGive arguments as --name value, as JSON, as @file.json, or as - to read JSON from standard input.`); process.exitCode = /^(help|--help|-h)$/.test(what) ? 0 : 1 }
+  if (!tool) { console.log(`Recomposer ${VERSION}\n\n  serve      start the app (also when you give no word), with --wifi for your phone too\n  check      see whether the sets can play\n  mcp        talk to Claude over standard input and output\n${TOOLS.map(t => `  ${t.name.padEnd(10)} ${t.description.split('. ')[0]}`).join('\n')}\n\nGive arguments as --name value, as JSON, as @file.json, or as - to read JSON from standard input.`); process.exitCode = /^(help|--help|-h)$/.test(what) ? 0 : 1 }
   else {
     const args = {}, loose = [], kinds = tool.input.properties; let i = 0;
     const whole = t => { const j = JSON.parse(t); Array.isArray(j) ? args[tool.first] = j : Object.assign(args, j) };

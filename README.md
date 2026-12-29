@@ -27,6 +27,10 @@ To give Claude its tools, type this in Claude Code:
 
 In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recomposer`. For a normal chat, open `recomposer.mcpb` from the website.
 
+## On your phone
+
+Start it with `node recomposer.mjs serve --wifi`, and open the address of your computer on a phone in the same network, for example `http://192.168.0.10:28793`. Everybody in that network can open it then, so do this at home only. YouTube refuses many songs on a page whose address is a number, so the phone goes on to the name of your computer, `http://your-computer.local:28793`. If yours does not, open that address yourself.
+
 ## Play
 
 | | |
@@ -46,8 +50,6 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 | T | where to: moods, topics, people, what you keep |
 | M | more like this |
 | S | share this one |
-| E | an edit out of this hit |
-| W | the wall |
 | / | the library |
 | ? | all keys |
 
@@ -92,9 +94,9 @@ Claude can also come into your account by itself, in any chat and on your phone:
 
 ## Edits
 
-The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow goes from one clip to the next, an edit is one short video of its own. They have their own page, Edits, beside Flow and Library.
+The short upright videos you know from TikTok: a clip runs, one line of text stands above it, and the song opens up on exactly the frame where somebody changes. Flow goes from one clip to the next, an edit is one short video of its own. They have a page of their own at the address `/edits`.
 
-Paste a link to a clip there, say at which second the song opens up, and press Make it. Every piece of an edit can be cut, moved, taken out or joined with one from another clip. Or tell Claude what you want: "Make edits like this one, about people who come back." Claude looks at the pictures, finds the second where it turns, chooses the song and writes the line. In Flow, E makes an edit out of the hit you are in.
+Paste a link to a clip there, say at which second the song opens up, and press Make it. Or paste the address of a hit as it stands in your browser in Flow. Every piece of an edit can be cut, moved, taken out or joined with one from another clip. Or tell Claude what you want: "Make edits like this one, about people who come back." Claude looks at the pictures, finds the second where it turns, chooses the song and writes the line. In Flow, E makes an edit out of the hit you are in.
 
 | | |
 |---|---|

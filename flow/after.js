@@ -8,6 +8,7 @@
 const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, level: null, way: 'side', slot: null, bad: new Set(), fell: new Map() };
 {
   const own = { arrive, build, close, credit, go, hint, mode, name, next, ontick }, HOME = location.pathname, SITE = !!document.documentElement.dataset.site;      // on the website this page has an address of its own
+  { const name = document.createElement('div'); name.id = 'name'; $('#who').before(name); name.append($('#who'), $('#hit')) }      // the heart stands beside who it is
   const HIT = $('#hit'), hitOf = v => v.cuts.find(c => c.hit), song = x => !x.v && !x.take, keyOf = x => x.take ? null : x.v?.key ?? x.on.song, cutOf = x => x.v ? hitOf(x.v) : { src: x.s.src, ...x.s.only[0] }, srcOf = x => x.take ? x.take.id : cutOf(x).src, titleOf = x => x.take ? 'Yours' : (x.v ?? x.s).title ?? '';
 
   // ---------- the place that is open ----------
@@ -21,9 +22,9 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
   // What hit them. An older mark names the song that lay under the words then. It counts for the words, and goes when they let go of them. What comes round again
   // is always the hit, so the name is enough.
   const older = new Map(), marks = () => { for (const what of [...S.hits.keys()]) { const m = /^(.+) > (?!- 1$)\S+ \d+$/.exec(what); if (m) { S.hits.delete(what); S.hits.set(`${m[1]} > - 1`); older.set(m[1], [...older.get(m[1]) ?? [], what]) } else if (!what.startsWith('take ')) S.hits.set(what) } }, struck = x => S.hits.has(id(x));
-  // In the order the library gives it. What you played in Keys yourself comes after that.
+  // In the order the library gives it.
   feed = () => {
-    plain(E); marks(); const takes = lined() && S.mode !== 'keys' ? [] : S.takes.filter(t => E.songs[t.song]?.lands[t.land] && t.words.some(w => voiceOf(w.v))); S.feed = [...E.order.map(k => item(k)).filter(Boolean), ...takes.map(take => ({ v: null, take, feel: 'yours', on: { song: take.song, land: take.land } }))]; S.feels = [...new Set(E.voices.map(v => v.feel))];
+    plain(E); marks(); S.feed = E.order.map(k => item(k)).filter(Boolean); S.feels = [...new Set(E.voices.map(v => v.feel))];
     for (const s of E.run?.steps ?? []) for (const a of s.all ?? []) { const x = item(a.key); if (x) Lane.items.set(a.key, x) } if (Here.was !== at()) { Here.was = at(); Here.goes = E.run ? E.run.goes : !!Here.auto[sort()] }
     if (E.at) { const i = S.feed.findIndex(x => keyOf(x) === E.at || (song(x) && x.on.song.startsWith(E.at + '~'))); if (i >= 0) S.i = i; delete E.at } S.i = clamp(S.i, 0, Math.max(0, S.feed.length - 1)); const x = now(); if (x) x.line = lineAt(x); nav() };
   function unpack(d, key) { plain(d); Lane.slot = Lane.last = Lane.row = null; for (const m of [Lane.rows, Lane.where, Lane.items]) m.clear(); Object.assign(E, { songs: d.songs, voices: d.voices, lanes: d.lanes, order: d.order, more: d.more, light: d.light, run: d.run, name: d.name, bar: Ways.steady(E.bar, d.bar), saved: d.saved, at: key }); Object.assign(E.media, d.media); feed() }
@@ -61,9 +62,10 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
 
   // ---------- moving ----------
   // It begins. Its face comes in from where one went, out of focus, until there is a picture.
+  // In one video nothing slides and nothing goes dark: the picture stays until the one at the other second is there.
   const comes = (x, across, down) => { still(face(x), across ? 'side' : down); if (across) $('#still').animate([{ translate: `${across*100}% 0`, opacity: 1 }, { translate: '0 0', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.2, .8, .2, 1)' }) };
-  function play(x, across = 0, down = 0) {
-    x.line = lineAt(x); S.since = S.came = performance.now(); S.rounds = S.first_ = 0; body.dataset.phase = 'before'; comes(x, across, down);
+  function play(x, across = 0, down = 0, same = false) {
+    x.line = lineAt(x); S.since = S.came = performance.now(); S.rounds = S.first_ = 0; body.dataset.phase = 'before'; if (same && body.classList.contains('live')) $('#still').style.backgroundImage = `url("${face(x)}")`; else comes(x, same ? 0 : across, down);
     M.play(x.line, ...span(x), across || down ? 360 : 0); arrive(x) }
   // What you came to sideways stands in the place you are in, when it has none of its own there. When you go on it gives the place back, unless it hit you: then it
   // stays beside it.
@@ -72,7 +74,7 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
   show = (i, d = 0, level = null) => { leave(); S.i = giveBack(i); Lane.level = level; Lane.way = lined() ? 'side' : 'down'; play(now(), 0, d) };
   function sideways(d, key) {
     if (S.mode !== 'flow' || S.busy) return false; const x = key ? found(key) : beside(d); if (!x || keyOf(x) === keyOf(now())) return false; S.busy = true; setTimeout(() => S.busy = false, 420); tell('side');
-    leave(); Lane.level = keeps(x); stand(x); S.kept = false; Lane.way = 'side'; play(x, d); return true }
+    const same = srcOf(x) === srcOf(now()); leave(); Lane.level = keeps(x); stand(x); S.kept = false; Lane.way = 'side'; play(x, d, 0, same); return true }
   // Up and down between collections, and each goes on where you last were in it
   const G = Steps.ring({ q: () => Here.q, place: q => place(q).then(d => d ? plain(d) : Promise.reject()), bring: d => { for (const [k, m] of Object.entries(d.media)) E.media[k] ??= m } }), lines = () => G.load();
   async function cross(d) { const a = at(), x = G.coming(d), got = x && (x.d ?? await x.got); if (at() === a && got && await into(x.q, null, d, got)) hint(E.run?.title ?? (Here.q.hit ? 'What hit you' : 'Everything'), 2000) }
@@ -207,8 +209,6 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
   // Where a song begins: a tenth of a second earlier or later, heard again at once.
   async function nudge(by) {
     const x = now(), m = x.on.song.match(/^(.+)~(\d+)$/); if (!song(x) || !m) return; const r = await send('/api/nudge', { key: m[1], n: m[2] - 1, by }), got = await r.json(); if (!r.ok) return say(got.error); Object.assign(x.s.only[0], got); delete x.lines; if (now() !== x) return; x.line = lineAt(x); M.play(x.line, 0, x.line.len, 0); bar(); hint(`Begins at ${got.a.toFixed(1)} s`, 1600) }
-  // This hit as an edit: what is said here leads up to a song, and the song opens up on the face that has just said it.
-  async function edit() { const x = now(); if (!x.v) return hint('An edit is made from a voice. Go to one first.', 4000); hint('Making an edit of it…', 9000); const r = await send('/api/fromhit', { key: x.v.key }), d = await r.json(); if (!r.ok) return say(d.error); room('/edits?at=' + encodeURIComponent(d.key)) }
 
   // ---------- what Claude should do ----------
   // What it should change about a cut. A click on what is said most often, or their own words.
@@ -243,25 +243,23 @@ const Lane = { rows: new Map(), where: new Map(), items: new Map(), row: null, l
   // The library says what to play, and the player goes over into it. The page stays, and with it everything that is loaded.
   addEventListener('message', e => { if (e.origin !== location.origin) return; if (e.data === 'back') return close(); if (!e.data?.play) return; const { at: key, ...q } = e.data.play; $('#door').classList.add('gone'); close(); into(Ways.read(new URLSearchParams(q).toString()), key) });
   const library = () => room('/library' + (at() ? '?' + at() : ''));      // it opens on the place that plays
-  // To play it yourself takes voices, and songs to lay them over. What is open does not always have them.
-  async function stock() { if (E.voices.length < 6 || !K.songs().length) { const d = await place({}); if (!d) return false; add(plain(d)); const had = new Set(E.voices.map(v => v.key)); E.voices.push(...d.voices.filter(v => !had.has(v.key))); S.feels = [...new Set(E.voices.map(v => v.feel))] } const x = now(), m = song(x) && x.on.song.match(/^(.+)~(\d+)$/), s = m && E.songs[m[1]]; if (s?.lands.length) { K.s = s; K.n = Math.min(m[2] - 1, s.lands.length - 1) } else K.s ??= K.songs().find(s => s.feels?.[0] === x.feel); return true }
-  mode = (m, silent) => {
-    if (m === 'library') return library(); const was = S.mode; if (m === was) return; if (m === 'keys' && !silent) return void stock().then(ok => ok && K.songs().length ? turn_(m) : hint('It takes a song and a few voices to play with.', 4000)); turn_(m, silent) };
-  function turn_(m, silent) { const was = S.mode; if (m === was) return; Lane.slot = null; Keep.hide(); L.close(); Lane.level = was === 'wall' && !now().take && !song(now()) ? 'hit' : null; heart(m !== 'keys'); own.mode(m, silent); nav(); if (m === 'keys') return K.draw(); credit(now()); const r = M.now(); if (r && r.line.item === now() && !now().take && !silent) M.range(m === 'wall' && song(now()) ? Math.min(15, r.line.len) : r.line.len); if (m === 'flow' && !silent) draw() }
+  // Flow is all there is. What somebody made in Keys or on the wall before stays written down in their marks.
+  mode = m => {
+    if (m === 'library') library() };
 
   // ---------- keys ----------
-  const KEYS = [['Next one in here', '→ ←, Shift and scroll'], ['Next talk, song or collection', 'Scroll, ↓ ↑'], ['Everything in here', 'The title, G'], ['Hit, build-up, whole', '1 2 3'], ['This hits', 'Click twice, Enter'], ['Into the collection used last', 'Click twice, Shift P'], ['Choose a collection', 'Hold the heart'], ['What can be done with it', 'Hold the picture, P'], ['Auto play', 'A'], ['Pause', 'Click, Space'], ['Back or on 5 seconds', 'J L'], ['A song begins earlier, later', ', .'], ['Where to', 'T'], ['More like this', 'M'], ['Wall', 'W'], ['Ask Claude to change it', 'C'], ['Share this one', 'S'], ['Make an edit of it', 'E'], ['Library, search', '/'], ['Full screen', 'F'], ['One step out', 'Esc']];
+  const KEYS = [['Next one in here', '→ ←, Shift and scroll'], ['Next talk, song or collection', 'Scroll, ↓ ↑'], ['Everything in here', 'The title, G'], ['Hit, build-up, whole', '1 2 3'], ['This hits', 'Click twice, Enter'], ['Into the collection used last', 'Click twice, Shift P'], ['Choose a collection', 'Hold the heart'], ['What can be done with it', 'Hold the picture, P'], ['Auto play', 'A'], ['Pause', 'Click, Space'], ['Back or on 5 seconds', 'J L'], ['A song begins earlier, later', ', .'], ['Where to', 'T'], ['More like this', 'M'], ['Ask Claude to change it', 'C'], ['Share this one', 'S'], ['Library, search', '/'], ['Full screen', 'F'], ['One step out', 'Esc']];
   const help = el('div'); help.id = 'help'; help.hidden = true; help.append(...KEYS.map(([what, key]) => { const p = el('p', '', what); p.append(el('kbd', '', key)); return p })); help.onclick = () => help.hidden = true; body.append(help);
   addEventListener('keydown', e => {
     if (sheet.open) return typing(e); if (over() || e.target.closest?.('#steps input')) return e.stopImmediatePropagation(); if (e.ctrlKey || e.metaKey || e.altKey || !$('#door').matches('.gone') || !$('#whole').hidden) return; const k = e.key.length > 1 ? e.key : e.key.toLowerCase(), take = f => { e.preventDefault(); e.stopImmediatePropagation(); f() };
     if (!help.hidden) return take(() => help.hidden = true); if (k === 'Escape' && L.isOpen()) return take(L.close); if ((k === ' ' || k === 'Enter') && e.target.closest?.('#steps')) return e.stopImmediatePropagation(); if (k === '?') return take(() => help.hidden = false); if (k === '/') return take(library); if (k === 't' || k === '#') return take(() => where()); if (S.mode !== 'flow') return; const r = lane.getBoundingClientRect();
-    const act = ({ g: () => line.disabled || L.turn(), 1: () => zoom('hit'), 2: () => zoom('lead'), 3: () => zoom('whole'), j: () => skip(-5), l: () => skip(5), ',': () => nudge(-.1), '.': () => nudge(.1), m: () => keyOf(now()) && into({ like: keyOf(now()) }), a: () => goOn(), p: () => e.shiftKey ? again(innerWidth/2, innerHeight/2) : pop(r.x + r.width/2, r.y), c: () => wish(), s: () => out(), e: edit })[k]; if (act) take(act) }, true);
+    const act = ({ g: () => line.disabled || L.turn(), 1: () => zoom('hit'), 2: () => zoom('lead'), 3: () => zoom('whole'), j: () => skip(-5), l: () => skip(5), ',': () => nudge(-.1), '.': () => nudge(.1), m: () => keyOf(now()) && into({ like: keyOf(now()) }), a: () => goOn(), p: () => e.shiftKey ? again(innerWidth/2, innerHeight/2) : pop(r.x + r.width/2, r.y), c: () => wish(), s: () => out() })[k]; if (act) take(act) }, true);
   let far = 0, rest, x0, y0; const free = e => played() && !over() && !e.target.closest?.('dialog');
   addEventListener('wheel', e => { const across = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (!across) { if (over() || e.target.closest?.('#steps')) e.stopImmediatePropagation(); return } if (!free(e)) return; e.stopImmediatePropagation(); clearTimeout(rest); rest = setTimeout(() => far = 0, 160); far += e.deltaX; if (Math.abs(far) > 50 && Math.abs(far) < 1e5) { sideways(Math.sign(far)); far = 1e6*Math.sign(far) } }, { capture: true, passive: true });
   addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { capture: true, passive: true }); addEventListener('touchend', e => { const dx = x0 - e.changedTouches[0].clientX, dy = y0 - e.changedTouches[0].clientY; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)*1.2) { if (free(e)) { e.stopImmediatePropagation(); sideways(Math.sign(dx)) } } else if (over() || e.target.closest?.('#steps')) e.stopImmediatePropagation() }, { capture: true, passive: true });
 
   const ready = setInterval(() => {
-    if (!window.M) return; clearInterval(ready); for (const [name, does] of [['Edits', () => room('/edits')], ['Library', library]]) { const b = el('button', '', name); b.onclick = () => { b.blur(); does() }; $('#modes').append(b) } $('#song').onclick = quiet(() => S.mode === 'keys' ? whole(K.s.src, 0) : zoom('whole')); lines(); const x = now(); if (!lined()) row(x).then(r => { if (now() !== x) return; Lane.row = r; draw() }); draw();
+    if (!window.M) return; clearInterval(ready); { const b = el('button', '', 'Library'); b.onclick = () => { b.blur(); library() }; $('#modes').replaceChildren(b) } $('#song').onclick = quiet(() => S.mode === 'keys' ? whole(K.s.src, 0) : zoom('whole')); lines(); const x = now(); if (!lined()) row(x).then(r => { if (now() !== x) return; Lane.row = r; draw() }); draw();
     const plainFeels = ['alive', 'love', 'loss', 'fight', 'beyond', 'joy', 'yours', 'kept'], more = S.feels.filter(f => !plainFeels.includes(f) && /^[a-z]+$/.test(f)); if (more.length) { const st = el('style'); st.textContent = more.map(f => `[data-look=${f}] #wall .tile[data-feel=${f}]`).join(', ') + ' { filter: none }'; document.head.append(st) } }, 60);
   window.flowReady();
 }
