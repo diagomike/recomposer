@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'; import fs from 'node:fs'; import path f
 const file = f => fs.readFileSync(path.join(import.meta.dirname, '..', 'library', f), 'utf8'), plain = x => JSON.parse(JSON.stringify(x));
 
 // asks: what the page asked the app for. answers: what comes back, by the name of the way.
-function page(answers = {}) {
+function page(answers = {}, make = () => ({})) {
   const asks = [], all = { window: {}, matchMedia: () => ({ matches: false }), performance: { now: () => 1000 }, URLSearchParams, Error, Math, Map, Set, Promise, fetch: async u => { asks.push(u); return { ok: true, json: async () => answers[u] } },
-    Ways: { make: () => ({}), num: String, address: q => new URLSearchParams(Object.entries(q)).toString() }, Keep: { collect: async v => { asks.push(v); const a = answers[v.do]; if (a instanceof Error) throw a; return a } } };
+    Ways: { make, num: String, address: q => new URLSearchParams(Object.entries(q)).toString() }, Keep: { collect: async v => { asks.push(v); const a = answers[v.do]; if (a instanceof Error) throw a; return a } } };
   vm.runInNewContext(file('steps.js'), all); return { asks, Steps: all.window.Steps } }
 
 test('the strip has a piece for every step, and a hand finds the one it is nearest to', () => {
@@ -15,6 +15,9 @@ test('the strip has a piece for every step, and a hand finds the one it is neare
 test('a talk says which one it is, and a song that hits twice says where', () => {
   const { Steps } = page(), says = x => { const { at, who } = Steps.says({ who: 'Somebody', title: 'A title', from: '', ...x }); return (at && at + ' ') + who }; assert.equal(says({ kind: 'talk', from: 'The talk' }), 'Somebody, The talk'); assert.equal(says({ kind: 'talk', from: 'A title' }), 'Somebody', 'a whole speech has its name already');
   assert.equal(says({ kind: 'song', a: 146.2 }), 'Somebody'); assert.equal(says({ kind: 'song', a: 146.2, many: true }), '2:26 Somebody'); assert.equal(says({ kind: 'song', a: 7.5, many: true }), '0:07 Somebody'); assert.equal(says({ kind: 'song', a: 3671, many: true }), '1:01:11 Somebody') });
+test('auto play is one button without a word on it, and says so to whoever cannot see it', () => {
+  const make = (tag, cls = '') => { const has = { class: cls }; return { tag, setAttribute: (k, v) => has[k] = String(v), getAttribute: k => has[k] ?? null, blur() {} } }, said = [], b = page({}, make).Steps.auto(false, on => said.push(on)); assert.deepEqual([b.tag, b.getAttribute('role'), b.getAttribute('aria-label'), b.getAttribute('aria-checked')], ['button', 'switch', 'Auto play', 'false']); assert.equal(b.innerHTML.replace(/<[^>]*>/g, '').trim(), '');
+  b.onclick(); assert.equal(b.getAttribute('aria-checked'), 'false', 'it changes when what plays has changed'); b.setAttribute('aria-checked', true); b.onclick(); assert.deepEqual(said, [true, false]) });
 test('up and down go round: what hit them, their collections, then everything else, and each goes on where they were', async () => {
   const lines = [{ q: { run: 'one' }, title: 'One' }, { q: { hit: '1' }, title: 'What hit you' }, { q: { run: 'two' }, title: 'Two' }], answers = { '/api/collections': { lines } }, { Steps } = page(answers); let q = { run: 'one' }; const asked = [], brought = [];
   const ring = Steps.ring({ q: () => q, place: async q => { asked.push(q); return { order: [`${q.run ?? 'all'}1`, `${q.run ?? 'all'}2`] } }, bring: d => brought.push(d) }); await ring.load(); const to = d => plain(ring.coming(d)?.q ?? null);

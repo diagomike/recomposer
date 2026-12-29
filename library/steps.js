@@ -29,35 +29,62 @@ window.Steps = (() => {
   function dot(li, s) { const ul = li.querySelector('.or'); if (!ul) return; ul.style.setProperty('--at', place(s)); s.all.forEach((a, i) => ul.children[i]?.firstChild.setAttribute('aria-checked', a.key === s.key)) }
   function unfold(li, s, shown) { const k = name(s), had = shown.delete(k); if (!had) shown.add(k); li.querySelector('.n').setAttribute('aria-expanded', !had); const ul = li.querySelector('.or') ?? li.appendChild(others(s)), full = ul.offsetHeight, a = calm.matches ? null : ul.animate([{ height: 0, opacity: 0 }, { height: full + 'px', opacity: 1 }], { duration: 200, easing: OUT, direction: had ? 'reverse' : 'normal' }); if (had) setTimeout(() => ul.remove(), a ? 190 : 0); else ul.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' }) }
 
+  // ---------- auto play ----------
+  // One button that looks like what it does: a loop as long as each one comes round again, and a ring around a lit one when it goes on by itself.
+  const AUTO = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="track" cx="20" cy="20" r="12"/><circle class="run" cx="20" cy="20" r="12" pathLength="100"/><path class="tip" d="M30.4 6.5v6.4h-6.4"/><circle class="disc" cx="20" cy="20" r="0"/><path class="go" d="M16.7 14.6v10.8a1 1 0 0 0 1.5.9l8.4-5.4a1 1 0 0 0 0-1.7l-8.4-5.4a1 1 0 0 0-1.5.8z"/></svg>';
+  function auto(on, turned, title = 'Auto play, A') { const b = tell(make('button', 'auto'), { role: 'switch', 'aria-label': 'Auto play', 'aria-checked': !!on, title }); b.innerHTML = AUTO; b.onclick = () => { b.blur(); turned(b.getAttribute('aria-checked') !== 'true', b) }; return b }
+
   // ---------- the list ----------
-  // It lies over nothing. What plays goes on beside it, and it stays until somebody closes it. o.what(): { name (of the line), steps or row, key (of the one that
-  // plays), struck }. o.go(key) plays one, o.pick(of, to) moves the dot, o.from() is where the title stands that opens it, o.turned(open) makes room for it.
-  const LONG = 12;
-  function list(box, o) { let way;
-    const head = make('button', 'head'), find = make('input'), ol = make('ol'), shown = new Set(); let open = false, was = null, on = null; tell(find, { type: 'search', placeholder: 'Find something in here', 'aria-label': 'Find something in here', autocomplete: 'off', spellcheck: 'false', maxlength: 80 }); head.append(make('b')); box.append(head, find, ol);
+  // Two kinds of lines look different and are called different. What is cut from one video are its chapters: a second and a name, and going to one is only a jump. The steps
+  // of a collection come from anywhere and have pictures. It lies over nothing, and what plays goes on beside it. Where o.fixed() says so it always stands
+  // there, and otherwise until somebody closes it. o.what(): { name and note (what the line is called, and what kind it is), steps or row, key (of the one that
+  // plays), need (what somebody has to know to feel it), struck, goes (one goes on to the next by itself), after (cards of what comes when this is over) }.
+  // o.go(key) plays one, o.pick(of, to) moves the dot, o.goes(on) is the button for auto play (reach(at) tells it how far it is to the next one, from 0 to 1), o.on(card) goes to one of those after it, o.from() is where the
+  // title stands that opens it, and o.turned(open) makes room for it.
+  // Whatever comes after it is named at the lower end, however long the list is, and stands there with its picture when one gets there.
+  const LONG = 12, FEW = 3, KIND = { song: 'Next song', talk: 'Next talk', line: 'Next collection' };
+  // Which place of a song people go back to most, by its replay graph
+  const most = ({ curve: v = '', dur, parts }) => { if (v.length < 20 || parts.length < 2) return null; const high = parts.map(p => Math.max(...[...v.slice(Math.floor(p.a/dur*v.length), Math.ceil(p.b/dur*v.length) + 1)].map(c => parseInt(c, 36)))), top = Math.max(...high); return high.filter(h => h === top).length === 1 ? parts[high.indexOf(top)] : null };
+  const chapters = r => { const n = r.parts.length, one = r.kind === 'song' ? 'part' : 'chapter'; return `${num(n)} ${one}${n === 1 ? '' : 's'}${r.kind === 'talk' && r.by && r.by !== r.who ? `, from ${r.by}` : ''}` };
+  function list(box, o) {
+    const head = make('div', 'head'), name = make('div', 'name'), loop = auto(false, on => o.goes(on)), away = tell(make('button', 'away'), { 'aria-label': 'Close the list' }), roll = make('div', 'roll'), find = make('input'), ol = make('ol'), then = make('ol', 'then'), over = make('button', 'over'), mark = make('i', 'mark'), shown = new Set(), fixed = () => !!o.fixed?.();
+    let open = false, was = null, home = null, on = null, next = null, way, far = 0; tell(find, { type: 'search', placeholder: 'Find something in here', 'aria-label': 'Find something in here', autocomplete: 'off', spellcheck: 'false', maxlength: 80 }); name.append(make('b'), make('small')); head.append(name, loop, away); over.append(make('small'), make('b')); roll.append(find, ol, over, then, mark); box.append(head, roll);
     function step(s) { const li = make('li'); li.dataset.key = s.key; li.append(card(s)); return choices(li, s, shown) }
-    const cut = (p, folk) => { const li = make('li', 'cut'), b = make('button', 'to'), t = make('span'); li.dataset.key = p.key; t.append(make('b', '', p.title)); if (folk) t.append(make('small', '', p.who)); b.append(make('time', '', clock(p.from ?? p.a)), t); li.append(b); return li };
+    // A part of a song has no name of its own, so it says where it is.
+    function cut(p, row, folk, top) { const li = make('li', 'cut'), b = make('button', 'to'), t = make('span'), sung = row.kind === 'song'; li.dataset.key = p.key; t.append(make('b', '', sung ? `${clock(p.a)} to ${clock(p.b)}` : p.title)); if (folk) t.append(make('small', '', p.who)); if (p === top) t.append(make('small', '', 'Replayed most')); if (!sung) b.append(make('time', '', clock(p.from ?? p.a))); else li.classList.add('sung'); b.append(t); li.append(b); return li }
     // The one that plays in a step has changed: its name goes up, and the dot glides over.
     function paint(li, s) { if (li.dataset.key === s.key) return; li.dataset.key = s.key; li.firstChild.replaceWith(card(s)); dot(li, s) }
     function draw() {
-      if (!open) return; const w = o.what(), { steps, row } = w, words = find.value.trim(), all = steps ?? (row ? Row.within(row, words) : []), sign = JSON.stringify([!!steps, words, all.map(s => s.all?.map(a => a.key) ?? (s.all === undefined && steps ? s.key : [s.key, s.title]))]); head.firstChild.textContent = w.name; find.hidden = !row || row.parts.length <= LONG;
-      if (sign !== was) { was = sign; const folk = row && new Set(row.parts.map(p => p.who)).size > 1, top = ol.scrollTop; ol.replaceChildren(...all.map(s => steps ? step(s) : cut(s, folk))); ol.scrollTop = top; if (!all.length) ol.append(make('p', '', words ? 'Nothing in here goes by that.' : 'Nothing is in here yet.')) } else if (steps) all.forEach((s, i) => paint(ol.children[i], s));
-      for (const li of ol.querySelectorAll(':scope > [data-key]')) { const here = li.dataset.key === w.key; li.classList.toggle('on', here); li.firstChild.toggleAttribute('aria-current', here); li.classList.toggle('struck', !!w.struck(li.dataset.key)) }
-      if (on !== w.key) { on = w.key; follow(true) } }
-    // The one that plays comes into view by itself, and nothing moves while it is there.
-    function follow(slow) { const li = ol.querySelector(':scope > .on'); if (!li) return; const a = li.offsetTop - ol.offsetTop, b = a + li.firstChild.offsetHeight; if (a >= ol.scrollTop && b <= ol.scrollTop + ol.clientHeight) return; ol.scrollTo({ top: a - ol.clientHeight*.3, behavior: slow && !calm.matches ? 'smooth' : 'instant' }) }
+      if (!open) return; const w = o.what(), { steps, row, after = [] } = w, from = row?.src ?? (steps ? w.name : null), first = from !== home; if (first) { home = from; was = on = null; find.value = '' } const words = find.value.trim(), all = steps ?? (row ? Row.within(row, words) : []), sign = JSON.stringify([!!steps, row?.src, words, all.map(s => s.all?.map(a => a.key) ?? (s.all === undefined && steps ? s.key : [s.key, s.title, s.a]))]);
+      name.firstChild.textContent = w.name; name.lastChild.textContent = w.note ?? ''; loop.hidden = !o.goes; loop.setAttribute('aria-checked', !!w.goes); find.hidden = !row || row.parts.length <= LONG; box.classList.toggle('fixed', fixed());
+      if (sign !== was) { const folk = row?.kind === 'talk' && new Set(row.parts.map(p => p.who)).size > 1, best = row?.kind === 'song' ? most(row) : null, top = roll.scrollTop; was = sign; ol.replaceChildren(...all.map(s => steps ? step(s) : cut(s, row, folk, best))); if (!all.length && (steps || row)) ol.append(make('p', '', words ? 'Nothing in here goes by that.' : 'Nothing is in here yet.')); roll.scrollTop = words ? 0 : first ? ol.offsetTop : top } else if (steps) all.forEach((s, i) => paint(ol.children[i], s));
+      for (const li of ol.querySelectorAll(':scope > [data-key]')) { const here = li.dataset.key === w.key, says = here && w.need || '', had = li.querySelector('.need'); li.classList.toggle('on', here); li.firstChild.toggleAttribute('aria-current', here); li.classList.toggle('struck', !!w.struck(li.dataset.key)); if (!says) had?.remove(); else if (!had) li.querySelector('.to > span').append(make('small', 'need', says)) }
+      const names = after.map(s => s.key).join(' '); if (names !== next) { next = names; over.firstChild.textContent = KIND[after[0]?.kind] ?? 'Next'; over.lastChild.textContent = after[0]?.title ?? ''; then.replaceChildren(...after.map((s, i) => { const li = make('li'); li.dataset.next = i; li.append(card(s)); return li })) } over.hidden = !after.length; fill();
+      const moves = on !== null && on !== w.key, there = !!playing(); if (there && on !== w.key) { on = w.key; follow(moves); if (moves && w.goes) hop() } place(moves) }
+    // How far it is to the next one, and that one has gone on
+    function reach(at) { if (!open || Math.abs(at - far) < .003) return; far = at; loop.style.setProperty('--at', at.toFixed(3)) }
+    const hop = () => calm.matches || loop.querySelector('.go').animate([{ translate: '0', opacity: 1 }, { translate: '7px', opacity: 0, offset: .4 }, { translate: '-7px', opacity: 0, offset: .45 }, { translate: '0', opacity: 1 }], { duration: 440, easing: 'ease-in-out' });
+    // What comes next takes the room that is left, and no more, so that a short list is all there to see and nothing in it has to be moved. Below a long one there
+    // are a few.
+    function fill() { const room = roll.clientHeight - ol.offsetHeight - ol.offsetTop - over.offsetHeight, n = room < 0 ? FEW : Math.floor(room/85); [...then.children].forEach((li, i) => li.hidden = i >= n); then.hidden = !then.children.length || !n; roll.classList.toggle('all', room >= 0) }
+    // The one that plays comes into view by itself, and nothing moves while it is there. The mark goes along to it.
+    const playing = () => ol.querySelector(':scope > .on');
+    function follow(slow) { const li = playing(); if (!li) return; const a = li.offsetTop, b = a + li.firstChild.offsetHeight; if (a >= roll.scrollTop && b <= roll.scrollTop + roll.clientHeight) return; roll.scrollTo({ top: Math.max(ol.offsetTop, a - roll.clientHeight*.3), behavior: slow && !calm.matches ? 'smooth' : 'instant' }) }
+    function place(slow) { const li = playing(); mark.hidden = !li; if (!li) return; mark.style.transitionDuration = slow ? '' : '0s'; mark.style.transform = `translateY(${li.offsetTop}px)`; mark.style.height = li.firstChild.offsetHeight + 'px' }
+    { const o = new ResizeObserver(() => { if (open) { fill(); place() } }); o.observe(ol); o.observe(roll) } new IntersectionObserver(all => over.classList.toggle('there', all.at(-1).isIntersecting), { root: roll, rootMargin: '0px 0px -50px' }).observe(then);
     // From the title it was opened with it comes up, and there it goes down again. In a wide window it stands beside the picture.
     function slide(back) { if (calm.matches) return null; const r = box.getBoundingClientRect(), t = o.from().getBoundingClientRect(), dy = limit(t.top - r.top, 0, r.height), far = narrow.matches ? { transform: `translateY(${dy}px)`, clipPath: `inset(0 0 ${dy}px 0)` } : { transform: 'translateX(28px)', opacity: 0, clipPath: 'inset(0)' }, near = narrow.matches ? { transform: 'none', clipPath: 'inset(0)' } : { transform: 'none', opacity: 1, clipPath: 'inset(0)' }; return box.animate(back ? [near, far] : [far, near], { duration: back ? 180 : 280, easing: back ? 'ease-in' : OUT, fill: back ? 'forwards' : 'none' }) }
-    // The back key of a phone closes it, too.
-    function turn(to) {
-      if (to === open) return; open = to; way?.destroy(); way = null; if (to) { if (window.CloseWatcher) { way = new CloseWatcher(); way.onclose = () => { way = null; turn(false) } } find.value = ''; was = on = null; box.hidden = false; o.turned(true); draw(); on = o.what().key; follow(); slide(); return }
+    // The back key of a phone closes it, too, when somebody has opened it. quiet: it is there from the beginning.
+    function turn(to, quiet) {
+      if (to === open || (!to && fixed())) return; open = to; way?.destroy(); way = null; if (to) { if (window.CloseWatcher && !quiet) { way = new CloseWatcher(); way.onclose = () => { way = null; turn(false) } } find.value = ''; was = home = on = next = null; box.hidden = false; o.turned(true, quiet); draw(); follow(); if (!quiet) slide(); return }
       if (box.contains(document.activeElement)) document.activeElement.blur(); const a = slide(true); setTimeout(() => { a?.cancel(); if (!open) { box.hidden = true; o.turned(false) } }, a ? 170 : 0) }
-    head.onclick = () => turn(false); find.oninput = draw; find.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); find.value ? (find.value = '', draw()) : turn(false) } else if (e.key === 'Enter') ol.querySelector('.to')?.click() };
+    away.onclick = () => turn(false); find.oninput = draw; find.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); find.value ? (find.value = '', draw()) : turn(false) } else if (e.key === 'Enter') ol.querySelector('.to')?.click() };
     ol.onclick = e => {
-      const li = e.target.closest('ol > li'), b = e.target.closest('button'); if (!li || !b) return; const s = o.what().steps?.find(s => s.key === li.dataset.key), or = e.target.closest('[data-or]'); if (or) return or.dataset.or !== s.key && o.pick(s.key, or.dataset.or); if (!b.classList.contains('n')) return o.go(li.dataset.key); was = null; unfold(li, s, shown) };
+      const li = e.target.closest('.roll > ol > li'), b = e.target.closest('button'); if (!li || !b) return; const s = o.what().steps?.find(s => s.key === li.dataset.key), or = e.target.closest('[data-or]'); if (or) return or.dataset.or !== s.key && o.pick(s.key, or.dataset.or); if (!b.classList.contains('n')) return b.blur(), o.go(li.dataset.key); was = null; unfold(li, s, shown) };
+    over.onclick = () => { over.blur(); o.on(0) }; then.onclick = e => { const li = e.target.closest('li'); if (li) { e.target.closest('button')?.blur(); o.on(+li.dataset.next) } };
     // Whoever pulls it down when it stands at its top puts it away.
-    let y0 = null; box.addEventListener('touchstart', e => y0 = e.touches.length === 1 && ol.scrollTop < 2 ? e.touches[0].clientY : null, { passive: true }); box.addEventListener('touchend', e => { if (y0 != null && narrow.matches && e.changedTouches[0].clientY - y0 > 60 && ol.scrollTop < 2) turn(false); y0 = null }, { passive: true });
-    return { draw, open: () => turn(true), close: () => turn(false), turn: () => turn(!open), isOpen: () => open, step: key => o.what().steps?.find(s => s.key === key || s.all?.some(a => a.key === key)) } }
+    let y0 = null; box.addEventListener('touchstart', e => y0 = !fixed() && e.touches.length === 1 && roll.scrollTop < 2 ? e.touches[0].clientY : null, { passive: true }); box.addEventListener('touchend', e => { if (y0 != null && narrow.matches && e.changedTouches[0].clientY - y0 > 60 && roll.scrollTop < 2) turn(false); y0 = null }, { passive: true });
+    return { draw, roll, reach, open: quiet => turn(true, quiet), close: () => turn(false), turn: () => turn(!open), isOpen: () => open, here: () => open ? playing()?.firstChild ?? null : null, step: key => o.what().steps?.find(s => s.key === key || s.all?.some(a => a.key === key)) } }
 
   // ---------- what comes up under the hand ----------
   // One sheet for what can be done and for choosing another one. On a phone it stands below the picture, so that one still sees what it is about. at: where the
@@ -73,7 +100,7 @@ window.Steps = (() => {
   // down, go to one of them and let go there. So this gives back what Press wants to know about it.
   function menu(o) {
     const d = sheet('do', o, 290), rows = make('div', 'rows'); d.onkeydown = e => { e.stopPropagation(); const all = [...rows.querySelectorAll('button')], i = all.indexOf(document.activeElement), by = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (by) { e.preventDefault(); all[(i + by + all.length) % all.length].focus() } }; tell(rows, { role: 'menu', 'aria-label': o.name || 'What to do' });
-    rows.append(...o.rows.map(r => { if (!r) return make('hr'); const b = tell(make('button', '', r.text), { role: r.on == null ? 'menuitem' : 'menuitemcheckbox' }); if (r.on != null) { b.append(make('i')); b.setAttribute('aria-checked', r.on) } b.onclick = () => { if (r.on != null) { b.setAttribute('aria-checked', !r.on); setTimeout(() => d.close(), calm.matches ? 0 : 240) } else if (!r.stays) d.close(); r.does(!r.on) }; return b }));
+    rows.append(...o.rows.map(r => { if (!r) return make('hr'); const b = tell(make('button', '', r.text), { role: r.on == null ? 'menuitem' : 'menuitemcheckbox' }); if (r.on != null) { const i = make('i', 'auto'); i.innerHTML = AUTO; b.append(i); b.setAttribute('aria-checked', r.on) } b.onclick = () => { if (r.on != null) { b.setAttribute('aria-checked', !r.on); setTimeout(() => d.close(), calm.matches ? 0 : 420) } else if (!r.stays) d.close(); r.does(!r.on) }; return b }));
     d.replaceChildren(...(o.name ? [make('p', 'about', o.name)] : []), rows); raise(d, o); document.activeElement?.blur?.(); let at = null, went = false;
     return { move(x, y) { if (Math.hypot(x - o.x, y - o.y) > 26) went = true; const b = went ? document.elementFromPoint(x, y)?.closest?.('#hand .rows button') : null; if (b === at) return; at?.classList.remove('at'); at = b; if (b) { b.classList.add('at'); navigator.vibrate?.(5) } }, drop() { at?.classList.remove('at'); at?.click(); at = null }, stay() { at?.classList.remove('at') } } }
 
@@ -119,7 +146,9 @@ window.Steps = (() => {
     function coming(d) { const l = line(d); if (!l || address(l) === here()) return null; const at = address(l); if (!near.has(at)) { const x = { q: l.q, at, d: null }; near.set(at, x); x.got = o.place(l.q).then(d => { o.bring(d); return x.d = d }, () => { near.delete(at); return null }) } return near.get(at) }
     // Where one comes in: at the one they were at last, or at the first.
     const entry = x => { const order = x?.d?.order ?? [], last = spots.get(x?.at); return order.includes(last) ? last : order[0] };
-    return { load, coming, entry, spots, clear: () => near.clear() } }
+    // What comes below this one, as cards: up to so many of them
+    function after(most) { const lines = [...all, { q: {} }], i = lines.findIndex(l => address(l) === here()), out = []; for (let k = 1; k < lines.length && out.length < most; k++) { const l = lines[(i + k + lines.length) % lines.length]; if (l.pic) out.push({ key: address(l), q: l.q, title: l.title, who: l.q.hit ? `${num(l.n)} ${l.n === 1 ? 'hit' : 'hits'}` : `Collection of ${num(l.n)}`, pic: l.pic, kind: 'line' }) } return out }
+    return { load, coming, entry, after, spots, clear: () => near.clear() } }
 
-  return { strip, under, says, below, card, choices, unfold, dot, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
+  return { strip, under, says, below, card, clock, chapters, choices, unfold, dot, auto, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
 })();

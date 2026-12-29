@@ -67,10 +67,12 @@ window.Ways = (() => {
   function strip(box, { q, name, bar, saved, run, dots, go, open, look }) {
     const at = address(q), b = (text, to, a = address(to)) => { const x = make('button', a === at ? 'on' : '', text); x.dataset.at = a; x.onclick = () => { x.blur(); a === at && a ? open(x) : go(to) }; if (look && Object.keys(to).length === 1 && to.feel) look(x, to.feel); return x }, left = box.scrollLeft, out = [b('All', {}), ...bar.map(x => b(x.name, x.q, x.at))];
     if (at && at !== 'hit=1' && !bar.some(x => x.at === at)) { const x = b(name || run?.title || 'Here', q); x.id = 'here'; out.push(x) } if (saved || at === 'hit=1') { const x = b('What hit you', { hit: '1' }); x.id = 'kept'; out.push(x) } out.push(dots); box.replaceChildren(...out); box.scrollLeft = left;
-    // A wide window shows whole names and no more than fit: the least used ones go first, and the dots lead to them too. On a phone a finger moves the row.
-    if (innerWidth > 700) { for (let i = bar.length; i > 0 && box.scrollWidth > box.clientWidth + 10; i--) out[i].hidden = out[i].dataset.at !== at; return box.scrollLeft = 0 }
-    // The one that is open comes into view when it changes, and stays where a finger moved it otherwise.
-    const on = box.querySelector('.on'); if (on && box.dataset.now !== at && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth)/2; box.dataset.now = at }
+    // A wide window shows whole names and no more than fit, also when the list beside it opens: the least used ones go first, and the dots lead to them too. On a phone a
+    // finger moves the row. The one that is open comes into view there when it changes, and stays where a finger moved it otherwise.
+    box.fit = () => {
+      for (const x of out) x.hidden = false; if (innerWidth > 700) { delete box.dataset.now; for (let i = bar.length; i > 0 && box.scrollWidth > box.clientWidth + 10; i--) out[i].hidden = out[i].dataset.at !== at; return void (box.scrollLeft = 0) }
+      const on = box.querySelector('.on'); if (on && box.dataset.now !== at && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth)/2; box.dataset.now = at };
+    box.seen ??= (() => { const o = new ResizeObserver(() => box.fit()); o.observe(box.parentElement); return o })(); box.fit() }
 
   // ---------- the same as a sheet, in the players ----------
   // What you choose plays at once behind it, and the sheet goes on to what is left in there. Typing leads anywhere by its name.

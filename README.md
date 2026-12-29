@@ -29,22 +29,23 @@ In the Claude app it is Customize, Plugins, Add marketplace, `diagomike/recompos
 
 ## On your phone
 
-Start it with `node recomposer.mjs serve --wifi`, and open the address of your computer on a phone in the same network, for example `http://192.168.0.10:28793`. Everybody in that network can open it then, so do this at home only. YouTube refuses many songs on a page whose address is a number, so the phone goes on to the name of your computer, `http://your-computer.local:28793`. If yours does not, open that address yourself.
+Start it with `node recomposer.mjs serve --wifi`, and open the address of your computer on a phone in the same network, for example `http://192.168.0.10:28793`. Everybody in that network can open it then, so do this at home only. YouTube refuses many songs on a page whose address is a number. If your phone finds your computer by its name, `http://your-computer.local:28793`, it goes there by itself and they play. If it does not, they play on the website.
 
 ## Play
 
 | | |
 |---|---|
-| → ← | the next thing said in the same talk, or the next step of a collection, and back |
-| ↓ ↑, or scroll | another talk or song, or the next collection, and back |
+| → ← | the next chapter of the same video, or the next step of a collection, and back |
+| ↓ ↑, or scroll | another video, or the next collection, and back |
 | The title, or G | everything in here as a list |
-| 1 2 3 | the hit, its build-up, the whole thing |
+| 1 2 3 | the hit, its build-up, the full video. It goes on in the same player, so nothing loads again |
 | Click, or Space | pause, and on |
 | Click twice | this hits. The heart is lit, and it goes into the collection you used last |
 | Enter | only the heart |
 | Hold the picture, or P | what can be done with it: auto play, what comes next, another collection, share |
 | Hold the heart | your collections come up under your hand: go to one and let go |
 | A | auto play |
+| E | where the cut begins and ends, moved by ear while it plays |
 | J L | back five seconds, on five seconds |
 | , . | a song begins a little earlier, a little later |
 | T | where to: moods, topics, people, what you keep |
@@ -57,9 +58,11 @@ Every clip plays alone, in its own time, and what comes next is loaded before yo
 
 Above stand the few places you use most. Behind the three dots are all of them: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere.
 
-**Collections** go sideways, like the things said in one talk. Talks and songs from anywhere stand in one line, in your order, and after the last one the first comes again. Down is the next collection, and each goes on where you left it. They lie above everything else: up from the very first cut leads into them, and down from the last one back out. With auto play, which you find when you hold the picture, one step goes on to the next by itself.
+**Chapters** are what is cut from one video: a second and a name for each, and going to one is only a jump. On a phone they stand below the picture by themselves, and everywhere else the title opens them.
 
-The title opens the list of the steps, beside the picture or below it. A step can have others to choose from: the small number opens them, and the dot is on the one that plays. Hold a step to put another one after it, beside it as a choice or in its place, or to take it out. What suits it is suggested from its categories, or you type what you look for. Until you choose one, you see its picture and its name, and nothing is loaded.
+**Collections** go sideways too. Talks and songs from anywhere stand in one line, with a picture each, in your order, and after the last one the first comes again. Down is the next collection, and each goes on where you left it. They lie above everything else: up from the very first cut leads into them, and down from the last one back out. With auto play, the loop beside the name, one goes on to the next by itself, and the ring around it says how far it is. That goes for chapters as well.
+
+A step can have others to choose from: the small number opens them, and the dot is on the one that plays. Hold a step to put another one after it, beside it as a choice or in its place, or to take it out. What suits it is suggested from its categories, or you type what you look for. Until you choose one, you see its picture and its name, and nothing is loaded.
 
 **Keeping.** Two clicks say that it hits you: the heart lights up, and the cut goes into the collection you used last. Hold the heart instead, and all of them come up under your hand: go to one and let go. A mouse and a finger do the same. The last row there leads to the categories (#before a game), and a cut can be in as many as you like. What you play together again and again is offered to you as a collection. "From one mood to another" makes a way on the spot, from loss to alive.
 

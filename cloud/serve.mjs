@@ -1,5 +1,6 @@
 // The website. A person signs in with Google and has their folder here: the library and the player they know from their computer, on whatever they have in
 // their hand. Their computer and their Claude reach the same folder with a key. It never looks into YouTube: that is done on the person's own computer.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { GET, page, pictured, POST, video } from '../lib/answers.mjs';
@@ -20,8 +21,11 @@ const RULES = own => `default-src 'none'; script-src 'self' https://www.youtube.
 const reply = (status, body, headers = {}) => new Response(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', ...headers } });
 const json = (x, status = 200, headers) => reply(status, JSON.stringify(x ?? {}), { 'Content-Type': 'application/json; charset=utf-8', ...headers }), html = (t, { status = 200, own = false } = {}) => reply(status, t, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': RULES(own) }), go = (to, cookies = []) => { const r = reply(302, null, { Location: to }); for (const c of cookies) r.headers.append('Set-Cookie', c); return r };
 const text = async (req, most) => { if (+req.headers.get('content-length') > most) throw new Trouble('That is too much at once.'); const t = await req.text(); if (t.length > most) throw new Trouble('That is too much at once.'); return t };
+// A page that is new must not meet scripts from before it in somebody's phone. So each address of one carries a print of what is in the file, and with that a phone can keep the file for good.
+const prints = new Map(), print = f => { if (!prints.has(f)) { const got = page(f); prints.set(f, got ? createHash('sha256').update(got[0]).digest('base64url').slice(0, 10) : '') } return prints.get(f) };
+const stamped = t => t.replace(/(<(?:script|link)\b[^>]*?\b(?:src|href)=")(\/[\w/.-]+\.(?:js|css))"/g, (all, a, f) => print(f) ? `${a}${f}?v=${print(f)}"` : all);
 // What a page needs to know about where it is: it is the website, nobody asks YouTube from here, and Claude is in here itself, on a computer of theirs, or not yet.
-const onSite = (t, who, wide) => t.replace('<html lang="en">', `<html lang="en" data-site="${who ? 'in' : 'out'}"${who ? ` data-claude="${who.claude ? 'here' : who.claude === null ? 'no' : 'away'}"` : ''}${wide ? ' data-wide' : ''}>`);
+const onSite = (t, who, wide) => stamped(t).replace('<html lang="en">', `<html lang="en" data-site="${who ? 'in' : 'out'}"${who ? ` data-claude="${who.claude ? 'here' : who.claude === null ? 'no' : 'away'}"` : ''}${wide ? ' data-wide' : ''}>`);
 
 export async function website(env) {
   const db = await database(env), all = rooms(db), house = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : env.RECOMPOSER_SITE; let doors = new Map();
@@ -84,7 +88,7 @@ export async function website(env) {
         if (p === '/' && (!who || u.searchParams.has('cut'))) return html(online(onSite(file('site/index.html'), who), site)); if (p === '/' && wide(who) && !/Mobi|Android|iPhone|iPad/.test(req.headers.get('user-agent') ?? '')) return go('/flow' + u.search); if (p === '/') return open['/play'](req, u, who);
         if (p === '/account' || p === '/library' || p.startsWith('/video/')) { if (!who) return go(`/enter?to=${encodeURIComponent(p + u.search)}`); if (p === '/account') { const now = JSON.stringify(await about()).replace(/</g, '\\u003c'); return html(file('site/account.html').replace('id="me">null', () => `id="me">${now}`)) } }
         if ((p === '/flow' || p === '/edits') && !wide(who)) return go(who ? '/' : `/enter?to=${encodeURIComponent(p + u.search)}`);
-        const got = p === '/' ? null : page(p === '/flow' ? '/' : p); return got ? /html/.test(got[1]) ? html(onSite(String(got[0]), who, wide(who)), { own: true }) : reply(200, got[0], { 'Content-Type': `${got[1]}; charset=utf-8`, 'Cache-Control': 'public, max-age=300' }) : html(file('site/lost.html'), { status: 404 }) }; return await out();
+        const got = p === '/' ? null : page(p === '/flow' ? '/' : p); return got ? /html/.test(got[1]) ? html(onSite(String(got[0]), who, wide(who)), { own: true }) : reply(200, got[0], { 'Content-Type': `${got[1]}; charset=utf-8`, 'Cache-Control': q.v && q.v === print(p) ? 'public, max-age=31536000, immutable' : 'public, max-age=300' }) : html(file('site/lost.html'), { status: 404 }) }; return await out();
     } catch (e) {
       const known = e instanceof Trouble || e instanceof SyntaxError || e instanceof URIError; if (!known) console.error(e); const say = e instanceof Trouble ? e.message : known ? 'That cannot be read.' : 'Something went wrong here. Try it once more.', status = e instanceof Trouble ? 422 : known ? 400 : 500;
       return post || p.startsWith('/api/') ? json({ error: say }, status) : html(fill(file('site/trouble.html'), { say }), { status }) } };

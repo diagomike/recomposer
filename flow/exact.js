@@ -2,7 +2,7 @@
    YouTube takes a moment to begin, and word of it comes later still when the computer has a lot to do. So the first sound of a line starts early, unseen and
    silent. The clock goes along with it from before zero, and you hear it from the very second it was cut at. */
 {
-  const UP = .7, AFTER = .3, HEARD = .05, PATIENCE = 8000, its = Mixer.prototype, { play, tick, place, stretch, pick, early: soon } = its, most = kind => kind === 'bed' ? .5 : RUN + 1.2;      // a second longer than YouTube's title stays, for a line that is not the quickest
+  const UP = .7, BIT = .25, AFTER = .3, HEARD = .05, PATIENCE = 8000, its = Mixer.prototype, { play, tick, place, stretch, drop, pick, serve, early: soon } = its, most = kind => kind === 'bed' ? .5 : RUN + 1.2;      // a second longer than YouTube's title stays, for a line that is not the quickest
 
   // ---------- one clip ----------
   // A line from a talk is its pieces, one after the other with a breath between them. After the last word it rests for a moment before it comes round again. A
@@ -11,7 +11,9 @@
   const REST = .7, INTO = 14;
   function spoken(v, how) { const ps = pieces(how === 'hit' ? v.cuts.filter(c => c.hit) : v.cuts), spans = ps.map(p => ({ kind: 'voice', src: p.src, a: p.a, at: p.at, to: p.at + p.b - p.a, hold: GAP + .2, crop: v.crop })), len = ps.len + REST; return { v, spans, len, hit: ps.hit, land: len, shot: t => spans.findLast(s => s.at <= t + .1) ?? spans[0], gain: i => set(i.s.src, -18) } }
   function sung(s, how) { const l = s.only[0] ?? s.lands[0], back = how === 'lead' ? Math.min(INTO, l.a) : 0, p = { kind: 'song', src: s.src, a: l.a - back, at: 0, to: l.b - l.a + back, tail: .7, fade: .5 }; return { song: s, spans: [p], len: p.to, hit: back, land: back, shot: () => p, gain: () => set(s.src, -16)*M.ebb() } }
-  window.alone = (x, how) => x.v ? spoken(x.v, how) : sung(x.s, how); score = (v, on) => v ? spoken(v) : sung(E.songs[on.song]);
+  // All of it, from its first second to just before YouTube shows other ones at its end
+  function full(x, src, dur) { const p = { kind: x.v ? 'voice' : 'song', src, a: 0, at: 0, to: dur - .8, hold: .3, crop: x.v?.crop }; return { v: x.v, song: x.s, spans: [p], len: p.to, hit: 0, land: p.to, whole: true, shot: () => p, gain: () => set(src, x.v ? -18 : -16) } }
+  window.full = full; window.alone = (x, how) => x.v ? spoken(x.v, how) : sung(x.s, how); score = (v, on) => v ? spoken(v) : sung(E.songs[on.song]);
 
   // ---------- where it begins ----------
   // How early the first one starts: a is its second in the video, start the second in the line.
@@ -24,8 +26,21 @@
     play.call(this, line, from, to, cover); if (!line.keys) for (const x of this.dying) x.music = false;
     const i = this.live.find(i => i.s.kind !== 'see'); this.t = this.zero = i ? -early(i.s.kind, i.a, i.start) : 0; this.first = this.zero ? i : null; this.back = this.again = 0; this.since = this.over = null;
     // To another second of the same video the picture stays, nearly still, until the new one is clear.
-    const { top } = this; this.hold = null; if (!stays && top && top.src === src && !line.keys) { this.hold = top; this.cover = this.asked + 7000; setTimeout(() => this.hold === top && top.speed(SLOW), 320) }
+    const { top } = this; this.hold = null; if (!stays && top?.src === src && top.box.classList.contains('on') && !line.keys) { this.hold = top; this.cover = this.asked + 7000; setTimeout(() => this.hold === top && top.speed(SLOW), 320) }
     if (stays && i) { Object.assign(i, { deck: stays, state: 'park' }); stays.for = i; stays.primed = 0; stays.park(i.s.src, i.a - this.lead(i), i.s.kind); stays.sought = performance.now() } stand(this); this.likely = null; this.staff() };      // every piece gets its player at once: one that was still opening this very video goes on with that
+  // The same video goes on in another line: the hit alone, what builds up to it, the full video. The second it is at belongs to both, so nothing stops, and only
+  // what comes before and after it is different now. at: it goes to that second of the video, and the picture stays. It gets there a moment early and unheard. Any
+  // player that has the video open can do that, also between two rounds, and while it is still on its way to somewhere else.
+  its.turn = function (line, at) {
+    const on = this.started && this.live.findLast(i => i.state === 'on' && i.s.kind !== 'see'), to = at ?? (on ? on.a + this.t - on.start : -1), s = line.spans.find(s => to > s.a - .1 && to < s.a + s.to - s.at - .5), has = d => d?.src === s.src && OPEN.includes(d.mode) && d.state() >= 0; if (!s) return false;
+    const deck = on && has(on.deck) ? on.deck : at == null ? null : [this.top, ...this.live.map(i => i.deck), ...this.decks].find(has); if (!deck) return false;
+    const soon = at == null ? 0 : Math.min(BIT, to), r = { line, from: 0, to: line.len, base: this.t + soon - s.at - Math.max(to, s.a) + s.a, n: 0 }, i = { r, s, a: s.a, start: r.base + s.at, end: r.base + s.to, tail: s.hold ?? s.tail ?? 0, state: 'on', deck };
+    this.drop(this.live.filter(x => x.deck !== deck)); this.dying = this.dying.filter(x => x.deck !== deck); Object.assign(deck, { for: i, primed: 0, mode: 'live' }); deck.speed(1);
+    Object.assign(this, { line, live: [i], rounds: [r], count: 1, seen: null, first: null, zero: 0, back: 0, again: 0, since: null, over: null, started: true, stuck: 0, held: 0 }); for (const x of line.spans) if (x.at > s.at) this.add(x, r);
+    if (at != null) { const { top, twin } = this; deck.sought = 0; deck.seek(Math.max(to, s.a) - soon); if (deck.state() !== 1) deck.go(); this.hold = null; this.cover = 0; if (twin) twin.i = null; if (top !== deck) { top?.box.classList.remove('on'); this.top = deck; deck.box.classList.add('on'); this.on.shot(i, deck) } }
+    if (!this.playing) this.resume(); return true };
+  // Another player stands at the second this line begins with, and has it loaded.
+  its.stands = function (line, from) { const c = this.cues(line, from).find(c => c.kind !== 'see'); return !!c && this.free().some(d => d.src === c.src && d.mode === 'parked' && Math.abs(d.at - c.at) < .05 && d.state() === 2 && d.yt.getVideoLoadedFraction()*d.yt.getDuration() > c.at + 1.5) };
   // One that has the video open comes first, the nearest of them, and only then one that is still opening it.
   its.pick = function (src, at) { const free = this.free().filter(d => d.src === src && d.mode === 'parked'); return free.find(d => d.holds(src, at)) ?? free.filter(d => d.primed !== 'kept').sort((a, b) => Math.abs(a.at - at) - Math.abs(b.at - at))[0] ?? pick.call(this, src, at) };
   // One that is still opening it goes on, and to the other second from there.
@@ -44,7 +59,20 @@
   its.stretch = function (dt) {
     const x = this.line.item; if (!x || x.take) return stretch.call(this, dt); const time = performance.now(), on = this.live.findLast(i => i.state === 'on'), r = on?.r, next = r && this.t > r.base + r.to - r.from - .2 && this.live.find(i => i.r.n === r.n + 1);
     if (!next || next.state === 'on' || !this.over && there(next, this.t)) return void (this.over = null); this.over ??= time; this.sink = clamp(1 - (time - this.over)/140, 0, 1); if (this.sink || next.s.src !== on.s.src) return;
-    const { deck } = on, spare = next.deck; if (spare) { spare.rest(); spare.primed = 1 } this.live = this.live.filter(i => i !== on); Object.assign(next, { deck, state: 'run' }); deck.for = next; deck.quiet(); deck.mode = 'running'; deck.sought = 0; deck.seek(next.a); this.cover = time + 1500; this.over = null; if (this.top === deck) { deck.box.classList.remove('on'); this.top = null; this.on.shot(null, null); still(face(next.r.line.item)) } };
+    const { deck } = on, spare = next.deck; if (spare) { spare.rest(); spare.primed = 1 } this.live = this.live.filter(i => i !== on); Object.assign(next, { deck, state: 'run' }); deck.for = next; deck.quiet(); deck.mode = 'running'; deck.sought = 0; deck.seek(next.a); this.over = null; this.hold = this.top === deck ? deck : null; this.cover = time + (this.hold ? 7000 : 1500) };
+  // When one goes on to the next in the same video, the last picture stays, nearly still, until the new one is clear.
+  its.drop = function (gone) {
+    const { top } = this, now = performance.now(), old = top && !this.hold && this.playing && gone.find(i => i.deck === top && i.state === 'on' && i.r.line.item && !i.r.line.take), next = old && this.live.find(i => i.state === 'on' && i.s.src === old.s.src && i.r.n > old.r.n && !gone.includes(i));
+    if (next && !next.deck.clean(now) && this.twin?.i !== next) { this.hold = top; this.cover = now + 7000; this.dying.push({ deck: top, vol: 0, t0: now, music: false, low: 1 }); top.for = null; top.speed(SLOW); old.deck = null } drop.call(this, gone) };
+  // Where the line is not a quick one, one thing is loaded after the other, and what plays comes first: its next ten seconds, or all that is left of it. Then comes what
+  // follows by itself, then where somebody is likely to go, and last this one once more for its next round. When it runs dry the others make way. It waits as long as that
+  // takes, and is told now and then to go on.
+  its.fed = function () { const i = this.live.findLast(i => i.state === 'on' && i.s.kind !== 'see'), y = i?.deck.yt; return !i ? this.started ? this.had ?? true : !this.line : this.had = (y.getVideoLoadedFraction?.() ?? 1)*(y.getDuration?.() || 1e6) > Math.min(i.a + i.end - i.start, i.deck.time() + 10) - .3 };
+  its.serve = function () {
+    if (!this.line || this.line.take || this.line.keys || Deck.pace() > 1 && (!this.started || this.fed())) return serve.call(this); const r = this.now(), n = r?.n ?? 0, now = performance.now(), fed = this.fed(), dry = !this.started || this.live.find(i => i.state === 'on')?.deck.state() === 3; if (!dry) this.dry = now;
+    for (const d of this.decks) if (d.mode === 'parking' && d.for?.r.n !== n && (!d.for && !d.primed || !fed && !(now - this.dry < 900))) { if (d.for) Object.assign(d.for, { deck: null, state: 'new' }); d.for = null; d.primed = 0; d.forget() }
+    if (this.decks.some(d => d.mode === 'parking' && !(now - d.asked > 30000))) return; const turn = d => d.for?.r.n === n ? d.for.start - this.t : d.for && d.for.r.line.item !== r?.line.item ? 100 : d.for ? 300 + d.for.start - this.t : 200 + (d.primed === 'kept' ? 50 : d.primed);
+    this.decks.filter(d => d.mode === 'waiting' && (d.for || d.primed) && (fed || d.for?.r.n === n)).sort((x, y) => turn(x) - turn(y))[0]?.open() };
   its.ebb = function () { return this.over ? this.sink : 1 };
   its.place = function () { return Math.max(this.now()?.from ?? 0, place.call(this)) };
   its.tick = function () {
@@ -56,6 +84,7 @@
           // It was past its second when word of it came. It is loaded now, so it goes back and comes once more.
           if (t > .12 && this.again++ < 2) { d.sought = 0; d.seek(i.a - i.start + this.zero); this.back = now + 350; t = this.t } }
         this.t = Math.max(this.zero, t) - Math.min(1.5, (now - this.last)/1000) } }
+    if (this.stuck > 6 && this.line && !this.line.take && !this.line.keys) { this.stuck = 2; for (const i of this.live) if (i.state === 'on' && i.deck.state() !== 1) i.deck.yt.playVideo?.(); hint('YouTube is taking its time.', 5000) }
     tick.call(this); walk(this, now) };
   // Everything in a line that is played from here: a is the second it begins at in its video, start the second from now.
   const begins = (line, from) => line.spans.filter(s => s.to > from + .05 && s.at < from + 40).sort((x, y) => x.at - y.at).map(s => { let cut = Math.max(0, from - s.at); if (s.kind === 'voice' && cut > .3 && from < line.hit) cut = Math.max(cut, line.hit - .06 - s.at); return { s, a: s.a + cut, start: s.at + cut - from, len: s.to - s.at - cut } }).filter(x => x.len > .05);
@@ -83,7 +112,7 @@
     const to = m.likely, full = m.decks.some(d => (d.for || (d.primed && d.primed < 4)) && loading(d)); let w = m.twin;
     if (!w) { if (!to || full || S.mode !== 'flow' || !Deck.pace()) return; w = m.twin = { d: new Deck(m.host, () => {}), src: null, a: 0, i: null } }
     const { d } = w, s = d.state(), from = x => Math.max(0, x - BACK[d.kind]); if (!d.yt?.loadVideoById) return;
-    if (document.hidden || !(w.i ? m.playing : to && S.mode === 'flow' && Deck.pace() && (m.playing || !m.line))) { if (s === 1 && !w.rests) { w.rests = true; d.yt.pauseVideo() } return }
+    if (document.hidden || !(w.i ? m.playing : to && S.mode === 'flow' && Deck.pace() && m.fed() && (m.playing || !m.line))) { if (s === 1 && !w.rests) { w.rests = true; d.yt.pauseVideo() } return }
     if (w.rests) { w.rests = false; d.go() } if (w.i) return;
     if (w.src !== to.s.src || Math.abs(w.a - to.a) > .05) {
       if (full || to.a < 2 || d.box.classList.contains('on') || now - (d.shown ?? -1e9) < 700) return; const open = w.src === to.s.src && d.mode === 'twin';
