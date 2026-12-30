@@ -1,18 +1,18 @@
 /* One press, two, or a long one. One on the heart says: this hits. Two put the cut in the collection you used last as well. And whoever keeps holding has all of
    theirs under the hand, goes to one and lets go. A mouse, a pen and a finger do the same. A circle that closes while you hold says that there is more. */
 window.Press = (() => {
-  const { make } = Ways, LONG = 400, TWICE = 340, NEAR = 12, calm = matchMedia('(prefers-reduced-motion: reduce)'), stop = e => { e.stopImmediatePropagation(); e.preventDefault() };
+  const { make } = Ways, LONG = 400, TWICE = 340, NEAR = 12, calm = matchMedia('(prefers-reduced-motion: reduce)'), stop = e => { e.stopImmediatePropagation(); e.preventDefault() }, feel = what => window.Feel?.[what]();
   let P = null, H = null, last = null, mute = 0;      // what is pressed, what came up under it, the press before, and until when a click means nothing
 
   const end = () => { if (!P) return; clearTimeout(P.timer); P.ring.remove(); P = null };
   // What comes up belongs to this hand until it lets go, also over a player, which would keep the pointer for itself.
-  function open() { const p = P; end(); mute = Infinity; navigator.vibrate?.(14); const up = p.o.hold(...p.at, p.on); if (!up) { mute = performance.now() + 700; return } H = { id: p.id, up }; try { p.el.setPointerCapture(p.id) } catch { /* let go already */ } up.move(p.now[0], p.now[1]) }
-  // el can be one button, or a whole page of them: what was pressed in it is handed on.
+  function open() { const p = P; end(); mute = Infinity; feel('hold'); const up = p.o.hold(...p.at, p.on); if (!up) { mute = performance.now() + 700; return } H = { id: p.id, up }; try { p.el.setPointerCapture(p.id) } catch { /* let go already */ } up.move(p.now[0], p.now[1]) }
+  // el can be one button, or a whole page of them: what was pressed in it is handed on. o.long: where a shorter while is enough.
   function on(el, o) {
     const ok = e => o.ok?.(e.target) !== false;
     el.addEventListener('pointerdown', e => {
-      if (e.button || e.ctrlKey || !e.isPrimary || !ok(e)) return; end(); const at = o.at?.() ?? [e.clientX, e.clientY], ring = make('i', 'hold'); ring.innerHTML = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="37"/></svg>'; ring.style.left = at[0] + 'px'; ring.style.top = at[1] + 'px'; (el.closest('dialog') ?? document.body).append(ring);
-      P = { el, o, at, ring, on: e.target, id: e.pointerId, from: [e.clientX, e.clientY], now: [e.clientX, e.clientY], timer: setTimeout(open, LONG) }; o.soon?.(e.target) });
+      if (e.button || e.ctrlKey || !e.isPrimary || !ok(e)) return; end(); const at = o.at?.() ?? [e.clientX, e.clientY], ring = make('i', 'hold'); ring.innerHTML = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="37"/></svg>'; ring.style.left = at[0] + 'px'; ring.style.top = at[1] + 'px'; if (o.long) ring.style.setProperty('--long', o.long - 150 + 'ms'); (el.closest('dialog') ?? document.body).append(ring);
+      P = { el, o, at, ring, on: e.target, id: e.pointerId, from: [e.clientX, e.clientY], now: [e.clientX, e.clientY], timer: setTimeout(open, o.long ?? LONG) }; o.soon?.(e.target) });
     el.addEventListener('click', e => {
       if (performance.now() < mute) return stop(e); if (!ok(e)) return; const t = performance.now(), two = !!e.detail && last?.el === el && t - last.t < TWICE && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 40;
       if (o.tap(e.clientX, e.clientY, two, e.target) === false) return void (last = null); stop(e); if (e.detail) el.blur?.(); last = two ? null : { el, t, x: e.clientX, y: e.clientY } }, true);
@@ -33,7 +33,7 @@ window.Press = (() => {
   // ---------- the heart ----------
   // Where they pressed the picture it comes up, beats and flies off. The one that stays is the button.
   function love(x, y) { if (calm.matches) return; const h = make('i', 'love'); h.style.left = x + 'px'; h.style.top = y + 'px'; h.style.setProperty('--tilt', (Math.random()*30 - 15).toFixed(1) + 'deg'); document.body.append(h); setTimeout(() => h.remove(), 1000) }
-  function beat(b, lit) { clearTimeout(b.beats); b.classList.remove('just'); if (!lit) return; void b.offsetWidth; b.classList.add('just'); b.beats = setTimeout(() => b.classList.remove('just'), 700); navigator.vibrate?.(12) }
+  function beat(b, lit) { clearTimeout(b.beats); b.classList.remove('just'); if (!lit) return; void b.offsetWidth; b.classList.add('just'); b.beats = setTimeout(() => b.classList.remove('just'), 700); feel('beat') }
   const middle = b => { const r = b.getBoundingClientRect(); return [r.x + r.width/2, r.y + r.height/2] }, spot = (x, y) => ({ getBoundingClientRect: () => new DOMRect(x, y, 0, 0) });      // a sheet can stand at the hand as at a button
   return { on, love, beat, middle, spot };
 })();

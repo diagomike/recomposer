@@ -80,7 +80,8 @@ window.Ways = (() => {
   function results(all, at, pick) { return all.map((x, i) => { const b = make('button', 'found' + (i === at ? ' at' : ''), x.name); b.append(make('small', '', x.kind === 'words' ? `${num(x.n)} cuts` : x.n ? `${NAMED[x.kind]}, ${num(x.n)}` : NAMED[x.kind])); b.onclick = () => pick(x); return b }) }
   let D = null;
   // plain: for somebody who has no library of their own to keep anything in
-  function sheet({ q, go, anchor, library, finger, plain }) {
+  // felt: moods and topics stand first, for somebody who is after a feeling. below: where the picture ends, so that on a phone it stays in sight.
+  function sheet({ q, go, anchor, library, finger, plain, felt, below = 0 }) {
     if (D?.box.open) return D.box.close();
     if (!D) { const box = make('dialog', 'ways'); box.id = 'where'; box.setAttribute('aria-label', 'Where to'); box.innerHTML = '<div class="top"><input type="search" placeholder="A person, a topic, a feeling, a talk" aria-label="Find where to go" autocomplete="off" spellcheck="false"><button class="shut" aria-label="Close">×</button></div><div class="way"></div><div class="body"><div class="one"></div><div class="two"></div></div><div class="foot"><button class="pin"></button><button class="see">See it in the library</button></div>';
       document.body.append(box); const $ = s => box.querySelector(s); D = { box, $, field: $('input'), found: [], at: 0 }; box.onclick = e => { if (e.target === box) box.close() }; $('.shut').onclick = () => box.close(); for (const w of ['wheel', 'touchstart', 'touchend', 'pointermove']) box.addEventListener(w, e => e.stopPropagation(), { passive: true });
@@ -91,7 +92,7 @@ window.Ways = (() => {
     async function step(q) { if (await D.go(q) === false) return; D.q = q; D.name = null; redraw() }
     const pick = async x => { if (await D.go(x.q) === false) return; D.q = x.q; D.name = x.name; box.close() };
     async function type(same) { const text = D.typed; if (!same) { const all = await get('/api/places?q=' + encodeURIComponent(text)).catch(() => []); if (text !== D.typed) return; D.found = all } $('.way').replaceChildren(); $('.foot').hidden = true; $('.two').replaceChildren(); $('.one').replaceChildren(...(D.found.length ? results(D.found, D.at, pick) : [make('p', '', 'Nothing in your library is called that.')])); $('.one .at')?.scrollIntoView({ block: 'nearest' }) }
-    Object.assign(D, { q: { ...q }, go, plain, home: null, typed: '', name: null }); field.value = ''; $('.one').replaceChildren(); $('.two').replaceChildren(); $('.way').replaceChildren(); $('.foot').hidden = true; const r = anchor.getBoundingClientRect(); box.style.setProperty('--x', Math.max(12, Math.min(innerWidth - 712, r.x - 24)) + 'px'); box.style.setProperty('--y', r.bottom + 6 + 'px'); field.disabled = !!finger; box.showModal(); field.disabled = false; if (!finger) field.focus(); redraw() }
+    Object.assign(D, { q: { ...q }, go, plain, home: null, typed: '', name: null }); field.value = ''; $('.one').replaceChildren(); $('.two').replaceChildren(); $('.way').replaceChildren(); $('.foot').hidden = true; const r = anchor.getBoundingClientRect(); box.style.setProperty('--x', Math.max(12, Math.min(innerWidth - 712, r.x - 24)) + 'px'); box.style.setProperty('--y', r.bottom + 6 + 'px'); box.style.setProperty('--below', Math.min(below, innerHeight - 340) + 'px'); box.classList.toggle('felt', !!felt); field.disabled = !!finger; box.showModal(); $('.body').scrollTop = 0; field.disabled = false; if (!finger) field.focus(); redraw() }
 
   return { address, read, plus, draw, path, strip, steady, sheet, results, big, num, make, isOpen: () => !!D?.box.open };
 })();

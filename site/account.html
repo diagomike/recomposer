@@ -7,6 +7,7 @@
 <title>Your account, Recomposer</title>
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/library/feel.css">
 </head>
 <body class="small" data-page="account">
 <header><b><a href="/">Recomposer</a></b><nav><a href="/">Play</a><a href="/library">Library</a></nav></header>
@@ -34,6 +35,10 @@
     </div>
     <details id="more"><summary>Connect another one</summary></details>
   </section>
+  <section id="settings">
+    <h2>Settings</h2>
+    <p class="hint">For this device. Each one has its own.</p>
+  </section>
   <section>
     <h2>It is yours</h2>
     <p><a href="/api/all" download>Download everything</a>, as the same small text files the app keeps on your computer. <a href="/privacy">What is kept, and where</a></p>
@@ -43,6 +48,7 @@
   </section>
 </main>
 <script type="application/json" id="me">null</script>
+<script src="/library/feel.js"></script>
 <script src="/account.js"></script>
 </body>
 </html>

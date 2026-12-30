@@ -13,7 +13,7 @@
 /* A finger that rests on a picture marks no text and brings no menu of the phone. */
 #wall .tile, #rows [data-key] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none }
 /* The circle that closes while somebody holds: it begins late enough for a quick press to show nothing of it. */
-.hold { position: fixed; z-index: 9; width: 76px; height: 76px; margin: -38px; pointer-events: none } .hold svg { display: block; rotate: -90deg; overflow: visible } .hold circle { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 233; stroke-dashoffset: 233; opacity: 0; animation: hold .25s linear .15s forwards } @keyframes hold { 1% { opacity: 1 } to { stroke-dashoffset: 0; opacity: 1 } }
+.hold { position: fixed; z-index: 9; width: 76px; height: 76px; margin: -38px; pointer-events: none } .hold svg { display: block; rotate: -90deg; overflow: visible } .hold circle { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 233; stroke-dashoffset: 233; opacity: 0; animation: hold var(--long, .25s) linear .15s forwards } @keyframes hold { 1% { opacity: 1 } to { stroke-dashoffset: 0; opacity: 1 } }
 /* The collections over the hand. Everything stands on one line, so the eye goes up it once: the picture, the name, how many. */
 #reach { position: fixed; inset: 0; z-index: 10; color: var(--ink); cursor: default; touch-action: none; user-select: none; -webkit-user-select: none; animation: rise_ .16s } #reach.off { opacity: 0; pointer-events: none; transition: opacity .18s } #reach.done.off { transition-delay: .28s } @keyframes rise_ { from { opacity: 0 } }
 /* Over a list that is open they lie in a layer of their own. */

@@ -36,4 +36,5 @@ async function account() {
     } else {
       box.replaceChildren(el('h2', '', 'Have it on every device'), el('p', '', `Connect this computer to your account on ${d.name}. Your songs, hits and marks are on your phone then too, and what you ask Claude for there, it does here.`), el('p', 'hint', 'What is saved here goes into the account: your set, what hit you, and what you come back to on YouTube. The words of talks and your own films stay on this computer.'), does);
       act('Connect', async e => { e.target.disabled = true; try { (inFlow ? parent : window).location.href = (await post('/api/connect')).to } catch (x) { e.target.disabled = false; box.close(); trouble(x) } }, 'main'); act('Not now', () => box.close()) }
-    box.showModal() }; box.onclick = e => { if (e.target === box) box.close() } }
+    // What this device lets you feel and hear. On a phone it has a sheet of its own.
+    if (window.Feel && !NARROW.matches) box.append(el('h3', '', 'Settings'), el('p', 'hint', 'For this device. Each one has its own.'), Feel.settings()); box.showModal() }; box.onclick = e => { if (e.target === box) box.close() } }

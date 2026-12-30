@@ -111,7 +111,7 @@ window.Steps = (() => {
     const d = sheet('do', o, 290), rows = make('div', 'rows'); d.onkeydown = e => { e.stopPropagation(); const all = [...rows.querySelectorAll('button')], i = all.indexOf(document.activeElement), by = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (by) { e.preventDefault(); all[(i + by + all.length) % all.length].focus() } }; tell(rows, { role: 'menu', 'aria-label': o.name || 'What to do' });
     rows.append(...o.rows.map(r => { if (!r) return make('hr'); const b = tell(make('button', '', r.text), { role: r.is != null ? 'menuitemradio' : r.on == null ? 'menuitem' : 'menuitemcheckbox' }); if (r.is != null) b.setAttribute('aria-checked', !!r.is); if (r.n) b.append(make('small', '', typeof r.n === 'number' ? Ways.num(r.n) : r.n)); if (r.on != null) { const i = make('i', 'auto'); i.innerHTML = AUTO; b.append(i); b.setAttribute('aria-checked', r.on) } b.onclick = () => { if (r.on != null) { b.setAttribute('aria-checked', !r.on); setTimeout(() => d.close(), calm.matches ? 0 : 420) } else if (!r.stays) d.close(); r.does(!r.on) }; return b }));
     d.replaceChildren(...(o.name ? [make('p', 'about', o.name)] : []), rows); raise(d, o); document.activeElement?.blur?.(); let at = null, went = false;
-    return { move(x, y) { if (Math.hypot(x - o.x, y - o.y) > 26) went = true; const b = went ? document.elementFromPoint(x, y)?.closest?.('#hand .rows button') : null; if (b === at) return; at?.classList.remove('at'); at = b; if (b) { b.classList.add('at'); navigator.vibrate?.(5) } }, drop() { at?.classList.remove('at'); at?.click(); at = null }, stay() { at?.classList.remove('at') } } }
+    return { move(x, y) { if (Math.hypot(x - o.x, y - o.y) > 26) went = true; const b = went ? document.elementFromPoint(x, y)?.closest?.('#hand .rows button') : null; if (b === at) return; at?.classList.remove('at'); at = b; if (b) { b.classList.add('at'); window.Feel?.tick() } }, drop() { at?.classList.remove('at'); at?.click(); at = null }, stay() { at?.classList.remove('at') } } }
 
   // ---------- another one ----------
   // as: next (after this step), or (could play here too), swap (in the place of it). run, of: which step. put(key) and take(key) do it. What suits it comes from
@@ -155,9 +155,10 @@ window.Steps = (() => {
     function coming(d) { const l = line(d); if (!l || address(l) === here()) return null; const at = address(l); if (!near.has(at)) { const x = { q: l.q, at, d: null }; near.set(at, x); x.got = o.place(l.q).then(d => { o.bring(d); return x.d = d }, () => { near.delete(at); return null }) } return near.get(at) }
     // Where one comes in: at the one they were at last, or at the first.
     const entry = x => { const order = x?.d?.order ?? [], last = spots.get(x?.at); return order.includes(last) ? last : order[0] };
-    // What comes below this one, as cards: up to so many of them
-    function after(most) { const lines = [...all, { q: {} }], i = lines.findIndex(l => address(l) === here()), out = []; for (let k = 1; k < lines.length && out.length < most; k++) { const l = lines[(i + k + lines.length) % lines.length]; if (l.pic) out.push({ key: address(l), q: l.q, title: l.title, who: l.q.hit ? `${num(l.n)} ${l.n === 1 ? 'hit' : 'hits'}` : `Collection of ${num(l.n)}`, pic: l.pic, kind: 'line' }) } return out }
-    return { load, coming, entry, after, spots, clear: () => near.clear() } }
+    // What comes below this one, as cards: up to so many of them. And all of them as they stand one above the other.
+    const face = l => ({ key: address(l), q: l.q, title: l.title, who: l.q.hit ? `${num(l.n)} ${l.n === 1 ? 'hit' : 'hits'}` : `Collection of ${num(l.n)}`, pic: l.pic, kind: 'line' }), cards = () => all.filter(l => l.pic).map(face);
+    function after(most) { const lines = [...all, { q: {} }], i = lines.findIndex(l => address(l) === here()), out = []; for (let k = 1; k < lines.length && out.length < most; k++) { const l = lines[(i + k + lines.length) % lines.length]; if (l.pic) out.push(face(l)) } return out }
+    return { load, coming, entry, after, cards, spots, clear: () => near.clear() } }
 
-  return { strip, under, says, below, card, clock, chapters, choices, unfold, dot, auto, more, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
+  return { strip, lay, most, under, says, below, card, clock, chapters, choices, unfold, dot, auto, more, list, menu, find, hands, ring, close: () => D?.open && D.close(), isOpen: () => !!D?.open || performance.now() < until };
 })();

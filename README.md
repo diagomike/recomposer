@@ -37,7 +37,7 @@ Start it with `node recomposer.mjs serve --wifi`, and open the address of your c
 |---|---|
 | → ← | the next chapter of the same video, or the next step of a collection, and back |
 | ↓ ↑, or scroll | another video, or the next collection, and back |
-| The title, or G | everything in here as a list |
+| The three dots beside the title, or G | the detailed view: chapters, auto play, how much of it plays. Once more, and it is gone |
 | 1 2 3 | the hit, its build-up, the full video. It goes on in the same player, so nothing loads again |
 | Click, or Space | pause, and on |
 | Click twice | this hits. The heart is lit, and it goes into the collection you used last |
@@ -54,11 +54,15 @@ Start it with `node recomposer.mjs serve --wifi`, and open the address of your c
 | / | the library |
 | ? | all keys |
 
-Every clip plays alone, in its own time, and what comes next is loaded before you get there.
+Every clip plays alone, in its own time, and what comes next is loaded before you get there. At first only what plays is there, and everything else is behind the three dots beside its title.
 
-Above stand the few places you use most. Behind the three dots are all of them: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere.
+**The empty space below the picture** is for your thumb, on a phone. Hold it and slide slowly to the side, and the chapters go past with a picture and a name, one by one. Up and down go the other videos, or your other collections. The one in the middle plays when you let go. The quicker you slide, the further it goes, and at the edge it goes on by itself. Hold still and let go, and you can look for something by mood or topic.
 
-**Chapters** are what is cut from one video: a second and a name for each, and going to one is only a jump. On a phone they stand below the picture by themselves, and everywhere else the title opens them.
+You feel a light tick at each stop and hear a very soft one. **Settings** has a switch for the vibration, the sounds and the empty space: on your account page of the website, and in the app under your account, or behind the three dots of the library on a phone. iPhones do not let a page vibrate, so there you only hear it.
+
+Above stand the few places you use most. Behind the dots at the end of that line are all of them: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere.
+
+**Chapters** are what is cut from one video: a second and a name for each, and going to one is only a jump. The three dots beside the title bring all of them, and so does a press on the title itself.
 
 **Collections** go sideways too. Talks and songs from anywhere stand in one line, with a picture each, in your order, and after the last one the first comes again. Down is the next collection, and each goes on where you left it. They lie above everything else: up from the very first cut leads into them, and down from the last one back out. With auto play, the loop beside the name, one goes on to the next by itself, and the ring around it says how far it is. That goes for chapters as well.
 
@@ -68,7 +72,7 @@ A step can have others to choose from: the small number opens them, and the dot 
 
 **Share**, where you hold the picture, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
 
-The library shows a few of each kind first, and more when you go into it. Every way in says how much is behind it, so thousands of cuts stay easy to go through.
+The library shows a few of each kind first, and more when you go into it. Every way in says how much is behind it, so thousands of cuts stay easy to go through. On a phone it has five pages at the bottom, a row goes sideways, and what can be done with a place is behind the three dots on top.
 
 ## By hand, or with Claude
 
@@ -91,7 +95,7 @@ Everything Claude does in your library you can do yourself. Both go through the 
 
 The website plays your hits as well, on whatever you have in your hand. Sign in there with Google, then press Connect in the library of the app, or tell Claude: "Connect my Recomposer to my account." From then on your set, your marks and your categories are the same in both places, and the app still works when you are offline.
 
-You can ask for things there too. Hold the screen, press "Ask Claude to change it" and write "It begins too late". It waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
+You can ask for things there too. Hold the title, press "Ask Claude to change it" and write "It begins too late". It waits in your account until Claude is open on your computer and you say "Do what I asked for in Recomposer." The answer stands where you asked, ready to play.
 
 Claude can also come into your account by itself, in any chat and on your phone: [Add Recomposer to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Recomposer&connectorUrl=https%3A%2F%2Frecomposer.vercel.app%2Fmcp). Claude opens with everything filled in. Press Add, then Connect, and sign in with Google. From then on it changes a cut or does what you asked for wherever you are, without the app. To find new hits it needs YouTube in your browser, or the app on your computer.
 

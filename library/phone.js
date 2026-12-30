@@ -30,9 +30,10 @@ const Phone = (() => {
     const w = L.ways, path = w.path.filter(p => !['kind', 'far'].includes(p.k)), probe = el('div'), chosen = path.length > 1 ? [...Ways.path({ path }, L.q, q => visit(q)).querySelectorAll('.choice')] : [];
     $('#open').replaceChildren(...chosen, ...show.flatMap(([k, name]) => { Ways.draw(probe, w, { ...o, show: [k] }); if (!probe.children.length) return []; const b = act(name, () => into(k, name, o)); b.setAttribute('aria-haspopup', 'dialog'); return b })) }
   let box = null;
-  function into(k, name, o) {
+  function sheet(name, ...what) {
     if (!box) { box = el('dialog', 'ways'); box.id = 'in'; body.append(box); box.onclick = e => { if (e.target === box) box.close() }; pull(box) } const roll = el('div', 'roll'), head = el('header'), shut = button('shut', 'Close', () => box.close()); shut.textContent = '×'; head.append(el('h2', '', name), shut); box.setAttribute('aria-label', name);
-    Ways.draw(roll, L.ways, { ...o, show: [k], wide: true, few: 8, go: q => { box.close(); visit(q) } }); box.replaceChildren(head, roll); box.showModal(); document.activeElement?.blur?.() }
+    roll.append(...what); box.replaceChildren(head, roll); box.showModal(); document.activeElement?.blur?.(); return roll }
+  const into = (k, name, o) => Ways.draw(sheet(name), L.ways, { ...o, show: [k], wide: true, few: 8, go: q => { box.close(); visit(q) } });
   // A sheet goes along with the finger that pulls it down, and is gone when that went far enough.
   function pull(d) {
     let y = null, by = 0; const let_ = () => { if (y == null) return; y = null; d.style.transition = d.style.translate = ''; if (by > 80) d.close() };
@@ -45,7 +46,7 @@ const Phone = (() => {
   function rows() {
     if (!L.home) return []; const lay = $$('#head .as:not(.to) button').map(b => ({ text: b.firstChild.textContent, is: b.getAttribute('aria-pressed') === 'true', does: () => b.click() })), does = $$('#head.short > .does > :not(.main, .now)').map(b => b.matches('.auto') ? { text: 'Auto play', on: b.getAttribute('aria-checked') === 'true', does: () => b.click() } : { text: b.textContent, does: () => b.click() });
     const s = !L.see && L.ways && !L.q.run ? Sorts.tools()?.under?.querySelector('select') : null; if (s) does.push({ text: 'Heading', n: big(s.selectedOptions[0].text), stays: true, does: () => menu([...s.options].map(x => ({ text: big(x.text), is: x.selected, does: () => { s.value = x.value; s.onchange() } })), 'Under which heading') });
-    const { far } = L.home.n, a = $('.account', top), home = !L.see && !Object.keys(L.q).length ? [...(far.talks + far.songs ? [{ text: 'Waiting for their first cut', n: far.talks + far.songs, does: () => visit({}, { see: 'waiting' }) }] : []), ...(a ? [{ text: a.textContent, does: () => a.click() }] : [])] : []; return [lay, does, home].filter(x => x.length).flatMap((x, i) => i ? [null, ...x] : x) }
+    const { far } = L.home.n, a = $('.account', top), home = !L.see && !Object.keys(L.q).length ? [...(far.talks + far.songs ? [{ text: 'Waiting for their first cut', n: far.talks + far.songs, does: () => visit({}, { see: 'waiting' }) }] : []), ...(a ? [{ text: a.textContent, does: () => a.click() }] : []), ...(window.Feel ? [{ text: 'Settings', does: () => sheet('Settings', el('p', 'far', 'For this device. Each one has its own.'), Feel.settings()) }] : [])] : []; return [lay, does, home].filter(x => x.length).flatMap((x, i) => i ? [null, ...x] : x) }
   const more = () => menu(rows());
   // What a place says about itself comes in several goes, so this looks at it when all of them are through.
   new MutationObserver(() => { if (NARROW.matches) { const to = $('#head > .as.to'); if (to) $('#open').prepend(...to.children); $('#open').prepend(...$$('#head > .does > .near')) } dots.hidden = !rows().length }).observe($('#head'), { childList: true });
