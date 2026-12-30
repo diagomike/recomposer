@@ -37,13 +37,13 @@ Start it with `node recomposer.mjs serve --wifi`, and open the address of your c
 |---|---|
 | → ← | the next chapter of the same video, or the next step of a collection, and back |
 | ↓ ↑, or scroll | another video, or the next collection, and back |
-| The three dots beside the title, or G | the detailed view: chapters, auto play, how much of it plays. Once more, and it is gone |
+| The line at the lower end, or G | everything in there: chapters, auto play, what comes next. The same spot once more, and it is gone |
 | 1 2 3 | the hit, its build-up, the full video. It goes on in the same player, so nothing loads again |
 | Click, or Space | pause, and on |
-| J L | back five seconds, on five seconds. With Shift it is thirty |
+| Click twice at the left or right side, or J L | back five seconds, on five seconds. Quick ones add up, and with Shift it is thirty |
 | R | repeat what you just heard, and once more to let go |
 | [ ] | what repeats begins here, and ends here |
-| Click twice, or Enter | this hits, and the heart is lit |
+| Click twice in the middle, or Enter | this hits, and the heart is lit |
 | Hold the heart, or Shift P | which collections it is in |
 | Hold the picture, or P | what can be done with it: auto play, what comes next, another collection, share |
 | A | auto play |
@@ -55,17 +55,17 @@ Start it with `node recomposer.mjs serve --wifi`, and open the address of your c
 | / | the library |
 | ? | all keys |
 
-Every clip plays alone, in its own time, and what comes next is loaded before you get there. At first only what plays is there, and everything else is behind the three dots beside its title.
+Every clip plays alone, in its own time, and what comes next is loaded before you get there. Below its title stand four words: Hit, Build-up, Full video, Repeat. One of them is always what plays, and a press on another one changes it. Everything else lies behind one line at the lower end, which says what is in there, like Chapters 5 of 108. A press opens it, and a press on the same spot closes it.
 
-**Back, again, on.** Three signs are always under your hand, in a cut and in the full video. Back and on go five seconds. A few quick presses add up, and if you keep one down you are five minutes away in four seconds. Going back past the beginning of a cut leads into the full video.
+**Back and on.** Click twice at the left side of the picture and it goes five seconds back, at the right side five seconds on. A few quick clicks add up, and a word says how far it is. For minutes, take the line under the picture in your hand: it says the time and the name of the chapter. Going back past the beginning of a cut leads into the full video.
 
-The sign between them repeats what you just heard: from where you went back to, from the last line or place that began a moment ago, or else the last twelve seconds. A strip shows that part, and you can pull both its ends while it plays. One more press lets you go, and it plays on from there. The heart keeps the part as a cut of its own. You do not have to know beforehand what will hit you today.
+**Repeat** brings back what you just heard: from where you went back to, from the last line or place that began a moment ago, or else the last twelve seconds. A strip shows that part, and you can pull both its ends while it plays. One more press lets you go, and it plays on from there. The heart keeps the part as a cut of its own. You do not have to know beforehand what will hit you today.
 
-**On a phone** a swipe goes along with your finger, sideways to the next chapter and up to the next video. Everything else is rows of pictures behind the three dots: the chapters, what comes next, your collections. A row goes sideways, all of them go up and down, and a tap plays. You feel a light tick when a picture goes past and hear a very soft one. **Settings** has a switch for each: on your account page of the website, and in the app under your account, or behind the three dots of the library on a phone. iPhones do not let a page vibrate, so there you only hear it.
+**On a phone** a swipe goes along with your finger, sideways to the next chapter and up to the next video. Two quick taps in the free space below the picture go back or on, and in its middle they mean that it hits. Everything else comes up from the line at the lower end as rows of pictures: the chapters, what comes next, your collections. A row goes sideways, all of them go up and down, and a tap plays. You feel a light tick when a picture goes past and hear a very soft one. **Settings** has a switch for each: on your account page of the website, and in the app under your account, or behind the three dots of the library on a phone. iPhones do not let a page vibrate, so there you only hear it.
 
 **Where you are** is the one name on top, Everything at first. Press it for all the other places: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere. The cross beside the name goes back to everything.
 
-**Chapters** are what is cut from one video: a second and a name for each, and going to one is only a jump. The three dots beside the title bring all of them, and so does a press on the title itself.
+**Chapters** are what is cut from one video: a second and a name for each, and going to one is only a jump. The line at the lower end brings all of them, and so does a press on the title.
 
 **Collections** go sideways too. Talks and songs from anywhere stand in one line, with a picture each, in your order, and after the last one the first comes again. Down is the next collection, and each goes on where you left it. They lie above everything else: up from the very first cut leads into them, and down from the last one back out. With auto play, the loop beside the name, one goes on to the next by itself, and the ring around it says how far it is. That goes for chapters as well.
 
