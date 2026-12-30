@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="/library/ways.css">
 <link rel="stylesheet" href="/library/press.css">
 <link rel="stylesheet" href="/library/steps.css">
+<link rel="stylesheet" href="/library/loop.css">
 <link rel="stylesheet" href="/cuts/cuts.css">
-<link rel="stylesheet" href="/library/glide.css">
 </head>
 <body data-phase="before">
 <div id="light" aria-hidden="true"></div>
@@ -22,13 +22,13 @@
 <main>
   <div id="screen"><div id="frame"><div id="picture"></div><div id="bar" title="Go to a second of it"><span></span><b></b><i></i><u></u><em></em></div></div></div>
   <p id="hint" class="late" role="status">It is taking a while. <a href="">Load it again</a></p>
-  <section id="credit"><div id="name"><button id="who"></button><button id="hit" class="like" aria-pressed="false" aria-label="This hits" title="This hits, Enter"></button></div><button id="from"></button><p id="know"></p></section>
-  <section id="lane"><button id="about" title="Everything in here, G"></button><div><button id="before" aria-label="The one before this one">‹</button><button id="graph" aria-label="Everything in here"></button><button id="after" aria-label="The next one">›</button></div>
+  <section id="credit"><div id="name"><button id="who"></button><button id="hit" class="like" aria-pressed="false" aria-label="This hits" title="This hits, Enter"></button></div><button id="from"></button><p id="know"><span></span></p></section>
+  <section id="lane"><button id="about" title="Everything in here, G"><span></span></button><div><button id="before" aria-label="The one before this one">‹</button><button id="graph" aria-label="Everything in here"></button><button id="after" aria-label="The next one">›</button></div>
     <nav aria-label="How much of it"><button data-level="hit">Hit</button><button data-level="lead">Build-up</button><button data-level="whole">Full video</button><button id="edit" hidden>Edit</button></nav></section>
+  <section id="again" aria-label="Back, again, on"></section>
   <section id="acts"><button id="down">Next one</button></section>
   <section id="steps" aria-label="Everything in here" hidden></section>
   <section id="trim" aria-label="Edit this cut" hidden></section>
-  <div id="glide" aria-hidden="true"></div>
 </main>
 <dialog id="sheet"><input autocomplete="off" spellcheck="false" maxlength="200"><ul></ul></dialog>
 <div id="help" hidden></div>
@@ -40,9 +40,10 @@
 <script src="/library/keep.js"></script>
 <script src="/library/feel.js"></script>
 <script src="/library/press.js"></script>
+<script src="/library/rows.js"></script>
 <script src="/library/steps.js"></script>
+<script src="/library/loop.js"></script>
 <script src="/library/trim.js"></script>
-<script src="/library/glide.js"></script>
 <script src="/cuts/cuts.js"></script>
 </body>
 </html>

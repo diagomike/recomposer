@@ -10,7 +10,7 @@ function page() {
   // The window hears of everything first, as in a browser
   const fire = (type, x, y, more = {}) => { const e = Object.assign(new Event(type, { cancelable: true }), { clientX: x, clientY: y, pointerId: 1, isPrimary: true, button: 0, pointerType: 'mouse', detail: 1, ...more }); window.dispatchEvent(e); el.dispatchEvent(e); return e };
   const press = (x, y, ms = 40) => { fire('pointerdown', x, y); tick(ms); fire('pointerup', x, y); return fire('click', x, y) }, on = o => window.Press.on(el, { tap: (x, y, two) => { said.push(two ? 'two' : 'one') }, hold: (x, y) => { said.push(`hold ${x} ${y}`); return up }, ...o });
-  return { said, tick, fire, press, on, out: () => said.splice(0) };
+  return { said, tick, fire, press, on, out: () => said.splice(0), Press: window.Press };
 }
 
 test('one press is one, a second right after it makes two, and the third begins anew', () => {
@@ -18,8 +18,17 @@ test('one press is one, a second right after it makes two, and the third begins 
   p.tick(1000); p.press(10, 10); p.tick(400); p.press(10, 10); assert.deepEqual(p.out(), ['one', 'one'], 'too long between them'); p.tick(1000); p.press(10, 10); p.tick(100); p.press(200, 10); assert.deepEqual(p.out(), ['one', 'one'], 'somewhere else') });
 test('whoever keeps holding has the collections under the hand, and letting go is no press', () => {
   const p = page(); p.on(); p.fire('pointerdown', 10, 10); p.tick(390); assert.deepEqual(p.out(), []); p.tick(20); p.fire('pointermove', 14, 80); p.fire('pointerup', 14, 80); const e = p.fire('click', 14, 80); assert.deepEqual(p.out(), ['hold 10 10', 'move 10 10', 'move 14 80', 'drop']); assert.equal(e.defaultPrevented, true); p.tick(500); p.press(10, 10); assert.deepEqual(p.out(), ['one'], 'the next one counts again') });
-test('a hand that moves away means something else, on a button it opens at once', () => {
-  const p = page(); p.on(); p.fire('pointerdown', 10, 10); p.tick(100); p.fire('pointermove', 10, 40); p.tick(900); p.fire('pointerup', 10, 40); assert.deepEqual(p.out(), []); const b = page(); b.on({ pull: true, at: () => [128, 228] }); b.fire('pointerdown', 130, 230); b.tick(60); b.fire('pointermove', 130, 200); assert.deepEqual(b.out(), ['hold 128 228', 'move 130 200'], 'from the middle of the button') });
+test('a hand that moves away means something else', () => {
+  const p = page(); p.on(); p.fire('pointerdown', 10, 10); p.tick(100); p.fire('pointermove', 10, 40); p.tick(900); p.fire('pointerup', 10, 40); assert.deepEqual(p.out(), []); const b = page(); b.on({ at: () => [128, 228] }); b.fire('pointerdown', 130, 230); b.tick(410); assert.deepEqual(b.out(), ['hold 128 228', 'move 130 230'], 'from the middle of the button') });
+test('a finger that slides chooses nothing: what it held comes up, stays, and waits for a press', () => {
+  const p = page(), touch = { pointerType: 'touch' }; p.on(); p.fire('pointerdown', 10, 10, touch); p.tick(470); assert.deepEqual(p.out(), [], 'a finger rests a little longer than a mouse'); p.tick(20); p.fire('pointermove', 14, 80, touch); p.fire('pointermove', 14, 300, touch); assert.deepEqual(p.out(), ['hold 10 10']); p.fire('pointerup', 14, 300, touch); assert.deepEqual(p.out(), ['stay']); assert.equal(p.fire('click', 14, 300, touch).defaultPrevented, true) });
+test('a finger has to go a fifth of the way, less when it is quick, and going back means staying', () => {
+  const { goes, pace } = page().Press; assert.deepEqual([[80, 0], [70, 0], [-80, 0], [20, .5], [-20, -.5], [10, .9], [200, -.5], [-200, .5]].map(([by, speed]) => goes(by, speed, 390)), [true, false, true, true, true, false, false, false]); assert.equal(pace().speed(), 0);
+  const p = page(), v = p.Press.pace(); v.at(0); p.tick(50); v.at(50); assert.equal(v.speed(), 1); p.tick(100); assert.equal(v.speed(), 0, 'it rests') });
+test('a sheet goes along with the finger that pulls it down, and is gone when that went far enough', () => {
+  const p = page(), d = Object.assign(new Thing(), { offsetHeight: 500, animate: () => ({ cancel() {} }) }); let shut = 0; p.Press.pull(d, () => shut++, () => true); const touch = (type, x, y) => d.dispatchEvent(Object.assign(new Event(type), { touches: [{ clientX: x, clientY: y }] }));
+  const pull = (x, y, ms = 800) => { touch('touchstart', 100, 100); for (let i = 1; i <= 10; i++) { p.tick(ms/10); touch('touchmove', 100 + (x - 100)*i/10, 100 + (y - 100)*i/10) } const at = d.style.translate; touch('touchend', x, y); p.tick(400); return at };
+  assert.equal(pull(100, 160), '0 48px'); assert.deepEqual([shut, d.style.translate], [0, ''], 'not far enough, so it goes back'); pull(100, 260); assert.equal(shut, 1); pull(100, 160, 100); assert.equal(shut, 2, 'a quick one is enough'); assert.ok(!pull(300, 120)); assert.equal(shut, 2, 'a hand that goes sideways moves a row in it'); d.scrollTop = 40; pull(100, 400); assert.equal(shut, 2, 'what lies in it is moved first') });
 test('what belongs to the page goes on to it, and what is not meant is left alone', () => {
   const p = page(); p.on({ tap: () => false }); assert.equal(p.press(10, 10).defaultPrevented, false); const q = page(); q.on({ ok: () => false }); q.fire('pointerdown', 10, 10); q.tick(900); q.fire('pointerup', 10, 10); assert.equal(q.fire('click', 10, 10).defaultPrevented, false); assert.deepEqual(q.out(), []); const r = page(); r.on(); r.fire('pointerdown', 10, 10, { button: 2 }); r.tick(900); assert.deepEqual(r.out(), [], 'the other button of a mouse holds nothing') });
 test('what came up stays when the browser takes the finger away, and when somebody presses again', () => {

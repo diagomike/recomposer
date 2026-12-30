@@ -31,18 +31,13 @@ const Phone = (() => {
     $('#open').replaceChildren(...chosen, ...show.flatMap(([k, name]) => { Ways.draw(probe, w, { ...o, show: [k] }); if (!probe.children.length) return []; const b = act(name, () => into(k, name, o)); b.setAttribute('aria-haspopup', 'dialog'); return b })) }
   let box = null;
   function sheet(name, ...what) {
-    if (!box) { box = el('dialog', 'ways'); box.id = 'in'; body.append(box); box.onclick = e => { if (e.target === box) box.close() }; pull(box) } const roll = el('div', 'roll'), head = el('header'), shut = button('shut', 'Close', () => box.close()); shut.textContent = '×'; head.append(el('h2', '', name), shut); box.setAttribute('aria-label', name);
+    if (!box) { box = el('dialog', 'ways'); box.id = 'in'; body.append(box); box.onclick = e => { if (e.target === box) box.close() }; Press.pull(box, undefined, () => true) } const roll = el('div', 'roll'), head = el('header'), shut = button('shut', 'Close', () => box.close()); shut.textContent = '×'; head.append(el('h2', '', name), shut); box.setAttribute('aria-label', name);
     roll.append(...what); box.replaceChildren(head, roll); box.showModal(); document.activeElement?.blur?.(); return roll }
   const into = (k, name, o) => Ways.draw(sheet(name), L.ways, { ...o, show: [k], wide: true, few: 8, go: q => { box.close(); visit(q) } });
-  // A sheet goes along with the finger that pulls it down, and is gone when that went far enough.
-  function pull(d) {
-    let y = null, by = 0; const let_ = () => { if (y == null) return; y = null; d.style.transition = d.style.translate = ''; if (by > 80) d.close() };
-    d.addEventListener('touchstart', e => { const r = e.target.closest('.roll, .rows, ol'); y = e.touches.length === 1 && !e.target.closest('.field, input') && !(r?.scrollTop > 0) ? e.touches[0].clientY : null; by = 0 }, { passive: true });
-    d.addEventListener('touchmove', e => { if (y == null) return; by = Math.max(0, e.touches[0].clientY - y); if (by > 5) { d.style.transition = 'none'; d.style.translate = `0 ${by}px` } }, { passive: true }); d.addEventListener('touchend', let_, { passive: true }); d.addEventListener('touchcancel', let_, { passive: true }) }
 
   // ---------- everything else ----------
   // Whatever can be done in a place and does not stand in the line on top. The buttons for it are there, only out of sight, so nothing is written down twice.
-  function menu(rows, name) { const r = dots.getBoundingClientRect(); Steps.menu({ x: r.right, y: r.bottom - 8, below: 0, name, rows }); const d = $('#hand'); if (!d.dataset.pull) { d.dataset.pull = 1; pull(d) } }
+  function menu(rows, name) { const r = dots.getBoundingClientRect(); Steps.menu({ x: r.right, y: r.bottom - 8, below: 0, name, rows }) }
   function rows() {
     if (!L.home) return []; const lay = $$('#head .as:not(.to) button').map(b => ({ text: b.firstChild.textContent, is: b.getAttribute('aria-pressed') === 'true', does: () => b.click() })), does = $$('#head.short > .does > :not(.main, .now)').map(b => b.matches('.auto') ? { text: 'Auto play', on: b.getAttribute('aria-checked') === 'true', does: () => b.click() } : { text: b.textContent, does: () => b.click() });
     const s = !L.see && L.ways && !L.q.run ? Sorts.tools()?.under?.querySelector('select') : null; if (s) does.push({ text: 'Heading', n: big(s.selectedOptions[0].text), stays: true, does: () => menu([...s.options].map(x => ({ text: big(x.text), is: x.selected, does: () => { s.value = x.value; s.onchange() } })), 'Under which heading') });

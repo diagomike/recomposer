@@ -40,9 +40,11 @@ function card(x, q) {
 const waiter = (e, x) => { const id = x.id ?? x.src; e.dataset.far = id; e.thing = { do: x.kind === 'song' ? 'song' : 'look', link: 'https://youtu.be/' + id, title: x.title } };
 // Who is in a talk nothing is cut from yet: the ones beside the person it is known for, how long it is, and from when
 const company = (x, all) => [x.kind === 'song' ? x.by || x.who : x.people?.length > 1 ? `${all ? x.people[0] + ' with' : 'With'} ${x.people.slice(1, 4).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : all || !x.day ? x.people?.[0] ?? x.by : '', long(x.dur), x.day && (all ? day(x.day) : x.day.slice(0, 4))].filter(Boolean).join(', ');
-function plus(x) { const b = el('button', 'plus' + (x.kept ? ' in' : '')); b.setAttribute('aria-label', `Put ${x.title} in a collection`); b.title = 'Put it in a collection'; b.onclick = () => Keep.sheet({ of: x.key, anchor: b, finger, say, done: () => { b.classList.add('in'); L.stale = true } }); return b }
+function plus(x) { const b = el('button', 'plus' + (x.kept ? ' in' : '')); b.setAttribute('aria-label', `Put ${x.title} in a collection`); b.title = 'Put it in a collection'; b.onclick = () => Keep.sheet({ of: x.key, anchor: b, finger, say, done: () => plussed(b.parentNode, x.key) }); return b }
+// Whether it is in one of theirs shows at its plus.
+const plussed = (e, of) => { L.stale = true; post('/api/of', { keys: [of] }).then(d => $('.plus', e)?.classList.toggle('in', d.runs.some(c => c.in)), () => {}) };
 // Whoever holds a cut has their collections under the hand, as in Flow, and the other button of a mouse opens the sheet.
-Keep.holds($('#rows'), { at: t => { const e = t.closest?.('#rows [data-key]:not(.step)'); return e && !$('#list').matches('.choosing') && (e.matches('li') || t.closest('.pic, .plus')) ? e : null }, pic: e => $('img', e)?.src, say, tell: say, done: (e, of) => { L.stale = true; Keep.soon(of).then(d => d && $('.plus', e)?.classList.toggle('in', d.all.some(c => c.in))) } });
+Keep.holds($('#rows'), { at: t => { const e = t.closest?.('#rows [data-key]:not(.step)'); return e && !$('#list').matches('.choosing') && (e.matches('li') || t.closest('.pic, .plus')) ? e : null }, say, done: plussed });
 // A row that goes on sideways. Its name leads into all of it.
 function shelf(name, n, cards, lead, ...does) {
   const s = el('section', 'shelf'), h = el('div', 'over'), strip = el('div', 'strip'), b = el(lead ? 'button' : 'h2', 'lead', name); if (n) b.append(el('small', '', Ways.num(n))); if (lead) b.onclick = lead; h.append(b, ...does); strip.append(...cards); s.append(h, strip);

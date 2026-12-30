@@ -40,13 +40,14 @@ Start it with `node recomposer.mjs serve --wifi`, and open the address of your c
 | The three dots beside the title, or G | the detailed view: chapters, auto play, how much of it plays. Once more, and it is gone |
 | 1 2 3 | the hit, its build-up, the full video. It goes on in the same player, so nothing loads again |
 | Click, or Space | pause, and on |
-| Click twice | this hits. The heart is lit, and it goes into the collection you used last |
-| Enter | only the heart |
+| J L | back five seconds, on five seconds. With Shift it is thirty |
+| R | repeat what you just heard, and once more to let go |
+| [ ] | what repeats begins here, and ends here |
+| Click twice, or Enter | this hits, and the heart is lit |
+| Hold the heart, or Shift P | which collections it is in |
 | Hold the picture, or P | what can be done with it: auto play, what comes next, another collection, share |
-| Hold the heart | your collections come up under your hand: go to one and let go |
 | A | auto play |
 | E | where the cut begins and ends, moved by ear while it plays |
-| J L | back five seconds, on five seconds |
 | , . | a song begins a little earlier, a little later |
 | T | where to: moods, topics, people, what you keep |
 | M | more like this |
@@ -56,11 +57,13 @@ Start it with `node recomposer.mjs serve --wifi`, and open the address of your c
 
 Every clip plays alone, in its own time, and what comes next is loaded before you get there. At first only what plays is there, and everything else is behind the three dots beside its title.
 
-**The empty space below the picture** is for your thumb, on a phone. Hold it and slide slowly to the side, and the chapters go past with a picture and a name, one by one. Up and down go the other videos, or your other collections. The one in the middle plays when you let go. The quicker you slide, the further it goes, and at the edge it goes on by itself. Hold still and let go, and you can look for something by mood or topic.
+**Back, again, on.** Three signs are always under your hand, in a cut and in the full video. Back and on go five seconds. A few quick presses add up, and if you keep one down you are five minutes away in four seconds. Going back past the beginning of a cut leads into the full video.
 
-You feel a light tick at each stop and hear a very soft one. **Settings** has a switch for the vibration, the sounds and the empty space: on your account page of the website, and in the app under your account, or behind the three dots of the library on a phone. iPhones do not let a page vibrate, so there you only hear it.
+The sign between them repeats what you just heard: from where you went back to, from the last line or place that began a moment ago, or else the last twelve seconds. A strip shows that part, and you can pull both its ends while it plays. One more press lets you go, and it plays on from there. The heart keeps the part as a cut of its own. You do not have to know beforehand what will hit you today.
 
-Above stand the few places you use most. Behind the dots at the end of that line are all of them: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere.
+**On a phone** a swipe goes along with your finger, sideways to the next chapter and up to the next video. Everything else is rows of pictures behind the three dots: the chapters, what comes next, your collections. A row goes sideways, all of them go up and down, and a tap plays. You feel a light tick when a picture goes past and hear a very soft one. **Settings** has a switch for each: on your account page of the website, and in the app under your account, or behind the three dots of the library on a phone. iPhones do not let a page vibrate, so there you only hear it.
+
+**Where you are** is the one name on top, Everything at first. Press it for all the other places: a field of moods from dark to bright and from still to wild, what things are about, the people, and what you keep. Every place plays as a feed of its own, each choice makes it smaller, and typing leads anywhere. The cross beside the name goes back to everything.
 
 **Chapters** are what is cut from one video: a second and a name for each, and going to one is only a jump. The three dots beside the title bring all of them, and so does a press on the title itself.
 
@@ -68,7 +71,7 @@ Above stand the few places you use most. Behind the dots at the end of that line
 
 A step can have others to choose from: the small number opens them, and the dot is on the one that plays. Hold a step to put another one after it, beside it as a choice or in its place, or to take it out. What suits it is suggested from its categories, or you type what you look for. Until you choose one, you see its picture and its name, and nothing is loaded.
 
-**Keeping.** Two clicks say that it hits you: the heart lights up, and the cut goes into the collection you used last. Hold the heart instead, and all of them come up under your hand: go to one and let go. A mouse and a finger do the same. The last row there leads to the categories (#before a game), and a cut can be in as many as you like. What you play together again and again is offered to you as a collection. "From one mood to another" makes a way on the spot, from loss to alive.
+**Keeping.** The heart, or two clicks on the picture, say that it hits you. It is in "What hit you" then, and a line offers to add it to a collection. Hold the heart, and all of them come up with a picture each: one press puts it in, and the next one takes it out. The categories (#before a game) stand below them, and a cut can be in as many as you like. What you play together again and again is offered to you as a collection. "From one mood to another" makes a way on the spot, from loss to alive.
 
 **Share**, where you hold the picture, makes a short video of a cut in phone or desktop size: the replay graph, the line word by word, and everybody who is in it. With it come the words for the post, naming every source with its link, and a link that opens exactly these seconds. The video has no picture and no sound of the talk or the song in it. Those stay on YouTube, whose own Remix can put them into a Short if their owner allows it.
 
