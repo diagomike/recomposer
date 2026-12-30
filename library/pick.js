@@ -19,7 +19,7 @@ const Pick = (() => {
   addEventListener('keydown', e => { if (!P || e.key !== 'Escape' || $('#list').hidden || $('dialog[open]')) return; e.preventDefault(); e.stopImmediatePropagation(); stop() }, true);
   // What is chosen looks like it, on whatever has been drawn since
   function paint() {
-    if (P && !P.to && P.far !== waits()) P = null; $('#list').classList.toggle('choosing', !!P); const seen = (e, on) => { e.classList.toggle('chosen', on); const b = $('button', e); P ? b.setAttribute('aria-pressed', on) : b.removeAttribute('aria-pressed') };
+    if (P && !P.to && P.far !== waits()) P = null; $('#list').classList.toggle('choosing', !!P); $('#list').classList.toggle('adding', !!P?.to); const seen = (e, on) => { e.classList.toggle('chosen', on); const b = $('button', e); P ? b.setAttribute('aria-pressed', on) : b.removeAttribute('aria-pressed') };
     for (const e of all()) seen(e, !!P?.all.has(thing(e)[0])); for (const e of $$('#rows [data-src]')) { const own = P?.rows.get(e.dataset.src); seen(e, !!own?.length && own.every(k => P.all.has(k))) } line() }
 
   // ---------- what can be done with them ----------

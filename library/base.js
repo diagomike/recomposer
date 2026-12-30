@@ -8,6 +8,8 @@ const long = s => s >= 3600 ? `${Math.floor(s/3600)} h ${Math.round(s % 3600/60)
 const SITE = !!document.documentElement.dataset.site, PLAY = SITE ? 'Play it' : 'Play it in Flow', finger = matchMedia('(pointer: coarse)').matches;
 const inFlow = parent !== window, before_ = (() => { try { const u = new URL(document.referrer); return u.origin === location.origin && !/^\/(library|video|account|connect|enter)/.test(u.pathname) } catch { return false } })();
 const flow = q => { if (inFlow && !/^\/edits/.test(parent.location.pathname)) return parent.postMessage({ play: Object.fromEntries(Object.entries(q).filter(([, v]) => v)) }, location.origin); const u = (SITE && inFlow ? '/flow?' : '/?') + new URLSearchParams(Object.entries(q).filter(([, v]) => v)); (inFlow ? parent : window).location.href = u };
+// How many steps into the library somebody is, so that the way back to what plays is one press from anywhere
+const deeper = () => ({ n: (history.state?.n ?? 0) + (inFlow ? 0 : 1) });
 // The page says by itself, without any of this, that it is taking a while. It stops once there is something to see.
 const arrived = () => $('#say').classList.remove('late');
 let sayT; function say(text, act, does) { const s = $('#say'); arrived(); s.replaceChildren(text); if (act) { const b = el('button', '', act); b.onclick = () => { s.classList.remove('on'); does() }; s.append(b) } s.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => s.classList.remove('on'), act ? 9000 : 4000) }
